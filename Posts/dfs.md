@@ -1,3 +1,11 @@
+--- 
+hide:
+  - footer
+comments: true
+---
+# DFS
+
+## توضیحات 
 جست‌وجوی عمق‌اول (Depth First Search) که به آن DFS می‌گوییم، الگوریتمی برای پیمایش گراف است و شاید پرکاربردترین الگوریتم گراف باشد: کد آن کوتاه است، زمان و حافظه‌ی کمی می‌گیرد و بیشتر سوالات گراف به نوعی به پیمایش نیاز دارند. در این بخش ابتدا روش‌های ذخیره‌ی گراف را می‌بینیم، سپس DFS و ویژگی‌های درخت آن را بررسی می‌کنیم و در ادامه چند مسئله‌ی کلاسیک را با آن حل می‌کنیم.
 
 ???+ note "چند واژه پیش از شروع"
@@ -14,7 +22,7 @@
 برای نگه داشتن یال‌های یک گراف با $n$ راس و $m$ یال سه روش رایج داریم.
 
 !!! note "قرارداد کدها"
-    راس‌ها را از $1$ تا $n$ شماره‌گذاری می‌کنیم و در مثال‌های با اندازه‌ی ثابت $n\leq10^5$ است. در قطعه‌کدها از امکانات <span dir="ltr">C++17</span> استفاده می‌کنیم. هر جا `#!cpp auto [u, id]` دیدید، دو عضو یک زوج را به ترتیب با نام‌های `#!cpp u` و `#!cpp id` می‌خوانیم. در ابتدای هر برنامه مانند کد زیر `#!cpp const int maxn = 100000 + 5;` را قرار دهید. آرایه‌های سراسری از ابتدا صفرند و هر مثال پیمایش مستقلی است. اگر چند بار پیمایش می‌کنید، پیش از شروع دوباره علامت‌ها را پاک کنید.
+    راس‌ها را از $1$ تا $n$ شماره‌گذاری می‌کنیم و در مثال‌های با اندازه‌ی ثابت $n\leq10^5$ است. دو عضو هر [زوج](/Level2/ds_basic/) را با `#!cpp first` و `#!cpp second` می‌خوانیم تا کدها با <span dir="ltr">C++11</span> هم سازگار باشند. در ابتدای هر برنامه مانند کد زیر `#!cpp const int maxn = 100000 + 5;` را قرار دهید. آرایه‌های سراسری از ابتدا صفرند و هر مثال پیمایش مستقلی است. اگر چند بار پیمایش می‌کنید، پیش از شروع دوباره علامت‌ها را پاک کنید.
 
     کد اول بعد از $n,m$ برای هر یال سه عدد $v,u,w$ می‌خواند و برای مقایسه، هر دو فهرست بدون وزن و وزن‌دار را می‌سازد. برای گراف بدون وزن فقط `#!cpp cin >> v >> u;` و دو خط افزودن به `#!cpp G` لازم است. درخت $n-1$ یال دارد.
 
@@ -54,7 +62,7 @@ int main() {
 
 #### لیست یال‌ها
 
-گاهی فقط لازم است خود یال‌ها را داشته باشیم؛ در این صورت هر یال را به صورت یک `#!cpp pair` در یک `#!cpp vector` می‌ریزیم. این روش مثلا در الگوریتم کروسکال به کار می‌آید.
+گاهی فقط می‌خواهیم هر یال را یک بار بررسی کنیم؛ مثلا ببینیم چند یال به راس شماره‌ی $1$ وصل‌اند. می‌توانیم دو سر هر یال را به صورت یک `#!cpp pair` در یک `#!cpp vector` نگه داریم. برای هر زوج کافی است بررسی کنیم یکی از دو عضو آن $1$ هست یا نه.
 
 ```cpp linenums="1"
 
@@ -354,7 +362,7 @@ void dfs(int v) {
 ???+ success "راه حل دوم: همه‌ی پرسش‌ها را از ابتدا داریم"
     به جای جستجوی جد **بعد از** پیمایش، درست وقتی وارد $v$ می‌شویم به پرسش‌های آن جواب می‌دهیم. چرا؟ چون آن لحظه تمام جدها از ریشه تا خود $v$ روی پشته‌ی فراخوانی‌اند. مسیر را در یک وکتور هم نگه می‌داریم: هنگام ورود راس را به انتها اضافه و هنگام خروج از انتها حذف می‌کنیم. بر خلاف `#!cpp stack`، در وکتور به خانه‌های میانی هم دسترسی داریم.
 
-    ![تغییر مسیر از ریشه با ورود به ۱، ۲ و ۴ و بازگشت به شاخه‌ی ۳](../assets/images/level2/dfs_ancestors.svg){ .figure width="620" }
+    <img class="figure" src="../../assets/images/level2/dfs_ancestors.svg" width="620" alt="تغییر مسیر از ریشه با ورود به ۱، ۲ و ۴ و بازگشت به شاخه‌ی ۳">
 
     در پویانمایی، راس‌های روی مسیر با رنگ سبز نشان داده می‌شوند. مسیر از چپ به راست نوشته شده و خانه‌ی سمت راست بالای استک است. مراحل را یک بار خودتان دنبال کنید:
 
@@ -376,8 +384,10 @@ void dfs(int v) {
     void visit(int v, int p) {
         path.push_back(v);
         int h = (int)path.size() - 1;
-        for (auto [k, id] : ask[v])
+        for (auto query : ask[v]) {
+            int k = query.first, id = query.second;
             if (k <= h) ans[id] = path[h - k]; // (1)!
+        }
 
         for (int u : G[v])
             if (u != p) visit(u, v);
@@ -581,7 +591,8 @@ bool has_cycle(int n) {
     void dfs(int v, int p, int parentEdge) { // (1)!
         mark[v] = true;
         d[v] = dis[v];
-        for (auto [u, id] : G[v]) {
+        for (auto edge : G[v]) {
+            int u = edge.first, id = edge.second;
             if (id == parentEdge) continue; // (2)!
             if (mark[u]) {
                 d[v] = min(d[v], dis[u]);
@@ -625,7 +636,9 @@ bool has_cycle(int n) {
 ??? success "راه حل"
     مانند قبل DFS می‌زنیم، با این تفاوت که در این کد هنگام محاسبه‌ی $d[v]$ عمق پدر را هم در کمینه می‌آوریم. در توضیح کد می‌بینیم چرا نتیجه عوض نمی‌شود. ریشه حالت خاصی است: ریشه برشی است اگر و فقط اگر در درخت DFS بیش از یک بچه داشته باشد؛ چون طبق لم، بین زیردرخت بچه‌های مختلف ریشه هیچ یالی نیست و با حذف ریشه هر زیردرخت یک مولفه‌ی جدا می‌شود، در حالی که با یک بچه، بقیه‌ی همان مولفه همبند می‌ماند.
 
-    برای راس غیر ریشه‌ی $v$، بعد از حذف آن قسمت‌های «زیردرخت هر بچه‌ی $u$» و «بقیه‌ی همان مولفه» جدا می‌شوند و باز هم بین زیردرخت بچه‌های مختلف یالی نیست. پس هر زیردرخت $u$ فقط می‌تواند از طریق یالی به جدهای $v$ به بقیه وصل بماند. در نتیجه $v$ برشی است اگر و فقط اگر بچه‌ای مانند $u$ داشته باشد که $d[u] \geq dis[v]$ باشد.
+    اگر فعلا فقط یال‌های **درخت DFS** را نگه داریم، با حذف راس غیرریشه‌ی $v$، زیردرخت هر بچه‌ی آن از بقیه‌ی همان مولفه جدا می‌شود. اما در **گراف اصلی** ممکن است هنوز راه دیگری وجود داشته باشد. مثلا در مثلثی با درخت DFS به شکل $1-2-3$، پس از حذف $2$ هنوز یال $1-3$ را داریم.
+
+    طبق لم، بین زیردرخت‌های دو بچه یالی نیست. پس زیردرخت بچه‌ای مثل $u$ فقط وقتی به بقیه وصل می‌ماند که از داخل آن یالی به یک جد **بالاتر از** $v$ برسد. یال به خود $v$ کمکی نمی‌کند چون آن را حذف کرده‌ایم. بنابراین $v$ برشی است اگر و فقط اگر دست‌کم یک بچه‌ی $u$ داشته باشد که $d[u]\geq dis[v]$ باشد.
 
     ```cpp linenums="1"
 
@@ -743,42 +756,67 @@ bool has_cycle(int n) {
 
 #### کد ساخت هر دو جفت‌بندی
 
-فرض کنید `#!cpp special[v]` مشخص می‌کند راس $v$ علامت دارد یا نه. تابع زیر تعداد راس‌های علامت‌دار زیردرخت و راس جفت‌نشده‌ی آن (یا $-1$) را برمی‌گرداند.
+درخت را در `#!cpp G` ذخیره کرده‌ایم و برای هر کدام از $2k$ راس علامت‌دار، `#!cpp special[v]` را برابر `#!cpp true` گذاشته‌ایم. با فراخوانی `#!cpp solve(k)` هر دو جفت‌بندی را می‌سازیم. برای اینکه روی مسیرهای بلند هم به عمق بازگشت وابسته نباشیم، از DFS با پشته استفاده می‌کنیم.
+
+این بار فقط ترتیب ورود را می‌خواهیم. وقتی راسی را از پشته برمی‌داریم، آن را در فهرست ورود می‌نویسیم و همه‌ی بچه‌هایش را روی پشته می‌گذاریم. چون ورودی درخت است، کافی است یال به پدر را رد کنیم. آخرین بچه زودتر از بقیه بررسی می‌شود و همه‌ی راس‌های زیردرختش هم قبل از بچه‌ی بعدی از پشته بیرون می‌آیند. پس همچنان راس‌های هر زیردرخت پشت سر هم‌اند.
+
+برای ساختن جفت‌های کمینه، فهرست ورود را از آخر می‌خوانیم. هر بچه بعد از پدرش وارد شده، پس حالا قبل از او پردازش می‌شود. این همان ترتیبی است که برای جمع کردن جواب بچه‌ها لازم داریم.
 
 ```cpp linenums="1"
 bool special[maxn];
+int parent[maxn], cnt[maxn], unmatched[maxn];
 vector<int> order;
-vector<pair<int,int>> nearPairs, farPairs;
-long long least = 0, most = 0;
-
-pair<int,int> pairUp(int v, int p, int k) {
-    int cnt = special[v], left = special[v] ? v : -1;
-    if (special[v]) order.push_back(v); // (1)!
-    for (int u : G[v]) {
-        if (u == p) continue;
-        auto [s, x] = pairUp(u, v, k);
-        cnt += s;
-        least += s % 2;
-        most += min(s, 2 * k - s); // (2)!
-        if (x == -1) continue;
-        if (left == -1) left = x;
-        else {
-            nearPairs.push_back({left, x});
-            left = -1;
-        }
-    }
-    return {cnt, left};
-}
+vector<pair<int, int>> nearPairs, farPairs;
+long long least, most;
 
 void solve(int k) {
-    pairUp(1, -1, k);
+    least = most = 0;
+    order.clear();
+    nearPairs.clear();
+    farPairs.clear();
+
+    vector<int> entry;
+    stack<int> pending;
+    parent[1] = -1;
+    pending.push(1);
+    while (!pending.empty()) {
+        int v = pending.top();
+        pending.pop();
+        entry.push_back(v);
+        if (special[v]) order.push_back(v); // (1)!
+        cnt[v] = special[v] ? 1 : 0;
+        unmatched[v] = special[v] ? v : -1;
+        for (int u : G[v]) {
+            if (u == parent[v]) continue;
+            parent[u] = v;
+            pending.push(u);
+        }
+    }
+
+    for (int i = (int)entry.size() - 1; i > 0; i--) { // (2)!
+        int v = entry[i], p = parent[v];
+        least += cnt[v] % 2;
+        most += min(cnt[v], 2 * k - cnt[v]);
+        cnt[p] += cnt[v];
+
+        int x = unmatched[v];
+        if (x == -1) continue;
+        if (unmatched[p] == -1) {
+            unmatched[p] = x;
+        } else {
+            nearPairs.push_back({unmatched[p], x}); // (3)!
+            unmatched[p] = -1;
+        }
+    }
+
     for (int i = 0; i < k; i++)
         farPairs.push_back({order[i], order[i + k]});
 }
 ```
 
-1. فهرست بیشینه هنگام ورود ساخته می‌شود، ولی جفت‌های کمینه را هنگام برگشت از بچه‌ها می‌سازیم.
-2. سهم یال $(v,u)$ را یک بار حساب می‌کنیم. مجموع فاصله‌ها ممکن است در `#!cpp int` جا نشود، پس آن را در `#!cpp long long` نگه می‌داریم.
+1. در `#!cpp entry` همه‌ی راس‌ها را می‌نویسیم، ولی در `#!cpp order` فقط راس‌های علامت‌دار را برای جفت‌بندی بیشینه نگه می‌داریم.
+2. خانه‌ی صفر ریشه است و یالی به پدر ندارد. برای هر راس دیگر، تعداد علامت‌های زیردرختش نهایی شده و سهم یال به پدرش را یک بار حساب می‌کنیم. مجموع فاصله‌ها ممکن است در `#!cpp int` جا نشود، پس از `#!cpp long long` استفاده می‌کنیم.
+3. اگر در پدر قبلا یک راس جفت‌نشده داشتیم، آن را با راس رسیده از بچه جفت می‌کنیم. وگرنه همین راس را برای بعد نگه می‌داریم. مقدار $-1$ یعنی راس جفت‌نشده‌ای نداریم.
 
 مثلا در مسیر $1-2-3-4$ با چهار راس علامت‌دار، کمینه با جفت‌های $(1,2),(3,4)$ برابر $2$ و بیشینه با $(1,3),(2,4)$ برابر $4$ است. زمان و حافظه‌ی هر دو روش $O(n)$ است.
 
@@ -788,3 +826,45 @@ void solve(int k) {
 + [Depth First Search](https://cp-algorithms.com/graph/depth-first-search.html)
 + [Finding bridges and articulation points](https://cp-algorithms.com/graph/bridge-searching.html)
 + [12 - Graph traversal - CPH](https://usaco.guide/CPH.pdf#page=127)
+
+## سوال ها 
+??? warning "حاوی سوالات المپیاد کامپیوتر ایران!"
+
+    سوالات المپیادی از دوره های سابق المپیاد کامپیوتر ایران است، توصیه میشود اگر میخواهید این آزمون ها را در آینده بدهید آنها را باز نکنید!
+ <form name="cf-handel-form" class="cf-handel-form" onsubmit="return cf_status_checker()">
+  <input type="text" id="cf-handel" name="cf-handel" class="handel-input" placeholder="هندل کدفرسز:"><br>
+  <input type="submit" value="Submit" class="md-button cf-handel-button">
+</form> | سوال | سختی | تگ ها | جاج | 
+| :-----: | :----: | :----: | :----: | 
+|[Ice Skating](https://codeforces.com/problemset/problem/217/A){:target="_blank"}|1200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Subtree K-th Max](https://atcoder.jp/contests/abc239/tasks/abc239_e){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
+|[Vasya and a tree](https://codeforces.com/contest/1076/problem/E){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[MinOr Tree](https://codeforces.com/contest/1624/problem/G){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Chemical table](https://codeforces.com/problemset/problem/1012/B){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Ant on the Tree](https://codeforces.com/problemset/problem/29/D?locale=en){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Number of Simple Paths](https://codeforces.com/contest/1454/problem/E){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Computer Network](https://codeforces.com/problemsets/acmsguru/problem/99999/149){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
+|[Wormhole Sort](http://www.usaco.org/index.php?page=viewproblem2&cpid=992v){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
+|[Where's Bessie?](http://www.usaco.org/index.php?page=viewproblem2&cpid=740){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
+|[Minimal Diameter Forest](https://codeforces.com/contest/1092/problem/E){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Milk Visits](http://www.usaco.org/index.php?page=viewproblem2&cpid=968){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
+|[Construct Highway](https://atcoder.jp/contests/abc239/tasks/abc239_f){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
+|[Mahmoud and a xor trip](https://codeforces.com/problemset/problem/766/E){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Blood Cousins](https://codeforces.com/problemset/problem/208/E){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Leha and another game about graph](https://codeforces.com/contest/841/problem/D){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Bertown roads](https://codeforces.com/contest/118/problem/E){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Graph](https://codeforces.com/contest/1387/problem/A){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Guard Towers](https://codeforces.com/problemset/problem/85/E){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Little Pony and Summer Sun Celebration](https://codeforces.com/problemset/problem/453/C){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Cycling Coloring](https://codeforces.com/problemset/problem/183/C){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|<div class="blur-spoiler">[کپی پیست](https://quera.org/problemset/3017/){:target="_blank"}</div>|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-quera: [المپیادی](https://quera.org){:target="_blank"}|
+|[Wizard's Tour](https://codeforces.com/problemset/problem/858/F){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Graph Cutting](https://codeforces.com/contest/405/problem/E){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Pursuit for artifacts](https://codeforces.com/contest/652/problem/E){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Challenging Tic-Tac-Toe](https://codeforces.com/problemsets/acmsguru/problem/99999/289){:target="_blank"}|2400|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
+|[Road Problem](https://codeforces.com/contest/45/problem/h){:target="_blank"}|2400|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Johnny Solving](https://codeforces.com/problemset/problem/1103/C){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Fairy](https://codeforces.com/contest/19/problem/E){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Prison](https://oj.uz/problem/view/BOI21_prison){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li> <li>dsu</li></ul> </details>|:judge-ojuz: [Oj.uz](https://oj.uz){:target="_blank"}|
+|[AquaMoon and Permutations](https://codeforces.com/contest/1545/problem/C){:target="_blank"}|2800|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[T-covering](https://oj.uz/problem/view/eJOI19_covering){:target="_blank"}|2900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-ojuz: [Oj.uz](https://oj.uz){:target="_blank"}|

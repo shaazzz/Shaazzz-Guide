@@ -33,18 +33,19 @@ sort(v.begin(), v.end()); // 1 4 5
 int idx = lower_bound(v.begin(), v.end(), 4) - v.begin(); // (1)!
 cout << idx << endl; // 1
 
+int n = 3;
 vector<vector<int>> g(n); // (2)!
 g[0].push_back(1);
 ```
 
-1. روی وکتور مرتب‌شده می‌توان با `#!cpp lower_bound` و `#!cpp upper_bound` [جستجوی دودویی](/Level1/binary_search/) انجام داد. این توابع ایتریتور برمی‌گردانند و با کم کردن `#!cpp v.begin()` به اندیس تبدیل می‌شوند.
+1. روی وکتور مرتب‌شده می‌توان با `#!cpp lower_bound` و `#!cpp upper_bound` [جستجوی دودویی](/Level1/binary_search/) انجام داد. این توابع ایتریتور (نشانی یک جایگاه در وکتور) برمی‌گردانند و با کم کردن `#!cpp v.begin()` به اندیس تبدیل می‌شوند.
 
-2. وکتوری از وکتورها، ساده‌ترین راه ساختن آرایه‌ی دوبعدی با سطرهایی با طول متفاوت است؛ مثلا برای نگه داشتن [لیست مجاورت گراف](/Level2/dfs/).
+2. وکتوری از وکتورها، ساده‌ترین راه ساختن آرایه‌ی دوبعدی با سطرهایی با طول متفاوت است؛ در مثال بالا سه سطر خالی ساخته‌ایم و عدد یک را به سطر اول اضافه کرده‌ایم. بعدا در [درس DFS](/Level2/dfs/) هم از این ساختار استفاده می‌کنیم.
 
-دسترسی با اندیس، `#!cpp push_back` و `#!cpp pop_back` از $O(1)$ هستند. اما درج یا حذف از وسط وکتور (`#!cpp insert` و `#!cpp erase`) نیاز به جابه‌جا کردن اعضای بعدی دارد و $O(n)$ است.
+دسترسی با اندیس و `#!cpp pop_back` از $O(1)$ هستند. برای `#!cpp push_back` گاهی فضای وکتور پر می‌شود و باید تمام اعضا را به حافظه‌ی بزرگ‌تری منتقل کنیم. آن یک درج ممکن است $O(n)$ طول بکشد، اما $n$ بار اضافه کردن به انتهای وکتور خالی روی هم $O(n)$ زمان می‌برد. به همین دلیل می‌گوییم هزینه‌ی هر درج **سرشکن** $O(1)$ است. درج یا حذف از وسط وکتور به جابه‌جایی اعضای بعدی نیاز دارد و $O(n)$ است.
 
 !!! warning ""
-    دسترسی به اندیسی خارج از بازه‌ی وکتور (مثلا `#!cpp v[v.size()]`) خطا نمی‌دهد، اما رفتار برنامه نامشخص می‌شود و معمولا به جواب اشتباه یا Runtime Error می‌انجامد. همچنین `#!cpp v.size()` از نوع بدون علامت است؛ عبارت `#!cpp v.size() - 1` وقتی وکتور خالی است عددی بسیار بزرگ می‌شود، پس بهتر است آن را به `#!cpp int` تبدیل کنید.
+    دسترسی به اندیسی خارج از بازه‌ی وکتور (مثلا `#!cpp v[v.size()]`) لزوما خطا نمی‌دهد، اما رفتار برنامه نامشخص می‌شود و معمولا به جواب اشتباه یا Runtime Error می‌انجامد. همچنین `#!cpp v.size()` از نوع بدون علامت است؛ عبارت `#!cpp v.size() - 1` وقتی وکتور خالی است عددی بسیار بزرگ می‌شود، پس بهتر است آن را به `#!cpp int` تبدیل کنید.
 
 #### زوج (Pair)
 
@@ -178,7 +179,7 @@ pq.pop();
 cout << pq.top() << endl; // 10
 ```
 
-`#!cpp push` و `#!cpp pop` از $O(\log n)$ و `#!cpp top` از $O(1)$ است.
+دیدن `#!cpp top` از $O(1)$ و حذف با `#!cpp pop` از $O(\log n)$ است. درج با `#!cpp push` هم سرشکن $O(\log n)$ است، چون صف اولویت به طور پیش‌فرض اعضایش را در وکتور نگه می‌دارد و ممکن است هنگام درج مجبور به جابه‌جایی کل وکتور شود.
 
 #### کوچک‌ترین عضو
 
@@ -283,7 +284,7 @@ if (it != st.end())
 
 ### مولتی‌ست (Multiset)
 
-مولتی‌ست همان ست است با این تفاوت که مقادیر تکراری را هم نگه می‌دارد. همه‌ی عملیات‌ها مثل ست $O(\log n)$ هستند.
+مولتی‌ست مثل ست است، با این تفاوت که مقادیر تکراری را هم نگه می‌دارد. درج و جستجو $O(\log n)$ زمان می‌برند. اما اگر $k$ نسخه از $x$ داشته باشیم، شمردن یا حذف همه‌ی آن‌ها با `#!cpp count(x)` یا `#!cpp erase(x)` از $O(\log n + k)$ است. حذف یک نسخه با داشتن ایتریتورش سرشکن $O(1)$ است؛ زمان پیدا کردن ایتریتور را باید جدا حساب کنیم.
 
 ```cpp linenums="1"
 
@@ -420,15 +421,15 @@ cout << it->first << ' ' << it->second << endl; // ali 20
 
 ### کدام را انتخاب کنیم؟
 
-| داده‌ساختار | مرتب | تکراری | درج / حذف | جستجو |
+| داده‌ساختار | مرتب | تکراری | درج / حذف | دسترسی یا جستجو |
 | :--- | :---: | :---: | :---: | :---: |
-| `vector` | ✗ | ✓ | $O(1)$ انتها، $O(n)$ وسط | $O(1)$ با اندیس |
+| `vector` | ✗ | ✓ | $O(1)$ انتها (درج سرشکن)، $O(n)$ وسط | $O(1)$ با اندیس |
 | `stack` | ✗ | ✓ | $O(1)$ | فقط بالا |
-| `queue` | ✗ | ✓ | $O(1)$ | فقط ابتدا |
+| `queue` | ✗ | ✓ | $O(1)$ | ابتدا و انتها با `front()` و `back()` |
 | `deque` | ✗ | ✓ | $O(1)$ (دو سر) | $O(1)$ با اندیس |
-| `priority_queue` | بر اساس اولویت | ✓ | $O(\log n)$ | فقط بیشینه، $O(1)$ |
+| `priority_queue` | بر اساس اولویت | ✓ | $O(\log n)$ (درج سرشکن) | بالاترین اولویت طبق مقایسه‌گر (پیش‌فرض بیشینه)، $O(1)$ |
 | `set` / `map` | ✓ | ✗ | $O(\log n)$ | $O(\log n)$ |
-| `multiset` | ✓ | ✓ | $O(\log n)$ | $O(\log n)$ |
+| `multiset` | ✓ | ✓ | درج $O(\log n)$، حذف کلید $O(\log n+k)$ | `find` از $O(\log n)$، `count` از $O(\log n+k)$ |
 | `unordered_set` / `unordered_map` | ✗ | ✗ | $O(1)$ میانگین | $O(1)$ میانگین |
 
 + به دسترسی با اندیس نیاز دارید یا فقط به انتها اضافه می‌کنید: وکتور.
@@ -438,6 +439,44 @@ cout << it->first << ' ' << it->second << endl; // ali 20
 + در هر لحظه بزرگ‌ترین یا کوچک‌ترین عضو را می‌خواهید: صف اولویت.
 + اعضا باید مرتب باشند یا به `#!cpp lower_bound` نیاز دارید: ست و مپ (با تکرار: مولتی‌ست).
 + ترتیب مهم نیست و فقط سرعت می‌خواهید: نسخه‌های نامرتب.
+
+### مسئله: خرید بلیت
+
+قیمت $n$ بلیت را داریم. هر کدام از $q$ نفر به نوبت بودجه‌اش را می‌گوید و گران‌ترین بلیت باقی‌مانده‌ای را که می‌تواند بخرد، می‌خرد. برای هر نفر قیمت بلیت خریداری‌شده را چاپ کنید و اگر نتوانست بلیتی بخرد، $-1$ چاپ کنید. فرض کنید $n\geq1$ است و قیمت‌ها و بودجه‌ها اعداد صحیح مثبت تا $10^9$ هستند. ممکن است چند بلیت هم‌قیمت باشند.
+
+مثلا اگر قیمت‌ها $4, 7, 7, 10$ و بودجه‌ها به ترتیب $8, 7, 3, 9$ باشند، جواب‌ها $7, 7, -1, 4$ هستند. چرا نفر چهارم بلیت $7$ را نمی‌خرد؟
+
+???+ success "راه حل"
+    بعد از هر خرید باید فقط **یک** بلیت را حذف کنیم؛ پس به جای ست از مولتی‌ست استفاده می‌کنیم. حالا برای بودجه‌ی $x$، اولین بلیت **گران‌تر** از $x$ را با `#!cpp upper_bound(x)` پیدا می‌کنیم. تمام بلیت‌های قبل از آن قابل خریدند، پس آخرینشان همان بلیتی است که می‌خواهیم.
+
+    ```cpp linenums="1"
+    int n, q;
+    cin >> n >> q;
+    multiset<int> tickets;
+    for (int i = 0; i < n; i++) {
+        int price;
+        cin >> price;
+        tickets.insert(price);
+    }
+    while (q--) {
+        int x;
+        cin >> x;
+        auto it = tickets.upper_bound(x);
+        if (it == tickets.begin()) { // (1)!
+            cout << -1 << '\n';
+            continue;
+        }
+        --it; // (2)!
+        cout << *it << '\n';
+        tickets.erase(it); // (3)!
+    }
+    ```
+
+    1. اگر از همان ابتدا قیمت‌ها زیاد باشند یا اصلا بلیتی نمانده باشد، عضوی قبل از این ایتریتور وجود ندارد.
+    2. حتی اگر `#!cpp it` برابر `#!cpp tickets.end()` باشد، یک قدم عقب رفتن ما را به آخرین بلیت می‌رساند. با `#!cpp lower_bound` ممکن بود از روی قیمت دقیقا برابر بودجه رد شویم.
+    3. اگر به جای ایتریتور، قیمت را می‌دادیم، در خرید اول هر دو بلیت $7$ حذف می‌شدند.
+
+    پس بعد از هر نفر دقیقا بلیت‌های فروخته‌نشده در مولتی‌ست می‌مانند. زمان کل $O((n+q)\log(n+1))$ و حافظه $O(n)$ است.
 
 ### منابع بیشتر
 
@@ -452,5 +491,11 @@ cout << it->first << ' ' << it->second << endl; // ali 20
 </form> | سوال | سختی | تگ ها | جاج | 
 | :-----: | :----: | :----: | :----: | 
 |[Distinct Numbers](https://cses.fi/ckvo8q5wh/task/1621){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
+|[Max - Min Query](https://atcoder.jp/contests/abc253/tasks/abc253_c){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
+|[Sum of Two Values](https://cses.fi/problemset/task/1640){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[Concert Tickets](https://cses.fi/alon/task/1091){:target="_blank"}|1100|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
+|[Same Differences](https://codeforces.com/contest/1520/problem/D){:target="_blank"}|1200|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Cutting Woods](https://atcoder.jp/contests/abc217/tasks/abc217_d){:target="_blank"}|1200|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
 |[Registration System](https://codeforces.com/problemset/problem/4/C){:target="_blank"}|1300|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Room Allocation](https://cses.fi/problemset/task/1164){:target="_blank"}|1500|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
+|[Smart Infants](https://atcoder.jp/contests/abc170/tasks/abc170_e){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|

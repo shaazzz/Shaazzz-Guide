@@ -8,6 +8,8 @@ comments: true
 ## توضیحات 
 در بسیاری از مسائل، مخصوصا مسائل شمارشی، نیاز داریم توان یک عدد را سریع حساب کنیم. در این بخش الگوریتمی ارائه می‌دهیم که $a^x$ را در $O(\log x)$ محاسبه می‌کند. معمولا چون این عدد خیلی بزرگ می‌شود، باقی‌مانده‌ی آن را بر یک عدد ثابت مانند $mod$ می‌خواهند.
 
+فرض می‌کنیم $x$ نامنفی است و برای توان صفر، جواب را $1$ می‌گیریم. اگر هر کدام از دو عامل را با باقی‌مانده‌اش جایگزین کنیم، حاصل‌ضرب فقط به اندازه‌ی مضربی از پیمانه تغییر می‌کند. پس **قبل** از اولین ضرب هم پایه را کوچک می‌کنیم تا سرریز نشود. برای پایه‌ی منفی، `#!cpp %` ممکن است منفی شود؛ با اضافه کردن پیمانه و یک بار دیگر باقی‌مانده گرفتن، عددی بین صفر و $mod-1$ به دست می‌آید.
+
 ### راه حل ساده
 
 ساده‌ترین راه برای محاسبه‌ی $a^x$ این است که $x$ بار ضرب انجام دهیم و بعد از هر ضرب، باقی‌مانده را بر $mod$ بگیریم.
@@ -18,9 +20,10 @@ long long a, x, mod = 1e9 + 7;
 
 int main() {
     cin >> a >> x;
+    a = (a % mod + mod) % mod;
 
     long long res = 1;
-    for (long long i = 1; i <= x; i++) {
+    for (long long i = 0; i < x; i++) {
         res *= a;
         res %= mod;
     }
@@ -56,13 +59,13 @@ long long poww(long long a, long long x) {
 
 int main() {
     cin >> A >> X;
-    cout << poww(A % mod, X) << endl; // (2)!
+    cout << poww((A % mod + mod) % mod, X) << endl; // (2)!
 }
 ```
 
 1. چون خود $a$ را به توان ۲ رساندیم، دیگر نیازی به محاسبه‌ی $r \times r$ نیست. همچنین `#!cpp x / 2` در <span dir="ltr">C++</span> خودبه‌خود کف تقسیم را حساب می‌کند.
 
-2. قبل از شروع، $a$ را به پیمانه‌ی $mod$ می‌بریم؛ اگر $a$ خودش بزرگ باشد (مثلا تا $10^{18}$)، حاصل $a \times a$ در `#!cpp long long` جا نمی‌شود. اگر $a$ ممکن است منفی باشد، به جای آن `#!cpp (A % mod + mod) % mod` بنویسید.
+2. قبل از شروع، $a$ را به پیمانه‌ی $mod$ می‌بریم؛ اگر $a$ خودش بزرگ باشد (مثلا تا $10^{18}$)، حاصل $a \times a$ در `#!cpp long long` جا نمی‌شود. برای پایه‌ی منفی هم همان روش ابتدای درس را به کار برده‌ایم.
 
 ### روش غیربازگشتی
 
@@ -75,7 +78,7 @@ $$a^{2^i} = a^{2^{i-1}} \times a^{2^{i-1}}$$
 long long A, X, mod = 1e9 + 7;
 
 long long poww(long long a, long long x) {
-    a %= mod; // (3)!
+    a = (a % mod + mod) % mod; // (3)!
     long long result = 1;
     while (x > 0) {
         if (x % 2 == 1) { // (1)!
@@ -102,16 +105,9 @@ int main() {
 !!! warning ""
     حاصل ضرب دو عدد کوچک‌تر از $10^9 + 7$ در `#!cpp int` جا نمی‌شود؛ حتما از `#!cpp long long` استفاده کنید.
 
-!!! tip "کوچک کردن توان"
-    اگر $mod$ عددی اول مانند $p$ باشد و $a$ بر $p$ بخش‌پذیر نباشد، طبق [قضیه‌ی کوچک فرما](/Level2/fermat/) داریم $a^{p-1} \equiv 1 \pmod p$. پس توان‌ها به پیمانه‌ی $p - 1$ تکرار می‌شوند و می‌توان نوشت
-
-    $$a^x \equiv a^{x \bmod (p-1)} \pmod p$$
-
-    این نکته وقتی به کار می‌آید که خود $x$ در `#!cpp long long` جا نشود؛ مثلا $x$ یک عدد خیلی بزرگ به صورت رشته باشد یا خودش حاصل یک توان مانند $b^c$ باشد. در این حالت کافی است $x$ را به پیمانه‌ی $p - 1$ حساب کنیم (نه $p$!) و سپس توان دودویی را اجرا کنیم.
-
 ### کاربرد ها
 
-خیلی وقت‌ها نیاز داریم به کمک [قضیه‌ی کوچک فرما](/Level2/fermat/) یک تقسیم را به پیمانه‌ی $mod$ انجام دهیم. مثلا برای به دست آوردن $\frac{1}{a}$ به پیمانه‌ی $mod$ باید $a^{mod-2}$ را حساب کنیم که اگر $mod$ بزرگ باشد، به الگوریتمی سریع‌تر از $O(mod)$ نیاز داریم و دقیقا همین روش به کار می‌آید. همچنین از همین ایده برای به توان رساندن ماتریس‌ها هم استفاده می‌شود.
+در [درس بعد](/Level2/fermat/) می‌بینیم که برای $mod>1$، تقسیم بر $a$ وقتی ممکن است که $\gcd(a,mod)=1$ باشد. برای پیمانه‌ی اول و پایه‌ای که مضرب آن نیست، می‌توانیم این تقسیم را به یک توان‌رسانی سریع تبدیل کنیم. در همان درس دلیلش را می‌بینیم.
 
 ### منابع بیشتر
 
@@ -123,5 +119,9 @@ int main() {
   <input type="submit" value="Submit" class="md-button cf-handel-button">
 </form> | سوال | سختی | تگ ها | جاج | 
 | :-----: | :----: | :----: | :----: | 
+|[Exponentiation](https://cses.fi/problemset/task/1095){:target="_blank"}|1100|<details> <summary>Spoiler</summary> <ul><li>[محاسبه توان پیمانه دار](/Level2/power){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[Count Good Numbers](https://leetcode.com/problems/count-good-numbers/description/){:target="_blank"}|1500|<details> <summary>Spoiler</summary> <ul><li>[محاسبه توان پیمانه دار](/Level2/power){:target="_blank"}</li></ul> </details>|:judge-leetcode: [LeetCode](https://leetcode.com/){:target="_blank"}|
+|[Integer Sequence Fair](https://atcoder.jp/contests/abc228/tasks/abc228_e){:target="_blank"}|1500|<details> <summary>Spoiler</summary> <ul><li>[محاسبه توان پیمانه دار](/Level2/power){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
 |[Parking Lot](https://codeforces.com/problemset/problem/630/I){:target="_blank"}|1700|<details> <summary>Spoiler</summary> <ul><li>[محاسبه توان پیمانه دار](/Level2/power){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Primes and Multiplication](https://codeforces.com/contest/1228/problem/C){:target="_blank"}|1700|<details> <summary>Spoiler</summary> <ul><li>[محاسبه توان پیمانه دار](/Level2/power){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Count Pairs](https://codeforces.com/contest/1188/problem/B){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[محاسبه توان پیمانه دار](/Level2/power){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|

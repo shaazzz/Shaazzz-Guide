@@ -8,9 +8,11 @@ comments: true
 ## توضیحات 
 بزرگ‌ترین مقسوم‌علیه مشترک (GCD) دو عدد $A$ و $B$، بزرگ‌ترین عددی است که هر دوی آن‌ها بر آن بخش‌پذیر باشند و آن را با $\gcd(A, B)$ نشان می‌دهیم. الگوریتم اقلیدس یکی از قدیمی‌ترین و ساده‌ترین روش‌ها برای پیدا کردن ب.م.م دو عدد است که در این بخش با آن آشنا می‌شویم.
 
+در این درس $A,B$ نامنفی‌اند. اگر یکی صفر باشد، ب.م.م همان عدد دیگر است. برای دو صفر، به قرارداد ب.م.م را صفر می‌گیریم؛ این حالت از تعریف «بزرگ‌ترین مقسوم‌علیه» به دست نمی‌آید.
+
 ### الگوریتم اقلیدس
 
-فرض کنید دو عدد $A$ و $B$ داده شده‌اند و بدون کاستن از کلیت مسئله $A \geq B$ است. ایده‌ی اصلی این است که ب.م.م $A$ و $B$ با ب.م.م $B$ و باقی‌مانده‌ی تقسیم $A$ بر $B$ برابر است:
+فرض کنید دو عدد $A$ و $B$ داده شده‌اند و بدون کاستن از کلیت مسئله $A \geq B$ است. برای $B>0$ ایده‌ی اصلی این است که ب.م.م $A$ و $B$ با ب.م.م $B$ و باقی‌مانده‌ی تقسیم $A$ بر $B$ برابر است:
 
 $$\gcd(A, B) = \gcd(B, A \bmod B)$$
 
@@ -50,20 +52,20 @@ int gcd(int a, int b) {
 
 #### تابع آماده‌ی <span dir="ltr">C++</span>
 
-خود <span dir="ltr">C++</span> تابع `#!cpp __gcd` را دارد که همین کار را انجام می‌دهد (در نسخه‌های جدیدتر <span dir="ltr">C++</span> تابع استاندارد `#!cpp gcd` هم وجود دارد).
+از استاندارد <span dir="ltr">C++17</span> به بعد، تابع `#!cpp std::gcd` در `#!cpp <numeric>` در دسترس است. `#!cpp __gcd` که گاهی در کدها می‌بینید مخصوص GNU است.
 
 ```cpp linenums="1"
 
 int main() {
     int A, B;
     cin >> A >> B;
-    cout << __gcd(A, B) << endl;
+    cout << std::gcd(A, B) << endl;
 }
 ```
 
 ### پیچیدگی زمانی
 
-پیچیدگی زمانی الگوریتم اقلیدس $O(\log(\min(A, B)))$ است. دلیل آن این است که در هر دو مرحله، عدد بزرگ‌تر حداقل نصف می‌شود.
+برای دو ورودی مثبت، پیچیدگی زمانی الگوریتم اقلیدس $O(\log(\min(A, B)))$ است. دلیل آن این است که در هر دو مرحله، عدد بزرگ‌تر حداقل نصف می‌شود.
 
 ??? success "اثبات"
     فرض کنید $B \leq A$ باشد (اگر این‌طور نباشد، بعد از یک مرحله جای دو عدد عوض می‌شود). می‌خواهیم نشان دهیم $A \bmod B \leq \frac{A}{2}$ است. دو حالت داریم:
@@ -77,12 +79,12 @@ int main() {
 
 #### کوچک‌ترین مضرب مشترک
 
-با داشتن ب.م.م، می‌توان کوچک‌ترین مضرب مشترک (LCM) دو عدد را هم به دست آورد:
+اگر یکی از دو عدد صفر باشد، ک.م.م را صفر می‌گیریم و سراغ تقسیم نمی‌رویم. برای دو عدد مثبت با داشتن ب.م.م، می‌توان کوچک‌ترین مضرب مشترک (LCM) دو عدد را هم به دست آورد:
 
 $$\text{lcm}(A, B) = \frac{A \times B}{\gcd(A, B)}$$
 
 !!! warning ""
-    برای جلوگیری از سرریز (overflow)، بهتر است ابتدا $A$ را بر $\gcd(A, B)$ تقسیم کنید و سپس در $B$ ضرب کنید.
+    برای جلوگیری از سرریز (overflow)، بهتر است ابتدا $A$ را بر $\gcd(A, B)$ تقسیم کنید و سپس در $B$ ضرب کنید. خود جواب هم باید در نوع انتخابی جا شود؛ برای دو ورودی `#!cpp int` از `#!cpp 1LL * (A / std::gcd(A, B)) * B` استفاده کنید.
 
 #### مثال
 
@@ -111,7 +113,13 @@ $$\text{lcm}(A, B) = \frac{A \times B}{\gcd(A, B)}$$
   <input type="submit" value="Submit" class="md-button cf-handel-button">
 </form> | سوال | سختی | تگ ها | جاج | 
 | :-----: | :----: | :----: | :----: | 
+|[Maximum GCD](https://codeforces.com/contest/1370/problem/A){:target="_blank"}|800|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Two Divisors](https://codeforces.com/contest/1916/problem/B){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[GCD on Blackboard](https://atcoder.jp/contests/abc125/tasks/abc125_c){:target="_blank"}|1100|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
 |[Big Vova](https://codeforces.com/contest/1407/problem/B){:target="_blank"}|1300|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Modified GCD](https://codeforces.com/contest/75/problem/C){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Enlarge GCD](https://codeforces.com/contest/1034/problem/A){:target="_blank"}|1800|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Line](https://codeforces.com/contest/7/problem/C){:target="_blank"}|1800|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Count GCD](https://codeforces.com/contest/1750/problem/D){:target="_blank"}|1800|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[GCD Counting](https://codeforces.com/contest/990/problem/G){:target="_blank"}|2400|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Ehab and the Expected GCD Problem](https://codeforces.com/contest/1174/problem/E){:target="_blank"}|2500|<details> <summary>Spoiler</summary> <ul><li>[بزرگ ترین مقسوم علیه مشترک (ب.م.م)](/Level2/gcd){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|

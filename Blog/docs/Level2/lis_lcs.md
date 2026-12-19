@@ -14,6 +14,12 @@ comments: true
 
 آرایه‌ی $a_1, a_2, \dots, a_N$ به طول $N$ $(1 \leq N \leq 10^6)$ داده شده است که $1 \leq a_i \leq 10^9$. طول بلندترین زیردنباله‌ی اکیدا صعودی آن (یعنی $b_1 < b_2 < \dots < b_K$) چقدر است؟
 
+#### چرا یک زیردنباله کافی نیست؟
+
+اگر [حریصانه](/Level1/greedy/) هر عدد بزرگ‌تر از آخرین انتخاب را برداریم، در $[1,5,2,3,4]$ به $[1,5]$ می‌رسیم و $[1,2,3,4]$ را از دست می‌دهیم. پس گاهی بهتر است از یک عدد بزرگ بگذریم.
+
+حالا شاید بخواهیم با [استک یکنوا](/Level2/stack/) هر بار که عدد کوچک‌تری رسید، همه‌ی عددهای بزرگ‌تر یا مساوی را از بالای استک حذف کنیم. در $[2,3,4,1,5]$ با رسیدن $1$ هر سه عدد قبلی پاک می‌شوند. حتی بیشترین اندازه‌ی استک در طول کار $3$ است، ولی $[2,3,4,5]$ طول $4$ دارد. پس باید هم امکان شروع دوباره با $1$ را نگه داریم و هم امکان ادامه دادن زیردنباله‌ی قبلی را.
+
 #### راه حل $O(N^2)$
 
 اولین تعریفی که به ذهن می‌رسد این است: $f[i]$ طول بلندترین زیردنباله‌ی صعودی‌ای باشد که **به $a_i$ ختم می‌شود**. برای محاسبه‌ی $f[i]$ باید عضو قبل از $a_i$ در زیردنباله را انتخاب کنیم؛ این عضو یک $a_j$ با $j < i$ و $a_j < a_i$ است و بهترین انتخاب، آن $j$ای است که $f[j]$ بیشینه باشد:
@@ -42,21 +48,35 @@ cout << *max_element(f.begin() + 1, f.end()) << endl;
 
 #### راه حل $O(N \log N)$
 
-آرایه‌ی $dp$ را با این تعریف می‌سازیم: $dp[i]$ کوچک‌ترین عددی است که یک زیردنباله‌ی صعودی به طول $i$ (بین اعضایی که تا حالا دیده‌ایم) می‌تواند به آن ختم شود. در ابتدا $dp[0] = 0$ و بقیه‌ی خانه‌ها بی‌نهایت هستند، چون هنوز هیچ زیردنباله‌ای با طول بیشتر از صفر نداریم. سپس روی آرایه‌ی $a$ حرکت می‌کنیم و $dp$ را به‌روز می‌کنیم. در پایان، جواب اندیس آخرین خانه‌ی غیر بی‌نهایت است.
+فرض کنید دو زیردنباله‌ی صعودی هم‌طول داریم که یکی به $5$ و دیگری به $2$ ختم می‌شود. هر عددی که بتواند اولی را ادامه دهد، دومی را هم ادامه می‌دهد. پس برای هر طول، نگه داشتن **کوچک‌ترین انتهای ممکن** کافی است.
 
-ادعا می‌کنیم آرایه‌ی $dp$ همیشه اکیدا صعودی است.
+حالت $D[i][j]$ را کوچک‌ترین مقدار انتهایی یک زیردنباله‌ی اکیدا صعودی به طول $j$ در بین $i$ عضو اول تعریف می‌کنیم. اگر چنین زیردنباله‌ای نداریم، مقدار را بی‌نهایت می‌گذاریم. برای طول صفر هم مقدار کمکی $0$ را می‌گذاریم، چون همه‌ی ورودی‌ها مثبت‌اند. اگر اعداد منفی هم مجاز باشند، این مقدار کمکی باید از همه‌ی ورودی‌ها کوچک‌تر باشد.
+
+!!! tip "پس چرا در کد فقط یک اندیس داریم؟"
+    قبل از خواندن $a_i$، آرایه‌ی $dp$ سطر $D[i-1]$ است. با بررسی $a_i$ آن را به سطر $D[i]$ تبدیل می‌کنیم. پس **حالت دو اندیس دارد**، اما مثل [کوله‌پشتی](/Level2/knapsack/) برای صرفه‌جویی در حافظه فقط یک سطر را نگه می‌داریم. در پایان، بزرگ‌ترین اندیس با مقدار متناهی جواب است.
+
+    | اعضای دیده‌شده | $dp[0]$ | $dp[1]$ | $dp[2]$ | $dp[3]$ |
+    | --- | --- | --- | --- | --- |
+    | هیچ‌کدام | $0$ | $\infty$ | $\infty$ | $\infty$ |
+    | $3$ | $0$ | $3$ | $\infty$ | $\infty$ |
+    | $3,5$ | $0$ | $3$ | $5$ | $\infty$ |
+    | $3,5,2$ | $0$ | $2$ | $5$ | $\infty$ |
+
+    در سطر آخر، طول یک بهتر شده ولی برای طول دو هنوز همان $[3,5]$ را داریم.
+
+بخش متناهی $dp$ اکیدا صعودی است. بعد از آن ممکن است چند بی‌نهایت کنار هم باشند، پس کل آرایه **نامنزولی** است.
 
 ??? success "اثبات"
-    فرض خلف کنید $j$ای وجود دارد که $dp[j] \leq dp[j-1]$. زیردنباله‌ی طول $j$ که به $dp[j]$ ختم می‌شود را در نظر بگیرید و عضو آخر آن را حذف کنید. زیردنباله‌ای به طول $j-1$ می‌ماند که عضو آخرش اکیدا کوچک‌تر از $dp[j]$ و در نتیجه کوچک‌تر از $dp[j-1]$ است؛ این با کمینه بودن $dp[j-1]$ در تناقض است.
+    برای هر طول ممکن $j\geq2$، از زیردنباله‌ای با انتهای $dp[j]$ عضو آخر را حذف می‌کنیم. انتهای باقی‌مانده از $dp[j]$ کوچک‌تر است و $dp[j-1]$ از آن بیشتر نیست. پس $dp[j-1]<dp[j]$. برای طول یک هم از مثبت بودن ورودی استفاده می‌کنیم. با حذف عضو آخر می‌بینیم که هیچ طول ناممکنی بین دو طول ممکن نیست.
 
-حال فرض کنید به $a_i$ رسیده‌ایم. $j$ را اولین اندیسی بگیرید که $dp[j] \geq a_i$ است. ادعا می‌کنیم تنها خانه‌ای که تغییر می‌کند $dp[j]$ است و مقدار جدید آن $a_i$ می‌شود.
+حال فرض کنید به $a_i$ رسیده‌ایم. $j$ را اولین اندیسی بگیرید که $dp[j]\geq a_i$ است. برای ساختن سطر بعد فقط کافی است $dp[j]$ را برابر $a_i$ بگذاریم. پس **حداکثر یک خانه** تغییر می‌کند؛ در صورت تساوی حتی همین خانه هم عوض نمی‌شود.
 
 ??? success "اثبات"
-    طبق تعریف $j$، داریم $dp[j-1] < a_i$. پس اگر $a_i$ را به انتهای زیردنباله‌ی طول $j-1$ اضافه کنیم، یک زیردنباله‌ی طول $j$ با انتهای $a_i$ ساخته‌ایم و چون $a_i \leq dp[j]$ است، $dp[j]$ به $a_i$ تغییر می‌کند.
+    طبق تعریف $j$، داریم $dp[j-1] < a_i$. پس اگر $a_i$ را به انتهای زیردنباله‌ی طول $j-1$ اضافه کنیم، یک زیردنباله‌ی طول $j$ با انتهای $a_i$ ساخته‌ایم و چون $a_i \leq dp[j]$ است، $dp[j]$ برابر $a_i$ می‌شود.
 
     خانه‌های $dp[0], \dots, dp[j-1]$ همه از $a_i$ کوچک‌ترند، پس زیردنباله‌ای که به $a_i$ ختم شود نمی‌تواند آن‌ها را بهتر کند. برای خانه‌های $dp[j+1]$ به بعد هم باید زیردنباله‌ای به طول حداقل $j$ با انتهای کوچک‌تر از $a_i$ داشته باشیم که طبق تعریف $j$ وجود ندارد.
 
-چون $dp$ صعودی است، اندیس $j$ را می‌توان با [باینری سرچ](/Level1/binary_search/) پیدا کرد.
+چون $dp$ نامنزولی است، اندیس $j$ را می‌توان با [باینری سرچ](/Level1/binary_search/) پیدا کرد.
 
 #### پیچیدگی زمانی
 
@@ -296,10 +316,15 @@ cout << dp[n][m] << endl;
 | :-----: | :----: | :----: | :----: | 
 |[Towers](https://cses.fi/problemset/task/1073){:target="_blank"}|1100|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[North-East](https://codeforces.com/problemsets/acmsguru/problem/99999/521){:target="_blank"}|1200|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
+|[Longest Common Subsequence](https://cses.fi/problemset/task/3403){:target="_blank"}|1300|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[Consecutive Subsequence](https://codeforces.com/contest/977/problem/F){:target="_blank"}|1400|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Edit Distance](https://cses.fi/problemset/task/1639){:target="_blank"}|1400|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[LCS on Permutations](https://codeforces.com/gym/102951/problem/C){:target="_blank"}|1500|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Gym](https://codeforces.com/gyms){:target="_blank"}|
+|[Bubble Sort Graph](https://codeforces.com/problemset/problem/340/D){:target="_blank"}|1500|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Cow Jog](https://usaco.org/index.php?page=viewproblem2&cpid=496){:target="_blank"}|1700|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
 |[ Korney Korneevich and XOR (easy version)](https://codeforces.com/contest/1582/problem/F1){:target="_blank"}|1700|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[LCIS](https://codeforces.com/contest/10/problem/D){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Tourist](https://codeforces.com/contest/76/problem/F){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[LIS of Sequence](https://codeforces.com/problemset/problem/486/E){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Global Warming](https://oj.uz/problem/view/CEOI18_glo){:target="_blank"}|2400|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-ojuz: [Oj.uz](https://oj.uz){:target="_blank"}|
+|[Longest Increasing Subsequence](https://codeforces.com/contest/568/problem/E){:target="_blank"}|3000|<details> <summary>Spoiler</summary> <ul><li>[LIS و LCS](/Level2/lis_lcs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|

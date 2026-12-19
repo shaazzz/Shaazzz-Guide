@@ -25,9 +25,11 @@ comments: true
 
 مثل گراف بدون جهت، معمولا از لیست مجاورت استفاده می‌کنیم. تنها تفاوت این است که برای یال $u \rightarrow v$ فقط $v$ را به لیست $u$ اضافه می‌کنیم و $u$ را به لیست $v$ اضافه نمی‌کنیم.
 
+در کدهای این درس راس‌ها از $1$ تا $n$ شماره‌گذاری می‌شوند و در مثال‌های با آرایه‌ی ثابت $n\leq10^5$ است.
+
 ```cpp linenums="1"
 
-const int MAXN = 100000;
+const int MAXN = 100000 + 5;
 
 vector<int> adj[MAXN];
 
@@ -52,7 +54,7 @@ int main() {
 
 ```cpp linenums="1"
 
-const int MAXN = 100000;
+const int MAXN = 100000 + 5;
 
 vector<int> adj[MAXN];
 bool visited[MAXN];
@@ -85,7 +87,7 @@ void dfs(int v) {
 در گراف معکوس، مسیر $u \rightarrow \dots \rightarrow v$ به مسیر $v \rightarrow \dots \rightarrow u$ تبدیل می‌شود. پس «راس‌هایی که در گراف اصلی به $v$ می‌رسند» دقیقا همان «راس‌های قابل دسترس از $v$ در گراف معکوس» هستند و با یک DFS معمولی از $v$ روی گراف معکوس پیدا می‌شوند.
 
 ```cpp linenums="1"
-
+const int MAXN = 100000 + 5;
 vector<int> adj[MAXN], radj[MAXN];
 
 int main() {
@@ -114,13 +116,16 @@ int main() {
 اگر از راسی شروع کنیم و مدام $nxt$ را دنبال کنیم، چون تعداد راس‌ها متناهی است، دیر یا زود به راسی می‌رسیم که قبلا دیده‌ایم و از آن‌جا به بعد در یک دور می‌چرخیم. پس هر مولفه‌ی گراف تابعی دقیقا یک دور دارد و بقیه‌ی راس‌ها با مسیرهایی به این دور وصل می‌شوند (در شکل بالا دور $1 \rightarrow 2 \rightarrow 3 \rightarrow 1$ و مسیر $5 \rightarrow 4 \rightarrow 1$).
 
 ??? success "چرا هر مولفه دقیقا یک دور دارد؟"
-    حداقل یک دور دارد، چون با دنبال کردن $nxt$ از هر راس حتما به تکرار می‌رسیم. از طرف دیگر، دو دور متفاوت نمی‌توانند در یک مولفه باشند: اگر راس $v$ روی دوری باشد، $nxt_v$ هم روی همان دور است و این یعنی با حرکت از هر راس روی دور، هیچ‌وقت نمی‌توان به دور دیگری رسید. مسیرهای بیرون دور هم به دلیل درجه‌ی خروجی $1$ تنها یک ادامه دارند و در نهایت به همان دور می‌رسند.
+    منظور از مولفه در این‌جا مولفه‌ی همبند **بعد از نادیده گرفتن جهت یال‌ها** است. از هر راس که شروع کنیم سرانجام به یک دور می‌رسیم. برای هر یال $u\to v$، مسیر $u$ بعد از یک قدم دقیقا همان مسیر $v$ است. پس دو سر هر یال به یک دور می‌رسند. در یک مسیر بدون توجه به جهت یال‌ها هم این برابری را قدم به قدم به کار می‌بریم؛ بنابراین همه‌ی راس‌های یک مولفه به همان دور می‌رسند.
 
 سوال رایج در این گراف‌ها این است که با شروع از $v$ بعد از چند قدم به دور می‌رسیم و طول دور چقدر است. چون از هر راس فقط یک راه وجود دارد، کافی است مسیر را دنبال کنیم و زمان دیدن هر راس را ثبت کنیم؛ اولین راسی که دوباره دیده می‌شود شروع دور است.
 
 ```cpp linenums="1"
 
-int nxt[MAXN], seen[MAXN]; // (1)!
+int n;
+cin >> n;
+vector<int> nxt(n + 1), seen(n + 1, 0); // (1)!
+for (int i = 1; i <= n; i++) cin >> nxt[i];
 
 int v;
 cin >> v;
@@ -140,8 +145,59 @@ int cycle_len = step - tail;
 
 3. راسی که دوباره دیده می‌شود همان شروع دور است. راس‌های قبل از آن (به تعداد `#!cpp seen[v] - 1`) روی مسیر ورودی و بقیه‌ی `#!cpp step - tail` راس روی دور هستند.
 
-!!! tip "نکته"
-    اگر همین سوال را برای **همه‌ی** راس‌ها بپرسند، تکرار این حلقه برای هر راس $O(n^2)$ می‌شود. در این صورت می‌توان جواب راس‌هایی که قبلا دیده شده‌اند را دوباره استفاده کرد تا کل کار $O(n)$ شود؛ این ایده را در سوالات این بخش تمرین کنید.
+مثلا در شکل بالا با شروع از $5$ به ترتیب $5,4,1,2,3$ را می‌بینیم و دوباره به $1$ می‌رسیم. پس بعد از $2$ قدم وارد دوری به طول $3$ شده‌ایم. اگر از خود $2$ شروع کنیم، فاصله تا دور صفر است.
+
+!!! warning "دیدن یک راس به معنی روی دور بودن آن نیست"
+    عددهای `#!cpp seen` فقط برای **همین شروع** معنی دارند. مثلا اگر بعد از پیمایش قبلی از $4$ شروع کنیم، قبلا آن را دیده‌ایم ولی $4$ روی دور نیست. برای اجرای مستقل باید این شماره‌ها را از نو بسازیم؛ تکرار این کار برای تمام شروع‌ها ممکن است $O(n^2)$ زمان ببرد.
+
+#### مسئله: فاصله تا دور و طول آن برای همه‌ی راس‌ها
+
+می‌خواهیم برای هر راس دو **عدد** پیدا کنیم: فاصله تا اولین راس روی دور و طول آن دور. نمی‌خواهیم برای هر راس فهرست کامل اعضای دور را جداگانه چاپ کنیم؛ حتی در یک دور $n$تایی، اندازه‌ی چنین خروجی‌ای $n^2$ است.
+
+??? success "راه حل خطی"
+    مثل [DFS](/Level2/dfs/) سه وضعیت می‌گذاریم: ندیده ($0$)، روی مسیر فعلی ($1$) و تمام‌شده ($2$). از هر راس ندیده شروع می‌کنیم و تا وقتی به راس جدید می‌رسیم، آن را به مسیر اضافه می‌کنیم. دو حالت داریم:
+
+    + به راسی از همین مسیر رسیده‌ایم. از جای قبلی آن راس تا انتهای مسیر دقیقا یک دور است. فاصله‌ی همه‌ی اعضای این بخش صفر و طول دورشان برابر تعداد اعضای این بخش است.
+    + به راسی تمام‌شده رسیده‌ایم. جوابش را داریم و نباید دور تازه‌ای تشخیص بدهیم. مثلا اگر اول از $4$ شروع کرده باشیم و بعد از $5$ به $4$ برسیم، فقط یک قدم به فاصله‌ی $4$ اضافه می‌کنیم.
+
+    حالا مسیر را از آخر به اول می‌خوانیم. برای هر راسی که هنوز جواب ندارد، جواب راس بعدی آماده است. طول دور تغییر نمی‌کند و فاصله یکی زیاد می‌شود.
+
+    ```cpp linenums="1"
+    vector<int> state(n + 1), pos(n + 1), dist(n + 1), len(n + 1);
+    for (int start = 1; start <= n; start++) {
+        if (state[start] != 0) continue;
+        vector<int> path;
+        int v = start;
+        while (state[v] == 0) {
+            state[v] = 1;
+            pos[v] = path.size();
+            path.push_back(v);
+            v = nxt[v];
+        }
+        int end = path.size();
+        if (state[v] == 1) { // (1)!
+            int first = pos[v];
+            for (int i = first; i < end; i++) {
+                int u = path[i];
+                dist[u] = 0;
+                len[u] = end - first;
+                state[u] = 2;
+            }
+            end = first;
+        }
+        for (int i = end - 1; i >= 0; i--) { // (2)!
+            int u = path[i];
+            dist[u] = dist[nxt[u]] + 1;
+            len[u] = len[nxt[u]];
+            state[u] = 2;
+        }
+    }
+    ```
+
+    1. فقط در این حالت `#!cpp pos[v]` به مسیر فعلی مربوط است. حتی اگر یال یک راس به خودش برگردد، طول دور به درستی یک می‌شود.
+    2. اگر دور تازه‌ای پیدا کرده‌ایم، اعضای آن را از بخش باقی‌مانده کنار گذاشته‌ایم؛ وگرنه همه‌ی مسیر را برمی‌گردیم.
+
+    از همان ورودی `#!cpp nxt` کد قبل استفاده می‌کنیم. هر راس فقط یک بار وارد یک مسیر و یک بار تمام می‌شود؛ پس زمان و حافظه برای محاسبه‌ی تمام جواب‌ها $O(n)$ است.
 
 ### منابع بیشتر
 
@@ -154,7 +210,10 @@ int cycle_len = step - tail;
   <input type="submit" value="Submit" class="md-button cf-handel-button">
 </form> | سوال | سختی | تگ ها | جاج | 
 | :-----: | :----: | :----: | :----: | 
+|[Planets Cycles](https://cses.fi/problemset/task/1751){:target="_blank"}|1500|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
+|[Round Trip II](https://cses.fi/problemset/task/1678){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[Graph Without Long Directed Paths](https://codeforces.com/contest/1144/problem/F){:target="_blank"}|1800|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Cycle](https://codeforces.com/contest/117/problem/c){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Flight Routes Check ](https://cses.fi/problemset/task/1682){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[Mr. Kitayuta's Technology](https://codeforces.com/contest/505/problem/D){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Tropical Garden](https://oj.uz/problem/view/IOI11_garden){:target="_blank"}|2800|<details> <summary>Spoiler</summary> <ul><li>[گراف جهتدار (Digraph)](/Level2/digraph){:target="_blank"}</li></ul> </details>|:judge-ojuz: [Oj.uz](https://oj.uz){:target="_blank"}|
