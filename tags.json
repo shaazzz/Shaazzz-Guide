@@ -4,54 +4,109 @@
             "path": "intro.md",
             "blog_title": "مقدمه"
         },
-
         "implementation": {
             "path": "implementation.md",
             "blog_title": "پیاده سازی"
         },
-
         "recursive": {
             "path": "recursive.md",
             "blog_title": "توابع بازگشتی"
         },
-
         "bitmask": {
             "path": "bitmask.md",
             "blog_title": "عملیات های بیتی"
         },
-
         "binary_search": {
             "path": "binary_search.md",
             "blog_title": "باینری سرچ"
         },
-
         "two_pointers": {
             "path": "two_pointers.md",
             "blog_title": "Two Pointers"
         },
-
         "divide": {
             "path": "divide.md",
             "blog_title": "تقسیم و حل"
         },
-
         "sort": {
             "path": "sort.md",
             "blog_title": "مرتب سازی"
         },
-
         "prefix_sum": {
             "path": "prefix_sum.md",
-            "blog_title":"پریفیکس سام"
+            "blog_title": "پریفیکس سام"
         },
-
         "greedy": {
             "path": "greedy.md",
             "blog_title": "الگوریتم های حریصانه"
         }
     },
-
-    "Level2": {},
+    "Level2": {
+        "ds_basic": {
+            "path": "ds_basic.md",
+            "blog_title": "داده ساختار های مقدماتی"
+        },
+        "stack": {
+            "path": "stack.md",
+            "blog_title": "کاربرد های مختلف stack در سوالات"
+        },
+        "divisors_prime": {
+            "path": "divisors_prime.md",
+            "blog_title": "تعداد مقسوم علیه ها و تشخیص اول بودن یک عدد"
+        },
+        "gcd": {
+            "path": "gcd.md",
+            "blog_title": "بزرگ ترین مقسوم علیه مشترک (ب.م.م)"
+        },
+        "sieve": {
+            "path": "sieve.md",
+            "blog_title": "غربال و تجزیه اعداد"
+        },
+        "Euler'sTotientFunction": {
+            "path": "Euler'sTotientFunction.md",
+            "blog_title": "تابع فی اویلر"
+        },
+        "power": {
+            "path": "power.md",
+            "blog_title": "محاسبه توان پیمانه دار"
+        },
+        "fermat": {
+            "path": "fermat.md",
+            "blog_title": "قضیه کوچک فرما و وارون ضربی"
+        },
+        "dp": {
+            "path": "dp.md",
+            "blog_title": "برنامه نویسی پویا (Dynamic Programming)"
+        },
+        "knapsack": {
+            "path": "knapsack.md",
+            "blog_title": "knapsack dp (سوال کوله پشتی)"
+        },
+        "lis_lcs": {
+            "path": "lis_lcs.md",
+            "blog_title": "LIS و LCS"
+        },
+        "dplr": {
+            "path": "dplr.md",
+            "blog_title": "dp بازه ای"
+        },
+        "combinatorics": {
+            "path": "combinatorics.md",
+            "blog_title": "انتخاب و سوالات ترکیبیاتی"
+        },
+        "dfs": {
+            "path": "dfs.md",
+            "blog_title": "DFS"
+        },
+        "digraph": {
+            "path": "digraph.md",
+            "blog_title": "گراف جهتدار (Digraph)"
+        },
+        "topol_sort": {
+            "path": "topol_sort.md",
+            "blog_title": "DAG و Topological sort"
+        }
+    },
     "Level3": {},
     "Level4": {},
     "Level5": {},

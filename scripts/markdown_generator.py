@@ -5,7 +5,10 @@ import tags
 with open("./judges.json", "r") as json_file:
     judges = json.load(json_file)
 
-tags_list = tags.tags_dict()
+tags_list = {tag.lower(): value for tag, value in tags.tags_dict().items()}
+
+with open("./tag_titles.json", "r") as json_file:
+    tag_titles = json.load(json_file)
 
 def markdown_href(title, url, open_in_new_tab = True):
     url = str(url)
@@ -28,7 +31,7 @@ def judge_div(judge):
 
 def tag_link(tag):
     if not tag in tags_list.keys():
-        return tag
+        return tag_titles.get(tag, tag)
     return markdown_href(tags_list[tag]["blog_title"], Path("/" + tags_list[tag]["site_path"]).with_suffix(""))
 
 def tag_spoiler(tags):

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" role="img" aria-labelledby="title">
+  <title id="title">جدول دی‌پی برای یک جدول چهار در چهار با دو خانه‌ی مسدود؛ عدد هر خانه تعداد مسیرهای رسیدن به آن است و جواب ۴ است</title>
+  <style>
+    text { fill: #16344e; font: bold 20px sans-serif; text-anchor: middle }
+    .small { font: bold 14px sans-serif; fill: #51677b }
+    .cnt { font: bold 15px sans-serif; fill: #b42318 }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b42318"/></marker>
+  <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8aa3b8"/></marker></defs>
+  <rect width="420" height="330" rx="16" fill="#f4f8fc"/>
+  <rect x="85" y="37" width="58" height="58" rx="8" fill="#ffe2a8" stroke="#8aa3b8" stroke-width="2"/><text x="114.0" y="73.0">1</text>
+  <rect x="149" y="37" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="178.0" y="73.0">1</text>
+  <rect x="213" y="37" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="242.0" y="73.0">1</text>
+  <rect x="277" y="37" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="306.0" y="73.0">1</text>
+  <rect x="85" y="101" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="114.0" y="137.0">1</text>
+  <rect x="149" y="101" width="58" height="58" rx="8" fill="#51677b" stroke="#16344e" stroke-width="2"/><text x="178.0" y="137.0" style="fill:#ffffff">0</text>
+  <rect x="213" y="101" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="242.0" y="137.0">1</text>
+  <rect x="277" y="101" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="306.0" y="137.0">2</text>
+  <rect x="85" y="165" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="114.0" y="201.0">1</text>
+  <rect x="149" y="165" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="178.0" y="201.0">1</text>
+  <rect x="213" y="165" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="242.0" y="201.0">2</text>
+  <rect x="277" y="165" width="58" height="58" rx="8" fill="#51677b" stroke="#16344e" stroke-width="2"/><text x="306.0" y="201.0" style="fill:#ffffff">0</text>
+  <rect x="85" y="229" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="114.0" y="265.0">1</text>
+  <rect x="149" y="229" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="178.0" y="265.0">2</text>
+  <rect x="213" y="229" width="58" height="58" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="242.0" y="265.0">4</text>
+  <rect x="277" y="229" width="58" height="58" rx="8" fill="#8cebc1" stroke="#8aa3b8" stroke-width="2"/><text x="306.0" y="265.0">4</text>
+  <text class="small" x="210" y="312">شروع: بالا-چپ، مقصد: پایین-راست، خانه‌های تیره مسدودند</text>
+</svg>

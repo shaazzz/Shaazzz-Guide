@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" role="img" aria-labelledby="title">
+  <title id="title">چهار میز که با چرخاندن به هم تبدیل می‌شوند: ردیف‌های ۱۲۳۴، ۲۳۴۱، ۳۴۱۲ و ۴۱۲۳ همه یک جایگشت دوری‌اند</title>
+  <style>
+    text { fill: #16344e; font: bold 20px sans-serif; text-anchor: middle }
+    .small { font: bold 14px sans-serif; fill: #51677b }
+    .cnt { font: bold 15px sans-serif; fill: #b42318 }
+  </style>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b42318"/></marker>
+  <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#8aa3b8"/></marker></defs>
+  <rect width="620" height="250" rx="16" fill="#f4f8fc"/>
+  <circle cx="85" cy="105" r="46" fill="white" stroke="#8aa3b8" stroke-width="2"/>
+  <circle cx="85.0" cy="59.0" r="18" fill="#ffe2a8" stroke="#b42318" stroke-width="3"/><text x="85.0" y="66.0">1</text>
+  <circle cx="131.0" cy="105.0" r="18" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="131.0" y="112.0">2</text>
+  <circle cx="85.0" cy="151.0" r="18" fill="#e6dcff" stroke="#8aa3b8" stroke-width="2"/><text x="85.0" y="158.0">3</text>
+  <circle cx="39.0" cy="105.0" r="18" fill="#c9f2df" stroke="#8aa3b8" stroke-width="2"/><text x="39.0" y="112.0">4</text>
+  <text class="small" x="85" y="110">میز</text>
+  <text x="85" y="212" style="letter-spacing:4px">1234</text>
+  <text x="160" y="110" fill="#8aa3b8">=</text>
+  <circle cx="235" cy="105" r="46" fill="white" stroke="#8aa3b8" stroke-width="2"/>
+  <circle cx="235.0" cy="59.0" r="18" fill="#d7e9ff" stroke="#b42318" stroke-width="3"/><text x="235.0" y="66.0">2</text>
+  <circle cx="281.0" cy="105.0" r="18" fill="#e6dcff" stroke="#8aa3b8" stroke-width="2"/><text x="281.0" y="112.0">3</text>
+  <circle cx="235.0" cy="151.0" r="18" fill="#c9f2df" stroke="#8aa3b8" stroke-width="2"/><text x="235.0" y="158.0">4</text>
+  <circle cx="189.0" cy="105.0" r="18" fill="#ffe2a8" stroke="#8aa3b8" stroke-width="2"/><text x="189.0" y="112.0">1</text>
+  <text class="small" x="235" y="110">میز</text>
+  <text x="235" y="212" style="letter-spacing:4px">2341</text>
+  <text x="310" y="110" fill="#8aa3b8">=</text>
+  <circle cx="385" cy="105" r="46" fill="white" stroke="#8aa3b8" stroke-width="2"/>
+  <circle cx="385.0" cy="59.0" r="18" fill="#e6dcff" stroke="#b42318" stroke-width="3"/><text x="385.0" y="66.0">3</text>
+  <circle cx="431.0" cy="105.0" r="18" fill="#c9f2df" stroke="#8aa3b8" stroke-width="2"/><text x="431.0" y="112.0">4</text>
+  <circle cx="385.0" cy="151.0" r="18" fill="#ffe2a8" stroke="#8aa3b8" stroke-width="2"/><text x="385.0" y="158.0">1</text>
+  <circle cx="339.0" cy="105.0" r="18" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="339.0" y="112.0">2</text>
+  <text class="small" x="385" y="110">میز</text>
+  <text x="385" y="212" style="letter-spacing:4px">3412</text>
+  <text x="460" y="110" fill="#8aa3b8">=</text>
+  <circle cx="535" cy="105" r="46" fill="white" stroke="#8aa3b8" stroke-width="2"/>
+  <circle cx="535.0" cy="59.0" r="18" fill="#c9f2df" stroke="#b42318" stroke-width="3"/><text x="535.0" y="66.0">4</text>
+  <circle cx="581.0" cy="105.0" r="18" fill="#ffe2a8" stroke="#8aa3b8" stroke-width="2"/><text x="581.0" y="112.0">1</text>
+  <circle cx="535.0" cy="151.0" r="18" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="535.0" y="158.0">2</text>
+  <circle cx="489.0" cy="105.0" r="18" fill="#e6dcff" stroke="#8aa3b8" stroke-width="2"/><text x="489.0" y="112.0">3</text>
+  <text class="small" x="535" y="110">میز</text>
+  <text x="535" y="212" style="letter-spacing:4px">4123</text>
+  <text class="small" x="310" y="238">ردیفی که با شروع از صندلی بالا (قرمز) و در جهت عقربه‌های ساعت خوانده می‌شود</text>
+</svg>

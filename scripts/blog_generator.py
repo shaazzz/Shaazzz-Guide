@@ -17,6 +17,8 @@ for problem in problems:
         problems_map[tag].append(problem)
 
 tags = tags.tags_dict()
+# tags in problems.json are lowercased, tags.json keys may not be
+problems_map = {tag: problems_map[tag.lower()] for tag in tags if tag.lower() in problems_map}
 
 for tag in tags.keys():
     blog_path = "./Blog/docs/" + tags[tag]["site_path"]
