@@ -43,8 +43,8 @@ theme:
     text: Vazirmatn
     code: Source Code Pro
 
-  logo: assets/images/sid.png
-  favicon: "assets/images/sid.png"
+  logo: assets/images/shaazzz-light.svg
+  favicon: assets/images/shaazzz-light.svg
 
 # Plugins
 plugins:

@@ -9,7 +9,8 @@ hide:
 <h1 class="blog-title"> شازززگاید </h1>
 
 <figure markdown>
-  ![](./assets/images/sid2.png){ width="500" }
+  ![نشان شاززز](./assets/images/shaazzz-dark.png#only-light){ width="500" }
+  ![نشان شاززز](./assets/images/shaazzz-light.svg#only-dark){ width="500" }
 <figcaption></figcaption>
 </figure>
 
