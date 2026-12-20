@@ -253,7 +253,7 @@ int main() {
 
 $$C_n=\frac{1}{n+1}\binom{2n}{n}=\binom{2n}{n}-\binom{2n}{n+1}$$
 
-اثبات این فرمول (با ایده‌ی قرینه کردن مسیر) را می‌توانید در [مقاله‌ی اعداد کاتالان در cp-algorithms](https://cp-algorithms.com/combinatorics/catalan-numbers.html) بخوانید. با جدول فاکتوریل‌های بخش قبل، هر $C_n$ در $O(1)$ به دست می‌آید؛ فقط باید $2n<MAX$ باشد:
+اثبات این فرمول (با ایده‌ی قرینه کردن مسیر) را می‌توانید در [مقاله‌ی اعداد کاتالان در cp-algorithms](https://cp-algorithms.com/combinatorics/catalan-numbers.html) بخوانید. با جدول فاکتوریل‌های بخش قبل، هر $C_n$ در $O(1)$ به دست می‌آید؛ فقط باید $2n < MAX$ باشد:
 
 ```cpp linenums="1"
 
