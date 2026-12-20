@@ -22,7 +22,7 @@ Shaazzz-Guide/
 ├── tags.json                # topic -> post file + Persian title, grouped by level
 ├── judges.json              # online judges (name, icon, url)
 ├── problems.csv             # problem sheet, downloaded from Google Sheets (generated)
-├── problems.json            # problems.csv converted to JSON (generated)
+├── problems.json            # problems.csv converted to JSON (generated, ignored by git)
 ├── build.sh                 # download sheet + run all three scripts
 ├── requirements.txt         # Python dependencies (mkdocs-material)
 ├── scripts/
@@ -34,8 +34,8 @@ Shaazzz-Guide/
     ├── mkdocs.yml           # MkDocs config (nav section is auto-generated)
     ├── overrides/           # theme overrides + judge icons
     ├── docs/                # what MkDocs builds from
-    │   ├── Level1/, Level2/ # GENERATED from Posts/ — never edit by hand
-    │   ├── problemset.md    # GENERATED
+    │   ├── Level1/, Level2/ # GENERATED from Posts/, ignored by git — never edit by hand
+    │   ├── problemset.md    # GENERATED, ignored by git
     │   ├── index.md, coming_soon.md, CNAME, assets/, stylesheets/, javascripts/
     │   │                    # hand-written, tracked in git — NOT regenerated
     └── site/                # static site produced by `mkdocs build` (ignored by git)
@@ -92,9 +92,9 @@ To check that the whole site builds (what the deploy will do) without serving it
 cd Blog && mkdocs build        # output in Blog/site/, ignored by git
 ```
 
-`mkdocs build --strict` (fail on any warning) currently aborts because of the harmless `materialx.emoji` deprecation warning — use plain `mkdocs build`, or apply the one-line config change described in [Troubleshooting](#troubleshooting), after which `--strict` passes.
+`mkdocs build --strict` fails on any warning; use it before pushing.
 
-Checklist before you push: the page renders in RTL with Persian text, inline code and math look right, every problem appears under the right topic, and `git status` shows only the files you meant to change (`Posts/`, `tags.json`, the regenerated `Blog/docs/Level*`, `problems.csv`/`problems.json`, `Blog/mkdocs.yml` if the nav changed).
+Checklist before you push: the page renders in RTL with Persian text, inline code and math look right, every problem appears under the right topic, and `git status` shows only the files you meant to change (`Posts/`, `tags.json`, `problems.csv`, `Blog/mkdocs.yml` if the nav changed). The generated files (`Blog/docs/Level*/`, `Blog/docs/problemset.md`, `problems.json`) are in `.gitignore`, so regenerating or building never dirties the working tree or blocks `git pull`; after a pull, rerun step 4 to see the new content.
 
 ## Writing a blog post
 
@@ -125,7 +125,7 @@ Problems live in the shared Google Sheet (ask a maintainer for edit access):
 | TAG | topic key from `tags.json` | prefer **one** tag; use `a \| b` only when the problem truly needs both (and is hard) |
 | Difficulty | Codeforces-style rating 800–3500 | judge it yourself, rate non-CF problems on the same scale |
 
-The site does not read the sheet at build time: download it (step 3 above) and commit the new `problems.csv`/`problems.json` together with the regenerated `Blog/docs/`.
+The site does not read the sheet at build time: download it (step 3 above) and commit the new `problems.csv`.
 
 ## Deploy to production
 
@@ -139,8 +139,8 @@ curl -Ls "$URL" -o problems.csv
 rm -rf Blog/docs/Level*
 python3 scripts/csv_to_json.py && python3 scripts/blog_generator.py && python3 scripts/nav.py
 
-# 2. commit the sources + generated docs to main (`git add Blog/docs` also records deleted pages)
-git add Posts tags.json judges.json problems.csv problems.json Blog/docs Blog/mkdocs.yml
+# 2. commit the sources to main (generated pages are ignored by git)
+git add Posts tags.json tag_titles.json judges.json problems.csv Blog/docs Blog/mkdocs.yml
 git commit -m "update posts/problems"
 git push origin main
 
@@ -158,7 +158,8 @@ mkdocs gh-deploy            # builds Blog/site and force-pushes it to the gh-pag
 - **`tags.json`** — levels → topics → `{ "path": "<file in Posts/>", "blog_title": "<Persian title>" }`. Order here is the order in the sidebar. Levels with no topics show «به زودی...».
 - **`judges.json`** — `{ "<judge key>": { "name", "icon", "url", "admonition"? } }`. To add a judge, add an entry and an SVG at `Blog/overrides/.icons/judge/<iconname>.svg`.
 - **`Blog/mkdocs.yml`** — theme, extensions, extra CSS/JS. The `nav:` block at the end is rewritten by `scripts/nav.py` — never edit it by hand and never add anything after it.
-- **`problems.csv` / `problems.json`** — generated; do not edit by hand.
+- **`problems.csv`** — downloaded from the sheet and committed; do not edit by hand. **`problems.json`** is generated from it and ignored by git.
+- **`tag_titles.json`** — display names for problem tags that have no post in `tags.json`.
 
 ## Troubleshooting
 
@@ -167,7 +168,6 @@ mkdocs gh-deploy            # builds Blog/site and force-pushes it to the gh-pag
 - `build.sh: python: command not found` → run the three `python3 scripts/...` commands directly, or `sudo apt install python-is-python3`.
 - `FileNotFoundError: ./problems.csv` or `./tags.json` → run the scripts from the repository root, not from `scripts/` or `Blog/`.
 - Red box «Warning from the Material for MkDocs team» during build → a general notice from the theme about the future MkDocs 2.0, not about this project; ignore it.
-- `materialx.emoji ... is deprecated` during build → harmless with the current `mkdocs-material` 9.x; the site builds fine. Replacing `materialx.emoji.*` with `material.extensions.emoji.*` in `Blog/mkdocs.yml` silences it.
 - Port already in use → `mkdocs serve -a 127.0.0.1:8001`.
 - Preview does not change after editing a post → you edited `Posts/` but did not rerun `python3 scripts/blog_generator.py`; MkDocs only watches `Blog/docs/`.
 - Home page / CSS / images missing → `Blog/docs` was deleted; restore the tracked files with `git checkout Blog/docs` and regenerate.
@@ -178,7 +178,7 @@ mkdocs gh-deploy            # builds Blog/site and force-pushes it to the gh-pag
 1. Fork, create a branch.
 2. Edit `Posts/` (and the sheet if you add problems), update `tags.json`.
 3. Regenerate (`rm -rf Blog/docs/Level*`, then `csv_to_json.py`, `blog_generator.py`, `nav.py`) and check the site locally.
-4. Commit the sources together with the regenerated `Blog/docs/` and open a pull request. Maintainers deploy with `mkdocs gh-deploy`.
+4. Commit the sources (generated files are ignored by git) and open a pull request. Maintainers deploy with `mkdocs gh-deploy`.
 
 ---
 
