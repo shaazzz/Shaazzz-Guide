@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" role="img" aria-labelledby="title">
+  <title id="title">فهرست راس‌های علامت‌دار به ترتیب استارتینگ تایم؛ خانه‌ی i با خانه‌ی i+k جفت شده و راس‌های زیردرخت ۲ و زیردرخت ۷ هر کدام یک تکه‌ی پیوسته‌اند</title>
+  <style>
+    text { fill: #16344e; font: bold 20px sans-serif; text-anchor: middle }
+    .small { font: bold 14px sans-serif; fill: #51677b }
+    .cnt { font: bold 15px sans-serif; fill: #b42318 }
+  </style>
+  <rect width="620" height="250" rx="16" fill="#f4f8fc"/>
+  <rect x="112" y="110" width="56" height="48" rx="8" fill="#8cebc1" stroke="#08735e" stroke-width="3"/><text x="140.0" y="141.0">2</text>
+  <text class="small" x="140" y="180">0</text>
+  <rect x="182" y="110" width="56" height="48" rx="8" fill="#8cebc1" stroke="#08735e" stroke-width="3"/><text x="210.0" y="141.0">4</text>
+  <text class="small" x="210" y="180">1</text>
+  <rect x="252" y="110" width="56" height="48" rx="8" fill="#8cebc1" stroke="#08735e" stroke-width="3"/><text x="280.0" y="141.0">5</text>
+  <text class="small" x="280" y="180">2</text>
+  <rect x="322" y="110" width="56" height="48" rx="8" fill="#8cebc1" stroke="#08735e" stroke-width="3"/><text x="350.0" y="141.0">6</text>
+  <text class="small" x="350" y="180">3</text>
+  <rect x="392" y="110" width="56" height="48" rx="8" fill="#8cebc1" stroke="#08735e" stroke-width="3"/><text x="420.0" y="141.0">7</text>
+  <text class="small" x="420" y="180">4</text>
+  <rect x="462" y="110" width="56" height="48" rx="8" fill="#8cebc1" stroke="#08735e" stroke-width="3"/><text x="490.0" y="141.0">8</text>
+  <text class="small" x="490" y="180">5</text>
+  <path d="M140 104 C140 42 350 42 350 104" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M210 104 C210 42 420 42 420 104" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M280 104 C280 42 490 42 490 104" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M108 194 v10 H312 v-10" fill="none" stroke="#16344e" stroke-width="2"/>
+  <circle cx="210.0" cy="228" r="15" fill="white" stroke="#8aa3b8" stroke-width="2"/>
+  <text class="small" x="210.0" y="233">2</text>
+  <path d="M388 194 v10 H522 v-10" fill="none" stroke="#16344e" stroke-width="2"/>
+  <circle cx="455.0" cy="228" r="15" fill="white" stroke="#8aa3b8" stroke-width="2"/>
+  <text class="small" x="455.0" y="233">7</text>
+</svg>
