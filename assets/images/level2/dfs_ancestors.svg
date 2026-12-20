@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-labelledby="title">
+  <title id="title">مسیر فعال درخت هنگام ورود به ۱، ۲، ۴ و بازگشت به ۱ و ورود به ۳</title>
+  <style>
+    text { fill: #16344e; font: bold 24px sans-serif; text-anchor: middle }
+    .active { fill: #8cebc1; stroke: #08735e; stroke-width: 3 }
+    .branch { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .root { animation: root 12s step-end infinite }
+      .left { animation: left 12s step-end infinite }
+      .leaf { animation: leaf 12s step-end infinite }
+      .branch { animation: branch 12s step-end infinite }
+      @keyframes root { 0% { opacity: 1 } 87.5% { opacity: 0 } }
+      @keyframes left { 0%, 50% { opacity: 0 } 12.5% { opacity: 1 } }
+      @keyframes leaf { 0%, 37.5% { opacity: 0 } 25% { opacity: 1 } }
+      @keyframes branch { 0%, 75% { opacity: 0 } 62.5% { opacity: 1 } }
+    }
+  </style>
+  <rect width="620" height="240" rx="16" fill="#f4f8fc"/>
+  <path d="M64 194V119L144 44 224 119M282 24V216" fill="none" stroke="#8aa3b8" stroke-width="3"/>
+  <g fill="white" stroke="#8aa3b8" stroke-width="2">
+    <circle cx="144" cy="44" r="25"/>
+    <circle cx="64" cy="119" r="25"/>
+    <circle cx="64" cy="194" r="25"/>
+    <circle cx="224" cy="119" r="25"/>
+    <rect x="334" y="90" width="68" height="60" rx="8"/>
+    <rect x="418" y="90" width="68" height="60" rx="8"/>
+    <rect x="502" y="90" width="68" height="60" rx="8"/>
+  </g>
+  <g class="root">
+    <circle class="active" cx="144" cy="44" r="25"/>
+    <rect class="active" x="334" y="90" width="68" height="60" rx="8"/>
+    <text x="368" y="128">1</text>
+  </g>
+  <g class="left">
+    <circle class="active" cx="64" cy="119" r="25"/>
+    <rect class="active" x="418" y="90" width="68" height="60" rx="8"/>
+    <text x="452" y="128">2</text>
+  </g>
+  <g class="leaf">
+    <circle class="active" cx="64" cy="194" r="25"/>
+    <rect class="active" x="502" y="90" width="68" height="60" rx="8"/>
+    <text x="536" y="128">4</text>
+  </g>
+  <g class="branch">
+    <circle class="active" cx="224" cy="119" r="25"/>
+    <rect class="active" x="418" y="90" width="68" height="60" rx="8"/>
+    <text x="452" y="128">3</text>
+  </g>
+  <text x="144" y="52">1</text>
+  <text x="64" y="127">2</text>
+  <text x="64" y="202">4</text>
+  <text x="224" y="127">3</text>
+  <text x="452" y="62">path</text>
+  <text x="368" y="187">0</text>
+  <text x="452" y="187">1</text>
+  <text x="536" y="187">2</text>
+</svg>

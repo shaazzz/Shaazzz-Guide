@@ -54,3 +54,14 @@
 .md-typeset__scrollwrap {
   text-align: center;
 }
+.md-typeset :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.md-typeset img.figure {
+  display: block;
+  margin: 1em auto;
+  max-width: 100%;
+  height: auto;
+}

@@ -2,72 +2,118 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://guide.shaazzz.ir/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/coming_soon/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/problemset/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
-    </url>
-    <url>
-         <loc>https://guide.shaazzz.ir/test/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/binary_search/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/bitmask/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/divide/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/greedy/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/implementation/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/intro/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/prefix_sum/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/recursive/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/sort/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://guide.shaazzz.ir/Level1/two_pointers/</loc>
-         <lastmod>2023-03-26</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/Euler%27sTotientFunction/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/combinatorics/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/dfs/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/digraph/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/divisors_prime/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/dp/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/dplr/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/ds_basic/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/fermat/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/gcd/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/knapsack/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/lis_lcs/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/power/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/sieve/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/stack/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://guide.shaazzz.ir/Level2/topol_sort/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
 </urlset>

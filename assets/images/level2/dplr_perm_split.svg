@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" role="img" aria-labelledby="title">
+  <title id="title">تجزیه‌ی بازه: عضو l با k جفت می‌شود، اعضای بین آن‌ها بین خودشان و اعضای سمت راست k هم بین خودشان جفت می‌شوند</title>
+  <style>
+    text { fill: #16344e; font: bold 20px sans-serif; text-anchor: middle }
+    .small { font: bold 14px sans-serif; fill: #51677b }
+    .cnt { font: bold 15px sans-serif; fill: #b42318 }
+  </style>
+  <rect width="620" height="230" rx="16" fill="#f4f8fc"/>
+  <text x="64" y="152" fill="#8aa3b8">…</text>
+  <rect x="94" y="120" width="48" height="48" rx="8" fill="#ffe2a8" stroke="#8aa3b8" stroke-width="2"/><text x="118.0" y="151.0">l</text>
+  <rect x="148" y="120" width="48" height="48" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="172.0" y="151.0"></text>
+  <rect x="202" y="120" width="48" height="48" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="226.0" y="151.0"></text>
+  <rect x="256" y="120" width="48" height="48" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="280.0" y="151.0"></text>
+  <rect x="310" y="120" width="48" height="48" rx="8" fill="#d7e9ff" stroke="#8aa3b8" stroke-width="2"/><text x="334.0" y="151.0"></text>
+  <rect x="364" y="120" width="48" height="48" rx="8" fill="#ffe2a8" stroke="#8aa3b8" stroke-width="2"/><text x="388.0" y="151.0">k</text>
+  <rect x="418" y="120" width="48" height="48" rx="8" fill="#e6dcff" stroke="#8aa3b8" stroke-width="2"/><text x="442.0" y="151.0"></text>
+  <rect x="472" y="120" width="48" height="48" rx="8" fill="#e6dcff" stroke="#8aa3b8" stroke-width="2"/><text x="496.0" y="151.0">r</text>
+  <text x="550" y="152" fill="#8aa3b8">…</text>
+  <path d="M118 114 C118 36 388 36 388 114" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M148 180 v10 H358 v-10" fill="none" stroke="#3b82f6" stroke-width="3"/>
+  <text class="small" x="253.0" y="212">dp[l+1][k-1]</text>
+  <path d="M418 180 v10 H520 v-10" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+  <text class="small" x="469.0" y="212">dp[k+1][r]</text>
+</svg>

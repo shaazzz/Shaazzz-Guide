@@ -1,0 +1,2482 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="شازززگاید">
+      
+      
+        <meta name="author" content="Shaazzz">
+      
+      
+        <link rel="canonical" href="https://guide.shaazzz.ir/Level2/power/">
+      
+      
+        <link rel="prev" href="../Euler%27sTotientFunction/">
+      
+      
+        <link rel="next" href="../fermat/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/sid.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>محاسبه توان پیمانه دار - شازززگاید</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Vazirmatn:300,300i,400,400i,700,700i%7CSource+Code+Pro:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Vazirmatn";--md-code-font:"Source Code Pro"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="شازززگاید" class="md-header__button md-logo" aria-label="شازززگاید" data-md-component="logo">
+      
+  <img src="../../assets/images/sid.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            شازززگاید
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              محاسبه توان پیمانه دار
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="هم‌رسانی" aria-label="هم‌رسانی" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="شازززگاید" class="md-nav__button md-logo" aria-label="شازززگاید" data-md-component="logo">
+      
+  <img src="../../assets/images/sid.png" alt="logo">
+
+    </a>
+    شازززگاید
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    شازززگاید
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۱
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۱
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مقدمه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیاده سازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/recursive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    توابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/bitmask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عملیات های بیتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/binary_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    باینری سرچ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/two_pointers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Pointers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/divide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تقسیم و حل
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرتب سازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/prefix_sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پریفیکس سام
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level1/greedy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الگوریتم های حریصانه
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۲
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۲
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ds_basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    داده ساختار های مقدماتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کاربرد های مختلف stack در سوالات
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../divisors_prime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تعداد مقسوم علیه ها و تشخیص اول بودن یک عدد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بزرگ ترین مقسوم علیه مشترک (ب.م.م)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sieve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    غربال و تجزیه اعداد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Euler%27sTotientFunction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تابع فی اویلر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    محاسبه توان پیمانه دار
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    محاسبه توان پیمانه دار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توضیحات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="توضیحات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه حل ساده
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مسئله
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه حل
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        روش غیربازگشتی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ضرب با پیمانه‌ی بزرگ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ضرب با پیمانه‌ی بزرگ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه اول: نوع \(128\) بیتی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه دوم: ضرب دودویی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توان‌رسانی با پیمانه‌ی بزرگ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کاربرد ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        منابع بیشتر
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سوال ها
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fermat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قضیه کوچک فرما و وارون ضربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    برنامه نویسی پویا (Dynamic Programming)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knapsack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    knapsack dp (سوال کوله پشتی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lis_lcs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LIS و LCS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dplr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dp بازه ای
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../combinatorics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    انتخاب و سوالات ترکیبیاتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گراف جهتدار (Digraph)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topol_sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAG و Topological sort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۳
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۳
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coming_soon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۴
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۴
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coming_soon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۵
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۵
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coming_soon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۶
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۶
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coming_soon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۷
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۷
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coming_soon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۸
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۸
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coming_soon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../problemset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    همه سوالات
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توضیحات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="توضیحات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه حل ساده
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مسئله
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه حل
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        روش غیربازگشتی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ضرب با پیمانه‌ی بزرگ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ضرب با پیمانه‌ی بزرگ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه اول: نوع \(128\) بیتی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        راه دوم: ضرب دودویی
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توان‌رسانی با پیمانه‌ی بزرگ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کاربرد ها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        منابع بیشتر
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        سوال ها
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="_1">محاسبه توان پیمانه دار<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h2 id="_2">توضیحات<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>در بسیاری از مسائل، مخصوصا مسائل شمارشی، نیاز داریم توان یک عدد را سریع حساب کنیم. در این بخش الگوریتمی ارائه می‌دهیم که <span class="arithmatex">\(a^x\)</span> را در <span class="arithmatex">\(O(\log x)\)</span> محاسبه می‌کند. معمولا چون این عدد خیلی بزرگ می‌شود، باقی‌مانده‌ی آن را بر یک عدد ثابت مانند <span class="arithmatex">\(mod\)</span> می‌خواهند.</p>
+<p>فرض می‌کنیم <span class="arithmatex">\(x\)</span> نامنفی است و برای توان صفر، جواب را <span class="arithmatex">\(1\)</span> می‌گیریم. اگر هر کدام از دو عامل را با باقی‌مانده‌اش جایگزین کنیم، حاصل‌ضرب فقط به اندازه‌ی مضربی از پیمانه تغییر می‌کند. پس <strong>قبل</strong> از اولین ضرب هم پایه را کوچک می‌کنیم تا سرریز نشود. برای پایه‌ی منفی، <code class="highlight"><span class="o">%</span></code> ممکن است منفی شود؛ با اضافه کردن پیمانه و یک بار دیگر باقی‌مانده گرفتن، عددی بین صفر و <span class="arithmatex">\(mod-1\)</span> به دست می‌آید.</p>
+<h3 id="_3">راه حل ساده<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>ساده‌ترین راه برای محاسبه‌ی <span class="arithmatex">\(a^x\)</span> این است که <span class="arithmatex">\(x\)</span> بار ضرب انجام دهیم و بعد از هر ضرب، باقی‌مانده را بر <span class="arithmatex">\(mod\)</span> بگیریم.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e9</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">        </span><span class="n">res</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">        </span><span class="n">res</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>پیچیدگی زمانی این روش <span class="arithmatex">\(O(x)\)</span> است که برای <span class="arithmatex">\(x\)</span>های بزرگ (مثلا <span class="arithmatex">\(10^{18}\)</span>) اصلا قابل استفاده نیست.</p>
+<h3 id="_4">مسئله<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>می‌خواهیم باقی‌مانده‌ی <span class="arithmatex">\(a^x\)</span> بر <span class="arithmatex">\(mod\)</span> را در <span class="arithmatex">\(O(\log x)\)</span> حساب کنیم.</p>
+<h3 id="_5">راه حل<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>فرض کنید <span class="arithmatex">\(x\)</span> زوج است و جواب را برای <span class="arithmatex">\(a^{x/2}\)</span> می‌دانیم و آن را <span class="arithmatex">\(r\)</span> می‌نامیم. در این صورت <span class="arithmatex">\(a^x = r^2\)</span> است. اگر <span class="arithmatex">\(x\)</span> فرد باشد و <span class="arithmatex">\(r = a^{(x-1)/2}\)</span> را بدانیم، جواب برابر <span class="arithmatex">\(r^2 \times a\)</span> است. پس می‌توانیم <span class="arithmatex">\(a^x\)</span> را به صورت <a href="/Level1/recursive/">بازگشتی</a> حساب کنیم و در هر مرحله توان نصف می‌شود. به این روش توان دودویی (Binary Exponentiation) می‌گویند.</p>
+<h3 id="_6">کد<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e9</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">poww</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">poww</span><span class="p">((</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="c1">// (1)!</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="p">}</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">X</span><span class="p">;</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">poww</span><span class="p">((</span><span class="n">A</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// (2)!</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>
+<p>چون خود <span class="arithmatex">\(a\)</span> را به توان ۲ رساندیم، دیگر نیازی به محاسبه‌ی <span class="arithmatex">\(r \times r\)</span> نیست. همچنین <code class="highlight"><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span></code> در <span dir="ltr">C++</span> خودبه‌خود کف تقسیم را حساب می‌کند.</p>
+</li>
+<li>
+<p>قبل از شروع، <span class="arithmatex">\(a\)</span> را به پیمانه‌ی <span class="arithmatex">\(mod\)</span> می‌بریم؛ اگر <span class="arithmatex">\(a\)</span> خودش بزرگ باشد (مثلا تا <span class="arithmatex">\(10^{18}\)</span>)، حاصل <span class="arithmatex">\(a \times a\)</span> در <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> جا نمی‌شود. برای پایه‌ی منفی هم همان روش ابتدای درس را به کار برده‌ایم.</p>
+</li>
+</ol>
+<h3 id="_7">روش غیربازگشتی<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>می‌دانیم <span class="arithmatex">\(a^{x+y} = a^x \times a^y\)</span>. پس می‌توانیم <span class="arithmatex">\(x\)</span> را در <a href="/Level1/bitmask/">مبنای ۲</a> بنویسیم و به ازای هر بیت <span class="arithmatex">\(i\)</span> که در <span class="arithmatex">\(x\)</span> برابر ۱ است، مقدار <span class="arithmatex">\(a^{2^i}\)</span> را در جواب ضرب کنیم. مقدار <span class="arithmatex">\(a^{2^i}\)</span> هم به سادگی از <span class="arithmatex">\(a^{2^{i-1}}\)</span> به دست می‌آید:</p>
+<div class="arithmatex">\[a^{2^i} = a^{2^{i-1}} \times a^{2^{i-1}}\]</div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e9</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">poww</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span><span class="w"> </span><span class="c1">// (3)!</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (1)!</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="w">            </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span><span class="w"> </span><span class="c1">// (2)!</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="p">}</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">X</span><span class="p">;</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">poww</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>
+<p>بررسی می‌کنیم که بیت فعلی <span class="arithmatex">\(x\)</span> برابر ۱ است یا خیر.</p>
+</li>
+<li>
+<p>در این خط <span class="arithmatex">\(a\)</span> از <span class="arithmatex">\(a^{2^i}\)</span> به <span class="arithmatex">\(a^{2^{i+1}}\)</span> تبدیل می‌شود.</p>
+</li>
+<li>
+<p>همان کوچک کردن <span class="arithmatex">\(a\)</span> قبل از شروع، این بار داخل خود تابع.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p>حاصل ضرب دو عدد کوچک‌تر از <span class="arithmatex">\(10^9 + 7\)</span> در <code class="highlight"><span class="kt">int</span></code> جا نمی‌شود؛ حتما از <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> استفاده کنید.</p>
+</div>
+<h3 id="_8">ضرب با پیمانه‌ی بزرگ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>در همه‌ی کدهای بالا پیمانه حدود <span class="arithmatex">\(10^9\)</span> بود. دو باقی‌مانده هر کدام کمتر از <span class="arithmatex">\(10^9+7\)</span> هستند و حاصل‌ضربشان حدود <span class="arithmatex">\(10^{18}\)</span> می‌شود که در <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> (تا حدود <span class="arithmatex">\(9.2\times10^{18}\)</span>) جا می‌شود.</p>
+<p>حالا فرض کنید پیمانه خودش نزدیک <span class="arithmatex">\(10^{18}\)</span> باشد. دو باقی‌مانده می‌توانند تا <span class="arithmatex">\(10^{18}\)</span> باشند و حاصل‌ضربشان تا <span class="arithmatex">\(10^{36}\)</span>؛ این عدد در هیچ نوع عددی <span class="arithmatex">\(64\)</span> بیتی جا نمی‌شود و خط <code class="highlight"><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span></code> <strong>قبل از</strong> باقی‌مانده گرفتن سرریز می‌کند و جواب غلط می‌دهد. مثلا با <span class="arithmatex">\(mod=10^{18}\)</span>:</p>
+<div class="arithmatex">\[(10^{18}-1)\times(10^{18}-2)\equiv(-1)\times(-2)=2\pmod{10^{18}}\]</div>
+<p>ولی کد معمولی عدد بی‌ربطی چاپ می‌کند. این وضعیت در سوالاتی پیش می‌آید که پیمانه را در ورودی می‌دهند، یا در آزمون‌های اول بودن برای اعداد بزرگ. دو راه برای درست حساب کردن <code class="highlight"><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span></code> داریم.</p>
+<h4 id="128">راه اول: نوع <span class="arithmatex">\(128\)</span> بیتی<a class="headerlink" href="#128" title="Permanent link">&para;</a></h4>
+<p>کامپایلر GCC (که تقریبا همه‌ی داورها از آن استفاده می‌کنند) نوعی به نام <code class="highlight"><span class="kt">__int128</span></code> دارد که اعداد تا حدود <span class="arithmatex">\(1.7\times10^{38}\)</span> را نگه می‌دارد. کافی است یکی از دو عامل را قبل از ضرب به این نوع تبدیل کنیم:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">mulmod</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">__int128</span><span class="p">)</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span><span class="w"> </span><span class="c1">// (1)!</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>با تبدیل <code class="highlight"><span class="n">a</span></code>، ضرب و باقی‌مانده هر دو <span class="arithmatex">\(128\)</span> بیتی انجام می‌شوند. حاصل نهایی کمتر از <code class="highlight"><span class="n">mod</span></code> است و دوباره در <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> جا می‌شود.</li>
+</ol>
+<p>این تابع <span class="arithmatex">\(O(1)\)</span> است و برای هر پیمانه‌ای که در <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> جا شود درست کار می‌کند (به شرط این که <code class="highlight"><span class="n">a</span></code> و <code class="highlight"><span class="n">b</span></code> نامنفی باشند).</p>
+<div class="admonition warning">
+<p class="admonition-title">محدودیت‌های این نوع</p>
+<ul>
+<li>جزو استاندارد <span dir="ltr">C++</span> نیست و فقط در کامپایلرهای <span class="arithmatex">\(64\)</span> بیتی GCC و Clang وجود دارد. در Codeforces، AtCoder و بیشتر داورهای دیگر کار می‌کند.</li>
+<li>نمی‌توان آن را مستقیم با <code class="highlight"><span class="n">cin</span></code> خواند یا با <code class="highlight"><span class="n">cout</span></code> چاپ کرد. برای همین فقط <strong>وسط محاسبه</strong> از آن استفاده می‌کنیم و ورودی و خروجی را <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> نگه می‌داریم.</li>
+</ul>
+</div>
+<h4 id="_9">راه دوم: ضرب دودویی<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<p>اگر <code class="highlight"><span class="kt">__int128</span></code> در دسترس نباشد، می‌توانیم همان ایده‌ی توان دودویی را یک پله پایین‌تر به کار ببریم. توان یعنی ضرب‌های پشت سر هم و ما آن را با «مربع کردن و ضرب» سریع کردیم. ضرب هم یعنی جمع‌های پشت سر هم (<span class="arithmatex">\(a\times b\)</span> یعنی <span class="arithmatex">\(b\)</span> بار جمع کردن <span class="arithmatex">\(a\)</span>) و می‌توانیم آن را با «دو برابر کردن و جمع» سریع کنیم.</p>
+<p><span class="arithmatex">\(b\)</span> را در مبنای ۲ می‌نویسیم. مثلا <span class="arithmatex">\(13=8+4+1\)</span>، پس:</p>
+<div class="arithmatex">\[a\times13=8a+4a+a\]</div>
+<p>مقدارهای <span class="arithmatex">\(a,2a,4a,8a,\dots\)</span> هر کدام با دو برابر کردن قبلی به دست می‌آیند و به ازای هر بیت <span class="arithmatex">\(1\)</span> در <span class="arithmatex">\(b\)</span>، مقدار متناظر را به جواب اضافه می‌کنیم. در این روش <strong>هیچ ضربی</strong> انجام نمی‌شود؛ فقط جمع دو عدد کمتر از <span class="arithmatex">\(mod\)</span> داریم که حاصلش کمتر از <span class="arithmatex">\(2\times mod\)</span> است.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">mulBinary</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// (1)!</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">res</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span><span class="w"> </span><span class="c1">// (2)!</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span><span class="w"> </span><span class="c1">// (3)!</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">&gt;&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>
+<p>در توان‌رسانی از <span class="arithmatex">\(1\)</span> شروع می‌کردیم (عضو بی‌اثر ضرب)؛ این‌جا از صفر (عضو بی‌اثر جمع).</p>
+</li>
+<li>
+<p>اگر بیت فعلی <span class="arithmatex">\(b\)</span> یک است، مقدار فعلی <code class="highlight"><span class="n">a</span></code> را به جواب اضافه می‌کنیم.</p>
+</li>
+<li>
+<p><code class="highlight"><span class="n">a</span></code> از <span class="arithmatex">\(2^i\times a\)</span> به <span class="arithmatex">\(2^{i+1}\times a\)</span> تبدیل می‌شود.</p>
+</li>
+</ol>
+<p>این کد را با کد توان دودویی مقایسه کنید: فقط <code class="highlight"><span class="o">*</span></code> به <code class="highlight"><span class="o">+</span></code> و مقدار اولیه‌ی <span class="arithmatex">\(1\)</span> به <span class="arithmatex">\(0\)</span> تبدیل شده است. زمان آن <span class="arithmatex">\(O(\log b)\)</span> است.</p>
+<div class="admonition warning">
+<p class="admonition-title">کران این روش</p>
+<p>جمع دو عدد کمتر از <span class="arithmatex">\(mod\)</span> باید در <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> جا شود؛ یعنی باید <span class="arithmatex">\(2\times mod\leq9.2\times10^{18}\)</span> باشد. پس این روش برای پیمانه‌های تا حدود <span class="arithmatex">\(4.6\times10^{18}\)</span> درست است، که <span class="arithmatex">\(10^{18}\)</span> را هم شامل می‌شود.</p>
+</div>
+<h4 id="_10">توان‌رسانی با پیمانه‌ی بزرگ<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<p>حالا کافی است در توان دودویی، هر ضرب را با یکی از این دو تابع جایگزین کنیم:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">powBig</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mod</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span><span class="p">;</span><span class="w"> </span><span class="c1">// (1)!</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mulmod</span><span class="p">(</span><span class="n">res</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">mod</span><span class="p">);</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mulmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">mod</span><span class="p">);</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>اگر <span class="arithmatex">\(mod=1\)</span> باشد، جواب باید صفر باشد نه یک.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">روش ضرب</th>
+<th style="text-align: center;">زمان یک ضرب</th>
+<th style="text-align: center;">زمان توان‌رسانی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>__int128</code></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(1)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(\log x)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">ضرب دودویی</td>
+<td style="text-align: center;"><span class="arithmatex">\(O(\log mod)\)</span></td>
+<td style="text-align: center;"><span class="arithmatex">\(O(\log x\times\log mod)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>برای <span class="arithmatex">\(x\)</span> و <span class="arithmatex">\(mod\)</span> نزدیک <span class="arithmatex">\(10^{18}\)</span>، روش دوم حدود <span class="arithmatex">\(60\times60=3600\)</span> عمل برای هر توان‌رسانی لازم دارد که هنوز خیلی سریع است، ولی از روش اول حدود <span class="arithmatex">\(60\)</span> برابر کندتر است. پس هر جا <code class="highlight"><span class="kt">__int128</span></code> در دسترس است، همان را به کار ببرید.</p>
+<div class="admonition tip">
+<p class="admonition-title">چه موقع به این‌ها نیاز داریم؟</p>
+<p>قبل از نوشتن هر <code class="highlight"><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">mod</span></code> از خودتان بپرسید: بزرگ‌ترین مقدار ممکن <code class="highlight"><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span></code> چقدر است؟ اگر <span class="arithmatex">\(mod\leq3\times10^9\)</span> باشد، حاصل‌ضرب دو باقی‌مانده کمتر از <span class="arithmatex">\(9\times10^{18}\)</span> است و <code class="highlight"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span></code> کافی است. برای پیمانه‌های بزرگ‌تر باید از یکی از دو روش بالا استفاده کنید.</p>
+</div>
+<h3 id="_11">کاربرد ها<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>در <a href="/Level2/fermat/">درس بعد</a> می‌بینیم که برای <span class="arithmatex">\(mod&gt;1\)</span>، تقسیم بر <span class="arithmatex">\(a\)</span> وقتی ممکن است که <span class="arithmatex">\(\gcd(a,mod)=1\)</span> باشد. برای پیمانه‌ی اول و پایه‌ای که مضرب آن نیست، می‌توانیم این تقسیم را به یک توان‌رسانی سریع تبدیل کنیم. در همان درس دلیلش را می‌بینیم.</p>
+<h3 id="_12">منابع بیشتر<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://cp-algorithms.com/algebra/binary-exp.html">Binary Exponentiation</a></li>
+</ul>
+<h2 id="_13">سوال ها<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<form name="cf-handel-form" class="cf-handel-form" onsubmit="return cf_status_checker()">
+  <input type="text" id="cf-handel" name="cf-handel" class="handel-input" placeholder="هندل کدفرسز:"><br>
+  <input type="submit" value="Submit" class="md-button cf-handel-button">
+</form>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">سوال</th>
+<th style="text-align: center;">سختی</th>
+<th style="text-align: center;">تگ ها</th>
+<th style="text-align: center;">جاج</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><a href="https://cses.fi/problemset/task/1095" target="_blank">Exponentiation</a></td>
+<td style="text-align: center;">800</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level2/power" target="_blank">محاسبه توان پیمانه دار</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="400" height="144" viewBox="0 0 400 144" version="1.1"><path d="M 104 43.500 L 104 59 83.250 59.002 C 60.531 59.003, 57.785 59.576, 53.685 65.171 C 51.101 68.697, 51.101 75.303, 53.685 78.829 C 57.785 84.424, 60.531 84.997, 83.250 84.998 L 104 85 104 100.500 C 104 109.025, 104.360 116, 104.800 116 C 107.422 116, 108 112.987, 108 99.324 L 108 85.048 124.750 84.748 C 133.963 84.583, 126.290 84.347, 107.700 84.224 C 71.119 83.982, 70.412 83.882, 66.088 78.385 C 62.768 74.165, 63.277 68.760, 67.421 64.235 L 70.842 60.500 91.421 60.193 L 112 59.886 112 45.628 L 112 31.370 108.466 29.685 C 106.522 28.758, 104.722 28, 104.466 28 C 104.210 28, 104 34.975, 104 43.500 M 142 31.911 C 129.604 34.458, 120.832 46.029, 122.560 57.554 C 123.588 64.405, 127.883 69.920, 136.523 75.482 C 144.638 80.706, 146.417 82.728, 144.946 85.054 C 143.414 87.475, 143.879 88.012, 146.481 86.827 C 149.075 85.645, 150.577 82.743, 149.498 80.997 C 149.151 80.436, 146.310 78.357, 143.184 76.378 C 140.058 74.399, 136.444 71.817, 135.153 70.640 C 126.552 62.800, 127.062 48.184, 136.206 40.474 C 142.344 35.299, 144.134 35, 168.968 35 C 190.238 35, 192 34.866, 191.996 33.250 C 191.992 31.638, 190.158 31.488, 168.746 31.346 C 155.961 31.261, 143.925 31.515, 142 31.911 M 243.750 31.761 C 209.337 31.988, 204 32.223, 204 33.511 C 204 34.802, 208.847 35, 240.500 35 C 274.532 35, 277.011 35.118, 277.167 36.750 C 277.258 37.712, 277.392 42.325, 277.463 47 L 277.592 55.500 281.046 55.500 L 284.500 55.500 284.597 43.715 C 284.651 37.233, 284.426 31.833, 284.097 31.715 C 283.769 31.597, 265.613 31.618, 243.750 31.761 M 310.435 33.378 C 298.999 38.703, 293.409 47.047, 294.251 57.535 C 294.949 66.234, 296.961 69.294, 306.584 76.291 C 311.237 79.675, 314.852 82.943, 314.617 83.554 C 314.340 84.279, 316.073 84.697, 319.596 84.756 C 322.568 84.805, 325 84.461, 325 83.992 C 325 83.522, 321.512 80.680, 317.250 77.675 C 312.988 74.671, 308.730 71.361, 307.788 70.320 C 304.784 66.997, 302.755 60.680, 302.692 54.447 C 302.613 46.659, 305.564 40.387, 311.838 35.009 C 314.402 32.811, 316.275 31.014, 316 31.016 C 315.725 31.018, 313.221 32.081, 310.435 33.378 M 324.445 32.562 C 321.983 33.187, 319.675 33.992, 319.317 34.350 C 318.959 34.707, 328.417 35, 340.333 35 L 362 35 362 44.893 C 362 51.901, 362.365 54.917, 363.250 55.235 C 364.246 55.593, 371.152 55.503, 375.250 55.078 C 375.663 55.035, 376 49.825, 376 43.500 L 376 32 358.750 31.891 C 349.262 31.831, 338.670 31.702, 335.211 31.603 C 331.753 31.505, 326.908 31.937, 324.445 32.562 M 52.413 33.824 C 28.367 42.136, 16.793 67.467, 27.251 88.893 C 30.670 95.896, 39.768 104.522, 47.698 108.278 L 54.500 111.500 77.252 112 C 98.006 112.456, 100.003 112.354, 100.002 110.836 C 100 109.366, 98.104 109.133, 83.750 108.836 C 67.873 108.508, 67.345 108.427, 60.759 105.307 C 52.378 101.337, 44.759 93.893, 41.240 86.236 C 37.648 78.419, 37.450 65.948, 40.801 58.580 C 43.873 51.823, 48.950 45.892, 55.222 41.729 C 63.440 36.274, 69.209 35, 85.682 35 C 97.742 35, 100 34.763, 100 33.500 C 100 31.102, 59.489 31.378, 52.413 33.824 M 229.667 56.667 C 229.300 57.033, 229 59.733, 229 62.667 C 229 66.741, 229.354 68, 230.500 68 C 231.667 68, 232 66.667, 232 62 C 232 56.455, 231.354 54.979, 229.667 56.667 M 334.615 56.892 C 332.235 57.264, 330.183 58.327, 329.320 59.634 C 327.613 62.217, 328.358 63.132, 336.892 68.927 C 354.692 81.014, 356.735 95.206, 342.152 105.463 L 337.834 108.500 316.917 108.806 C 299.494 109.061, 296 109.353, 296 110.556 C 296 111.740, 298.565 112.027, 310.250 112.149 C 343.819 112.499, 346.935 112.289, 352.971 109.267 C 356.425 107.539, 359.720 104.876, 361.750 102.172 C 364.605 98.370, 365 97.088, 365 91.618 C 365 81.847, 360.884 76.516, 344.659 65.271 C 339.986 62.032, 338.901 59.499, 341.200 57.200 C 342.537 55.863, 341.497 55.815, 334.615 56.892 M 160.697 59.636 C 160.347 59.987, 164.437 63.497, 169.785 67.438 C 180.885 75.617, 182.732 77.960, 185.208 87 L 186.988 93.500 186.429 88.021 C 185.598 79.875, 182.739 75.752, 172.781 68.337 C 167.951 64.741, 164 61.405, 164 60.924 C 164 60.442, 171.537 59.913, 180.750 59.748 L 197.500 59.448 179.417 59.224 C 169.471 59.101, 161.047 59.286, 160.697 59.636 M 259 72 C 259 75.600, 259.250 76, 261.500 76 C 263.477 76, 264 75.495, 264 73.582 C 264 72.252, 264.273 70.452, 264.607 69.582 C 265.080 68.349, 264.529 68, 262.107 68 C 259.149 68, 259 68.192, 259 72 M 229.200 81.671 C 229.631 89.812, 232 90.161, 232 82.083 C 232 77.256, 231.680 76, 230.450 76 C 229.197 76, 228.958 77.087, 229.200 81.671 M 288 98.800 C 288 112.986, 288.561 116, 291.200 116 C 291.640 116, 292 109.055, 292 100.566 L 292 85.133 294.750 84.716 C 296.449 84.459, 295.684 84.242, 292.750 84.150 L 288 84 288 98.800 M 299.269 84.693 C 300.242 84.947, 301.592 84.930, 302.269 84.656 C 302.946 84.382, 302.150 84.175, 300.500 84.195 C 298.850 84.215, 298.296 84.439, 299.269 84.693 M 111.882 96.750 C 111.817 101.563, 111.705 106.929, 111.632 108.676 L 111.500 111.851 118 112.185 C 121.575 112.369, 133.275 112.515, 144 112.510 C 162.256 112.501, 163.795 112.355, 168.118 110.225 C 170.658 108.973, 173.497 107.109, 174.427 106.081 C 175.842 104.517, 175.348 104.602, 171.389 106.606 C 166.795 108.932, 165.984 109, 142.831 109 L 119 109 119 98.500 L 119 88 115.500 88 L 112 88 111.882 96.750 M 277.762 88.694 C 277.527 89.137, 277.405 93.888, 277.489 99.250 L 277.642 109 240.821 109 C 208.758 109, 204 109.194, 204 110.500 C 204 111.808, 209.056 112, 243.500 112 C 265.225 112, 283.337 111.888, 283.750 111.750 C 284.163 111.612, 284.500 106.325, 284.500 100 L 284.500 88.500 281.344 88.194 C 279.608 88.025, 277.996 88.250, 277.762 88.694" stroke="none" fill="#c18f4d" fill-rule="evenodd"/><path d="M 51.798 29.931 C 35.042 35.288, 22.819 48.888, 19.950 65.368 C 16.320 86.213, 30.165 107.332, 51.855 114.036 C 57.388 115.746, 61.174 116, 81.105 116 L 104 116 104 100.500 L 104 85 83.250 84.998 C 60.531 84.997, 57.785 84.424, 53.685 78.829 C 51.101 75.303, 51.101 68.697, 53.685 65.171 C 57.785 59.576, 60.531 59.003, 83.250 59.002 L 104 59 104 43.500 L 104 28 80.750 28.054 C 61.105 28.099, 56.616 28.390, 51.798 29.931 M 134.207 30.584 C 123.666 35.837, 116.946 47.487, 118.496 57.823 C 119.842 66.799, 123.401 71.223, 136.250 79.892 C 138.863 81.654, 141 83.524, 141 84.048 C 141 84.612, 134.297 85, 124.550 85 L 108.100 85 107.800 100.086 C 107.635 108.384, 107.687 115.359, 107.917 115.586 C 108.146 115.814, 120.971 115.990, 136.417 115.978 C 162.007 115.958, 164.878 115.785, 168.756 114.024 C 179.844 108.991, 185.375 101.477, 185.375 91.444 C 185.375 81.488, 182.548 77.077, 170.266 67.872 C 164.669 63.677, 160.369 59.964, 160.711 59.622 C 161.053 59.280, 169.327 59, 179.098 59 L 196.862 59 196.896 45.250 C 196.915 37.688, 196.691 30.712, 196.398 29.750 C 195.907 28.137, 193.651 28, 167.629 28 L 139.393 28 134.207 30.584 M 200 72 L 200 116 243.833 116 C 267.942 116, 287.854 115.814, 288.083 115.586 C 288.313 115.359, 288.365 108.148, 288.201 99.562 L 287.902 83.952 262.951 84.035 C 249.228 84.081, 237.550 83.840, 237 83.500 C 236.450 83.160, 236 82.234, 236 81.441 C 236 80.246, 238.736 80, 252 80 L 268 80 268 72 L 268 64 252 64 C 238.736 64, 236 63.754, 236 62.559 C 236 61.766, 236.452 60.838, 237.005 60.497 C 237.558 60.155, 249.258 59.916, 263.005 59.965 L 288 60.055 288 44.028 L 288 28 244 28 L 200 28 200 72 M 319.500 29.902 C 313.533 32.675, 307.463 38.413, 304.903 43.700 C 301.045 51.670, 302.423 64.387, 307.788 70.320 C 308.730 71.361, 312.988 74.671, 317.250 77.675 C 321.512 80.680, 325 83.492, 325 83.925 C 325 84.358, 318.813 84.737, 311.250 84.766 C 303.688 84.795, 296.262 84.860, 294.750 84.910 L 292 85 292 100.500 L 292 116 320.250 115.978 C 346.005 115.958, 348.876 115.785, 352.756 114.024 C 359.197 111.101, 363.807 107.184, 366.800 102.094 C 369.020 98.316, 369.487 96.345, 369.425 91 C 369.303 80.402, 366.624 76.539, 352.038 65.928 L 344.576 60.500 362.288 60.227 L 380 59.954 380 43.977 L 380 28 351.750 28.022 C 326.347 28.042, 323.097 28.231, 319.500 29.902 M 142 31.911 C 129.604 34.458, 120.832 46.029, 122.560 57.554 C 123.587 64.401, 127.883 69.921, 136.507 75.472 C 145.115 81.013, 146.231 82.398, 144.733 85.686 C 143.696 87.963, 143.425 88, 127.839 88 L 112 88 111.882 96.750 C 111.817 101.563, 111.705 106.962, 111.632 108.750 C 111.508 111.814, 111.699 112.002, 115 112.045 C 116.925 112.070, 127.098 112.340, 137.606 112.646 C 159.331 113.278, 165.751 112.411, 171.795 108.033 C 182.840 100.033, 184.653 87.796, 176.249 77.978 C 174.301 75.702, 169.134 71.336, 164.767 68.276 C 160.400 65.216, 156.606 62.137, 156.336 61.434 C 156.067 60.731, 156.346 59.221, 156.958 58.078 C 158.017 56.099, 158.881 56, 175.035 56 L 192 56 191.996 43.750 L 191.992 31.500 168.746 31.346 C 155.961 31.261, 143.925 31.515, 142 31.911 M 243.750 31.761 L 204 32.023 204 72.011 L 204 112 243.500 112 C 265.225 112, 283.337 111.888, 283.750 111.750 C 284.163 111.612, 284.500 106.325, 284.500 100 L 284.500 88.500 281 88.336 C 279.075 88.246, 267.262 88.134, 254.750 88.086 L 232 88 232 82 L 232 76 248 76 L 264 76 264 73.582 C 264 72.252, 264.273 70.452, 264.607 69.582 C 265.145 68.179, 263.340 68, 248.607 68 L 232 68 232 62 L 232 56 254.750 55.914 C 267.262 55.866, 279.075 55.754, 281 55.664 L 284.500 55.500 284.597 43.715 C 284.651 37.233, 284.426 31.833, 284.097 31.715 C 283.769 31.597, 265.613 31.618, 243.750 31.761 M 327.500 31.791 C 322.178 32.694, 318.288 34.615, 314.257 38.330 C 307.204 44.832, 305.265 50.475, 307.118 59.114 C 308.465 65.394, 312.104 69.660, 321.560 76.040 C 329.254 81.233, 330.586 83.037, 328.961 86.072 C 328.009 87.852, 326.706 88, 311.965 88 L 296 88 296 100 L 296 112 310.250 112.149 C 343.819 112.499, 346.935 112.289, 352.971 109.267 C 356.425 107.539, 359.720 104.876, 361.750 102.172 C 364.605 98.370, 365 97.088, 365 91.618 C 365 81.847, 360.884 76.516, 344.659 65.271 C 339.970 62.021, 338.796 59.243, 341.250 57.209 C 341.938 56.639, 349.919 55.939, 359 55.653 C 368.075 55.366, 375.613 55.102, 375.750 55.066 C 375.887 55.030, 376 49.825, 376 43.500 L 376 32 358.750 31.891 C 349.262 31.831, 338.800 31.707, 335.500 31.617 C 332.200 31.526, 328.600 31.604, 327.500 31.791 M 52.413 33.824 C 28.367 42.136, 16.793 67.467, 27.251 88.893 C 30.670 95.896, 39.768 104.522, 47.698 108.278 L 54.500 111.500 77.123 112 L 99.746 112.500 100.263 101 C 100.547 94.675, 100.578 89.162, 100.331 88.750 C 100.084 88.337, 90.750 88, 79.589 88 C 60.190 88, 59.150 87.901, 55.990 85.750 C 50.312 81.885, 48.500 78.560, 48.500 72 C 48.500 65.440, 50.312 62.115, 55.990 58.250 C 59.150 56.099, 60.190 56, 79.589 56 C 90.750 56, 100.072 55.662, 100.305 55.250 C 100.538 54.837, 100.507 49.438, 100.236 43.250 L 99.743 32 78.622 32.033 C 61.122 32.060, 56.628 32.367, 52.413 33.824" stroke="none" fill="#f1dda5" fill-rule="evenodd"/></svg></span> <a href="https://cses.fi" target="_blank">CSES</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/677/C" target="_blank">Vanya and Label</a></td>
+<td style="text-align: center;">1200</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level2/power" target="_blank">محاسبه توان پیمانه دار</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://leetcode.com/problems/count-good-numbers/description/" target="_blank">Count Good Numbers</a></td>
+<td style="text-align: center;">1500</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level2/power" target="_blank">محاسبه توان پیمانه دار</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1"><path d="M 295.020 7.076 C 291.562 8.644, 270.139 29.586, 201.184 98.804 C 152.038 148.137, 109.651 191.334, 106.990 194.798 C 100.765 202.903, 93.898 216.298, 90.637 226.697 C 83.531 249.356, 85.801 279.737, 96.137 300.297 C 103.833 315.606, 107.247 319.526, 150.361 362.570 C 189.741 401.885, 192.812 404.717, 197.264 405.820 C 207.904 408.455, 216.319 406.510, 222.872 399.901 C 227.741 394.991, 229.952 389.558, 229.978 382.446 C 230.017 371.586, 228.891 370.158, 186.180 326.918 C 164.906 305.381, 146.335 285.901, 144.910 283.630 C 135.074 267.944, 134.596 247.464, 143.685 231.031 C 147.690 223.789, 182.976 187.574, 277.202 94 C 322.114 49.398, 327.242 43.979, 329.023 39.239 C 335.463 22.100, 323.730 5.044, 305.500 5.044 C 301.605 5.044, 297.928 5.757, 295.020 7.076" stroke="none" fill="#0c0c0b" fill-rule="evenodd"/><path d="M 253.885 116.814 C 238.821 132.041, 225.596 145.596, 224.498 146.935 C 222.534 149.329, 222.560 149.325, 226.042 146.725 C 238.107 137.716, 256.040 134.853, 271.344 139.493 C 281.470 142.562, 286.654 146.709, 311.867 171.907 C 325.426 185.457, 338.090 197.283, 340.010 198.186 C 357.043 206.197, 376.250 194.100, 376.250 175.361 C 376.250 165.037, 374.845 163.174, 344.247 132.927 C 313.508 102.542, 308.755 98.949, 290.829 92.542 L 281.275 89.127 253.885 116.814 M 236.500 231.922 C 228.388 233.932, 220.172 241.743, 217.996 249.516 C 214.303 262.704, 222.166 277.363, 234.911 281.056 C 237.314 281.752, 268.914 281.997, 330.500 281.798 C 433.338 281.465, 425.643 282.023, 433.333 274.333 C 438.709 268.958, 440.456 264.579, 440.448 256.500 C 440.437 246.232, 435.585 238.461, 426 233.362 C 422.667 231.589, 418.147 231.492, 331 231.340 C 280.675 231.251, 238.150 231.514, 236.500 231.922 M 343.942 312.948 C 338.541 314.587, 335.768 316.992, 311 341.509 C 284.082 368.155, 280.318 371.026, 268.500 373.929 C 262.116 375.496, 249.940 375.505, 243.500 373.946 C 237.125 372.404, 229.606 368.750, 224.500 364.713 L 220.500 361.550 223.405 365.025 C 230.042 372.965, 231.959 384.161, 228.110 392.500 C 225.619 397.896, 219.666 403.580, 214.399 405.592 C 210.113 407.228, 202.071 407.181, 196 405.484 C 191.383 404.193, 203.074 412.043, 212.500 416.563 C 228.358 424.168, 234.763 425.499, 255.500 425.499 C 276.052 425.500, 283.855 423.972, 298.619 417.056 C 312.458 410.573, 318.646 405.541, 345.297 379.097 C 374.041 350.575, 376.200 347.651, 376.200 337.243 C 376.200 330.331, 374.465 325.738, 369.882 320.519 C 363.745 313.529, 352.675 310.298, 343.942 312.948" stroke="none" fill="#dba248" fill-rule="evenodd"/></svg></span> <a href="https://leetcode.com/" target="_blank">LeetCode</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/630/I" target="_blank">Parking Lot</a></td>
+<td style="text-align: center;">1700</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level2/power" target="_blank">محاسبه توان پیمانه دار</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/894/B" target="_blank">Ralph And His Magic Field</a></td>
+<td style="text-align: center;">1700</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level2/power" target="_blank">محاسبه توان پیمانه دار</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+  <h2 id="__comments">نظرات</h2>
+  <!-- Insert generated snippet here -->
+  <script src="https://giscus.app/client.js"
+    data-repo="shaazzz/Shaazzz-Guide"
+    data-repo-id="R_kgDOIpRhmQ"
+    data-category="Comments"
+    data-category-id="DIC_kwDOIpRhmc4CUWlD"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="en"
+    crossorigin="anonymous"
+    async>
+   </script>
+
+  <!-- Synchronize Giscus theme with palette -->
+  <script>
+    var palette = __md_get("__palette")
+    if (palette && typeof palette.color === "object")
+      if (palette.color.scheme === "slate") {
+        var giscus = document.querySelector("script[src*=giscus]")
+        giscus.setAttribute("data-theme", "dark_dimmed")
+      }
+
+    /* Register event handlers after documented loaded */
+    document.addEventListener("DOMContentLoaded", function() {
+      var ref = document.querySelector("[data-md-component=palette]")
+      ref.addEventListener("change", function() {
+        var palette = __md_get("__palette")
+        if (palette && typeof palette.color === "object") {
+          var theme = palette.color.scheme === "slate" ? "dark_dimmed" : "light"
+
+          /* Instruct Giscus to change theme */
+          var frame = document.querySelector(".giscus-frame")
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme } } },
+            "https://giscus.app"
+          )
+        }
+      })
+    })
+  </script>
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      تمامی مطالب این وب‌سایت تحت پروانه
+<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" style="color: #4ab6f1">CC-BY-SA</a>
+در دسترس است.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://shaazzz.ir" target="_blank" rel="noopener" title="وب‌سایت" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/shaazzz" target="_blank" rel="noopener" title="گیت‌هاب" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://t.me/shaazzz" target="_blank" rel="noopener" title="تلگرام" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.tooltips", "search.highlight", "search.share", "search.suggest", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/cf-status.js"></script>
+      
+    
+  </body>
+</html>

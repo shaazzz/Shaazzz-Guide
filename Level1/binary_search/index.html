@@ -14,8 +14,18 @@
       
         <link rel="canonical" href="https://guide.shaazzz.ir/Level1/binary_search/">
       
+      
+        <link rel="prev" href="../bitmask/">
+      
+      
+        <link rel="next" href="../two_pointers/">
+      
+      
+        
+      
+      
       <link rel="icon" href="../../assets/images/sid.png">
-      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-8.5.10">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -23,15 +33,17 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.975780f9.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.2505c338.min.css">
-        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
+
     
+    
+      
     
     
       
@@ -51,7 +63,6 @@
 
     
     
-    
   </head>
   
   
@@ -64,9 +75,6 @@
     
     <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
   
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
@@ -86,15 +94,18 @@
     
       
 
-<header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
     <a href="../.." title="شازززگاید" class="md-header__button md-logo" aria-label="شازززگاید" data-md-component="logo">
       
   <img src="../../assets/images/sid.png" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -113,52 +124,64 @@
       </div>
     </div>
     
-      <form class="md-header__option" data-md-component="palette">
-        
-          
-          
-          
-          <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
-          
-            <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
-            </label>
-          
-        
-          
-          
-          
-          <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
-          
-            <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
-            </label>
-          
-        
-      </form>
+      
+        <form class="md-header__option" data-md-component="palette">
+  
     
     
     
-      <label class="md-header__button md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
       <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
       <label class="md-search__icon md-icon" for="__search">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
         
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91 1.61 0 2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="هم‌رسانی" aria-label="هم‌رسانی" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
           </a>
         
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
       
@@ -166,17 +189,18 @@
       
     </form>
     <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
         <div class="md-search-result" data-md-component="search-result">
           <div class="md-search-result__meta">
-            Initializing search
+            راه‌اندازی جستجو
           </div>
-          <ol class="md-search-result__list"></ol>
+          <ol class="md-search-result__list" role="presentation"></ol>
         </div>
       </div>
     </div>
   </div>
 </div>
+      
     
     
   </nav>
@@ -203,7 +227,8 @@
                     
 
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="شازززگاید" class="md-nav__button md-logo" aria-label="شازززگاید" data-md-component="logo">
       
@@ -217,14 +242,26 @@
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../.." class="md-nav__link">
-        شازززگاید
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    شازززگاید
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -232,112 +269,214 @@
     
       
       
-      
-
   
   
     
   
   
+  
+    
+    
+    
+    
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" checked>
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_2">
-          سطح ۱
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۱" data-md-level="1">
-        <label class="md-nav__title" for="__nav_2">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۱
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
           
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۱
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۱
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../intro/" class="md-nav__link">
-        مقدمه
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مقدمه
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../implementation/" class="md-nav__link">
-        پیاده سازی
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیاده سازی
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../recursive/" class="md-nav__link">
-        توابع بازگشتی
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    توابع بازگشتی
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../bitmask/" class="md-nav__link">
-        عملیات های بیتی
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عملیات های بیتی
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
   
   
     
   
   
+  
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
       
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
-          باینری سرچ
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    باینری سرچ
+  
+
+    
+  </span>
+  
+  
+
           <span class="md-nav__icon md-icon"></span>
         </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
-        باینری سرچ
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    باینری سرچ
+  
+
+    
+  </span>
+  
+  
+
       </a>
       
         
@@ -357,7 +496,11 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
-    توضیحات
+    <span class="md-ellipsis">
+      
+        توضیحات
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="توضیحات">
@@ -365,42 +508,66 @@
         
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
-    مسئله
+    <span class="md-ellipsis">
+      
+        مسئله
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
-    راه حل
+    <span class="md-ellipsis">
+      
+        راه حل
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
-    تعداد عملیات های راه حل
+    <span class="md-ellipsis">
+      
+        تعداد عملیات های راه حل
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
-    تعریف کلی
+    <span class="md-ellipsis">
+      
+        تعریف کلی
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
-    کد
+    <span class="md-ellipsis">
+      
+        کد
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
-    باینری سرچ پیوسته
+    <span class="md-ellipsis">
+      
+        باینری سرچ پیوسته
+      
+    </span>
   </a>
   
 </li>
@@ -412,7 +579,11 @@
       
         <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
-    ترنری سرچ
+    <span class="md-ellipsis">
+      
+        ترنری سرچ
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="ترنری سرچ">
@@ -420,42 +591,66 @@
         
           <li class="md-nav__item">
   <a href="#_10" class="md-nav__link">
-    تعریف کلی
+    <span class="md-ellipsis">
+      
+        تعریف کلی
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_11" class="md-nav__link">
-    راه حل
+    <span class="md-ellipsis">
+      
+        راه حل
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_12" class="md-nav__link">
-    ترنری سرچ پیوسته
+    <span class="md-ellipsis">
+      
+        ترنری سرچ پیوسته
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_13" class="md-nav__link">
-    کد
+    <span class="md-ellipsis">
+      
+        کد
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#c" class="md-nav__link">
-    توابع ++C
+    <span class="md-ellipsis">
+      
+        توابع ++C
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_14" class="md-nav__link">
-    منابع بیشتر
+    <span class="md-ellipsis">
+      
+        منابع بیشتر
+      
+    </span>
   </a>
   
 </li>
@@ -467,7 +662,11 @@
       
         <li class="md-nav__item">
   <a href="#_15" class="md-nav__link">
-    سوال ها
+    <span class="md-ellipsis">
+      
+        سوال ها
+      
+    </span>
   </a>
   
 </li>
@@ -479,430 +678,1171 @@
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../two_pointers/" class="md-nav__link">
-        Two Pointers
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Pointers
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../divide/" class="md-nav__link">
-        تقسیم و حل
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تقسیم و حل
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../sort/" class="md-nav__link">
-        مرتب سازی
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرتب سازی
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../prefix_sum/" class="md-nav__link">
-        پریفیکس سام
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پریفیکس سام
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
+              
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../greedy/" class="md-nav__link">
-        الگوریتم های حریصانه
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الگوریتم های حریصانه
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_3">
-          سطح ۲
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۲" data-md-level="1">
-        <label class="md-nav__title" for="__nav_3">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۲
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
           
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۲
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۲
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/ds_basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    داده ساختار های مقدماتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کاربرد های مختلف stack در سوالات
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/divisors_prime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تعداد مقسوم علیه ها و تشخیص اول بودن یک عدد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/gcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بزرگ ترین مقسوم علیه مشترک (ب.م.م)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/sieve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    غربال و تجزیه اعداد
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/Euler%27sTotientFunction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    تابع فی اویلر
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    محاسبه توان پیمانه دار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/fermat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قضیه کوچک فرما و وارون ضربی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/dp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    برنامه نویسی پویا (Dynamic Programming)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/knapsack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    knapsack dp (سوال کوله پشتی)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/lis_lcs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LIS و LCS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/dplr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dp بازه ای
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/combinatorics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    انتخاب و سوالات ترکیبیاتی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/dfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/digraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گراف جهتدار (Digraph)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Level2/topol_sort/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAG و Topological sort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۳
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۳
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_4">
-          سطح ۳
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۳" data-md-level="1">
-        <label class="md-nav__title" for="__nav_4">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۳
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
           
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۴
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۴
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_5" type="checkbox" id="__nav_5" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_5">
-          سطح ۴
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۴" data-md-level="1">
-        <label class="md-nav__title" for="__nav_5">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۴
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
           
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۵
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۵
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_6" type="checkbox" id="__nav_6" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_6">
-          سطح ۵
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۵" data-md-level="1">
-        <label class="md-nav__title" for="__nav_6">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۵
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
           
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۶
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۶
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_7" type="checkbox" id="__nav_7" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_7">
-          سطح ۶
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۶" data-md-level="1">
-        <label class="md-nav__title" for="__nav_7">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۶
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
           
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۷
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۷
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
+              
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     
+    
+    
+    
+    
     <li class="md-nav__item md-nav__item--nested">
       
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_8" type="checkbox" id="__nav_8" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_8">
-          سطح ۷
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۷" data-md-level="1">
-        <label class="md-nav__title" for="__nav_8">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۷
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
           
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سطح ۸
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سطح ۸
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
             
               
+                
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    به زودی...
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
 
-            
-          
-        </ul>
-      </nav>
-    </li>
-  
-
-    
-      
-      
-      
-
-  
-  
-  
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-      
-        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_9" type="checkbox" id="__nav_9" >
-      
-      
-      
-      
-        <label class="md-nav__link" for="__nav_9">
-          سطح ۸
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <nav class="md-nav" aria-label="سطح ۸" data-md-level="1">
-        <label class="md-nav__title" for="__nav_9">
-          <span class="md-nav__icon md-icon"></span>
-          سطح ۸
-        </label>
-        <ul class="md-nav__list" data-md-scrollfix>
-          
-            
               
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../coming_soon/" class="md-nav__link">
-        به زودی...
-      </a>
-    </li>
-  
-
             
-          
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+      
     </li>
   
 
     
       
       
-      
-
+  
   
   
   
     <li class="md-nav__item">
       <a href="../../problemset/" class="md-nav__link">
-        همه سوالات
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    همه سوالات
+  
+
+    
+  </span>
+  
+  
+
       </a>
     </li>
   
@@ -938,7 +1878,11 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
-    توضیحات
+    <span class="md-ellipsis">
+      
+        توضیحات
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="توضیحات">
@@ -946,42 +1890,66 @@
         
           <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
-    مسئله
+    <span class="md-ellipsis">
+      
+        مسئله
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
-    راه حل
+    <span class="md-ellipsis">
+      
+        راه حل
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
-    تعداد عملیات های راه حل
+    <span class="md-ellipsis">
+      
+        تعداد عملیات های راه حل
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
-    تعریف کلی
+    <span class="md-ellipsis">
+      
+        تعریف کلی
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
-    کد
+    <span class="md-ellipsis">
+      
+        کد
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
-    باینری سرچ پیوسته
+    <span class="md-ellipsis">
+      
+        باینری سرچ پیوسته
+      
+    </span>
   </a>
   
 </li>
@@ -993,7 +1961,11 @@
       
         <li class="md-nav__item">
   <a href="#_9" class="md-nav__link">
-    ترنری سرچ
+    <span class="md-ellipsis">
+      
+        ترنری سرچ
+      
+    </span>
   </a>
   
     <nav class="md-nav" aria-label="ترنری سرچ">
@@ -1001,42 +1973,66 @@
         
           <li class="md-nav__item">
   <a href="#_10" class="md-nav__link">
-    تعریف کلی
+    <span class="md-ellipsis">
+      
+        تعریف کلی
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_11" class="md-nav__link">
-    راه حل
+    <span class="md-ellipsis">
+      
+        راه حل
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_12" class="md-nav__link">
-    ترنری سرچ پیوسته
+    <span class="md-ellipsis">
+      
+        ترنری سرچ پیوسته
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_13" class="md-nav__link">
-    کد
+    <span class="md-ellipsis">
+      
+        کد
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#c" class="md-nav__link">
-    توابع ++C
+    <span class="md-ellipsis">
+      
+        توابع ++C
+      
+    </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
   <a href="#_14" class="md-nav__link">
-    منابع بیشتر
+    <span class="md-ellipsis">
+      
+        منابع بیشتر
+      
+    </span>
   </a>
   
 </li>
@@ -1048,7 +2044,11 @@
       
         <li class="md-nav__item">
   <a href="#_15" class="md-nav__link">
-    سوال ها
+    <span class="md-ellipsis">
+      
+        سوال ها
+      
+    </span>
   </a>
   
 </li>
@@ -1063,9 +2063,13 @@
           
           
             <div class="md-content" data-md-component="content">
+              
               <article class="md-content__inner md-typeset">
                 
                   
+  
+
+
 
 
 <h1 id="_1">باینری سرچ<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
@@ -1164,7 +2168,7 @@
 <span class="normal"><a href="#__codelineno-0-21">21</a></span>
 <span class="normal"><a href="#__codelineno-0-22">22</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">){</span><span class="w"> </span><span class="c1">// (1)!</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Ask: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Ask: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4"></a>
 <a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
@@ -1174,7 +2178,7 @@
 <a id="__codelineno-0-10" name="__codelineno-0-10"></a>
 <a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(){</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12"></a>
-<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1&#39;000&#39;000&#39;000</span><span class="p">;</span><span class="w"> </span><span class="c1">// (2)!</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1'000'000'000</span><span class="p">;</span><span class="w"> </span><span class="c1">// (2)!</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14"></a>
 <a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">L</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">R</span><span class="p">){</span>
 <a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">L</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">R</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// (3)!</span>
@@ -1182,7 +2186,7 @@
 <a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
 <a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hads nahaei: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hads nahaei: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <ol>
@@ -1236,7 +2240,7 @@
 <span class="normal"><a href="#__codelineno-1-23">23</a></span>
 <span class="normal"><a href="#__codelineno-1-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Ask: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Ask: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4"></a>
 <a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
@@ -1256,7 +2260,7 @@
 <a id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
 <a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-1-22" name="__codelineno-1-22"></a>
-<a id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hads nahaei: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hads nahaei: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <ol>
@@ -1296,7 +2300,7 @@
 <span class="normal"><a href="#__codelineno-2-22">22</a></span>
 <span class="normal"><a href="#__codelineno-2-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Ask: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Ask: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4"></a>
 <a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
@@ -1315,7 +2319,7 @@
 <a id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
 <a id="__codelineno-2-20" name="__codelineno-2-20"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hads nahaei: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hads nahaei: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-2-23" name="__codelineno-2-23"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <ol>
@@ -1414,7 +2418,7 @@
 <span class="normal"><a href="#__codelineno-3-24">24</a></span>
 <span class="normal"><a href="#__codelineno-3-25">25</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">ask</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// (1)!</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Ask: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Ask: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4"></a>
 <a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
@@ -1435,7 +2439,7 @@
 <a id="__codelineno-3-21" name="__codelineno-3-21"></a><span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">midr</span><span class="p">;</span>
 <a id="__codelineno-3-22" name="__codelineno-3-22"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-3-23" name="__codelineno-3-23"></a>
-<a id="__codelineno-3-24" name="__codelineno-3-24"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hads nahaei: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// (3)!</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hads nahaei: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// (3)!</span>
 <a id="__codelineno-3-25" name="__codelineno-3-25"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <ol>
@@ -1563,7 +2567,7 @@
 <a id="__codelineno-7-7" name="__codelineno-7-7"></a>
 <a id="__codelineno-7-8" name="__codelineno-7-8"></a><span class="w">    </span><span class="n">sort</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="n">cmp</span><span class="p">);</span><span class="w"> </span><span class="c1">// (3)!</span>
 <a id="__codelineno-7-9" name="__codelineno-7-9"></a>
-<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower_bound</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">cmp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="c1">// (4)!</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower_bound</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">cmp</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span><span class="w"> </span><span class="c1">// (4)!</span>
 <a id="__codelineno-7-11" name="__codelineno-7-11"></a><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
 <ol>
@@ -1613,162 +2617,150 @@
 <table>
 <thead>
 <tr>
-<th align="center">سوال</th>
-<th align="center">سختی</th>
-<th align="center">تگ ها</th>
-<th align="center">جاج</th>
+<th style="text-align: center;">سوال</th>
+<th style="text-align: center;">سختی</th>
+<th style="text-align: center;">تگ ها</th>
+<th style="text-align: center;">جاج</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="center"><a href="https://oj.uz/problem/view/BOI20_guess" target="_blank">Guess The Number</a></td>
-<td align="center">800</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" version="1.1"><path d="M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#f4f7f4" fill-rule="evenodd"/><path d="M 3.400 3.400 L 0 6.800 0 32 L 0 57.200 3.400 60.600 L 6.800 64 32.055 64 L 57.310 64 61.155 59.958 L 65 55.916 65 30.791 L 65 5.667 64.467 6.200 L 63.933 6.733 60.567 3.367 L 57.200 0 32 0 L 6.800 0 3.400 3.400 M 0.435 32 L 0.435 57.500 0.747 44.750 L 1.060 32 0.747 19.250 L 0.435 6.500 0.435 32 M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#29a329" fill-rule="evenodd"/></svg></span> <a href="https://oj.uz" target="_blank">Oj.uz</a></td>
+<td style="text-align: center;"><a href="https://oj.uz/problem/view/BOI20_guess" target="_blank">Guess The Number</a></td>
+<td style="text-align: center;">800</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" version="1.1"><path d="M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#f4f7f4" fill-rule="evenodd"/><path d="M 3.400 3.400 L 0 6.800 0 32 L 0 57.200 3.400 60.600 L 6.800 64 32.055 64 L 57.310 64 61.155 59.958 L 65 55.916 65 30.791 L 65 5.667 64.467 6.200 L 63.933 6.733 60.567 3.367 L 57.200 0 32 0 L 6.800 0 3.400 3.400 M 0.435 32 L 0.435 57.500 0.747 44.750 L 1.060 32 0.747 19.250 L 0.435 6.500 0.435 32 M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#29a329" fill-rule="evenodd"/></svg></span> <a href="https://oj.uz" target="_blank">Oj.uz</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://quera.org/course/assignments/48772/problems/168592" target="_blank">فاصله گذاری اجتماعی</a></td>
-<td align="center">1300</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1"><path d="" stroke="none" fill="#088ccc" fill-rule="evenodd"/><path d="M 228 1.100 C 172.021 7.373, 118.928 32.402, 77.621 71.990 C 36.435 111.462, 8.193 168.448, 1.512 225.559 C -0.424 242.111, -0.424 269.889, 1.512 286.441 C 9.110 351.394, 43.285 413.393, 94.395 454.947 C 121.742 477.180, 158.874 495.849, 192.905 504.476 C 215.546 510.215, 226.433 511.430, 255.500 511.460 C 285.006 511.491, 294.335 510.507, 316.797 504.996 C 354.082 495.848, 390.274 477.498, 420.687 452.322 C 468.801 412.494, 503.443 349.174, 510.042 289 C 510.675 283.225, 511.599 277.719, 512.096 276.764 C 513.374 274.309, 513.281 233.708, 512 234.500 C 511.405 234.868, 511 233.675, 511 231.552 C 511 225.927, 508.187 208.523, 505.334 196.500 C 496.518 159.339, 477.660 121.921, 452.322 91.313 C 411.798 42.358, 350.103 8.959, 286.441 1.512 C 272.546 -0.113, 240.822 -0.337, 228 1.100 M 172.477 105.966 C 141.065 110.719, 115.924 133.516, 108.023 164.410 C 106.072 172.038, 106 175.280, 106 255.500 C 106 335.720, 106.072 338.962, 108.023 346.590 C 115.815 377.061, 140.603 400.025, 171 404.935 C 175.010 405.583, 200.242 405.988, 236.872 405.992 C 303.106 406.001, 309.020 406.424, 327.470 412.467 C 343.938 417.862, 357.155 425.260, 370.339 436.464 L 377.178 442.276 385.100 434.401 L 393.021 426.526 316.006 349.506 L 238.991 272.487 256 255.500 L 273.008 238.514 335.467 300.967 L 397.926 363.420 399.996 358.742 C 401.134 356.168, 402.951 350.602, 404.033 346.372 C 405.912 339.026, 406 334.944, 406 255.500 C 406 175.712, 405.919 171.997, 404.006 164.410 C 397.203 137.426, 376.641 116.293, 348.973 107.850 L 341.500 105.570 259.500 105.388 C 214.400 105.288, 175.239 105.548, 172.477 105.966 M 0.425 256 C 0.425 267.825, 0.569 272.663, 0.746 266.750 C 0.923 260.837, 0.923 251.162, 0.746 245.250 C 0.569 239.338, 0.425 244.175, 0.425 256" stroke="none" fill="#048ccc" fill-rule="evenodd"/></svg></span> <a href="https://quera.org/course/add_to_course/course/12879/" target="_blank">Shaazzz</a></td>
+<td style="text-align: center;"><a href="https://quera.org/course/assignments/48772/problems/168592" target="_blank">فاصله گذاری اجتماعی</a></td>
+<td style="text-align: center;">1300</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" version="1.1"><path d="" stroke="none" fill="#088ccc" fill-rule="evenodd"/><path d="M 228 1.100 C 172.021 7.373, 118.928 32.402, 77.621 71.990 C 36.435 111.462, 8.193 168.448, 1.512 225.559 C -0.424 242.111, -0.424 269.889, 1.512 286.441 C 9.110 351.394, 43.285 413.393, 94.395 454.947 C 121.742 477.180, 158.874 495.849, 192.905 504.476 C 215.546 510.215, 226.433 511.430, 255.500 511.460 C 285.006 511.491, 294.335 510.507, 316.797 504.996 C 354.082 495.848, 390.274 477.498, 420.687 452.322 C 468.801 412.494, 503.443 349.174, 510.042 289 C 510.675 283.225, 511.599 277.719, 512.096 276.764 C 513.374 274.309, 513.281 233.708, 512 234.500 C 511.405 234.868, 511 233.675, 511 231.552 C 511 225.927, 508.187 208.523, 505.334 196.500 C 496.518 159.339, 477.660 121.921, 452.322 91.313 C 411.798 42.358, 350.103 8.959, 286.441 1.512 C 272.546 -0.113, 240.822 -0.337, 228 1.100 M 172.477 105.966 C 141.065 110.719, 115.924 133.516, 108.023 164.410 C 106.072 172.038, 106 175.280, 106 255.500 C 106 335.720, 106.072 338.962, 108.023 346.590 C 115.815 377.061, 140.603 400.025, 171 404.935 C 175.010 405.583, 200.242 405.988, 236.872 405.992 C 303.106 406.001, 309.020 406.424, 327.470 412.467 C 343.938 417.862, 357.155 425.260, 370.339 436.464 L 377.178 442.276 385.100 434.401 L 393.021 426.526 316.006 349.506 L 238.991 272.487 256 255.500 L 273.008 238.514 335.467 300.967 L 397.926 363.420 399.996 358.742 C 401.134 356.168, 402.951 350.602, 404.033 346.372 C 405.912 339.026, 406 334.944, 406 255.500 C 406 175.712, 405.919 171.997, 404.006 164.410 C 397.203 137.426, 376.641 116.293, 348.973 107.850 L 341.500 105.570 259.500 105.388 C 214.400 105.288, 175.239 105.548, 172.477 105.966 M 0.425 256 C 0.425 267.825, 0.569 272.663, 0.746 266.750 C 0.923 260.837, 0.923 251.162, 0.746 245.250 C 0.569 239.338, 0.425 244.175, 0.425 256" stroke="none" fill="#048ccc" fill-rule="evenodd"/></svg></span> <a href="https://quera.org/course/add_to_course/course/12879/" target="_blank">Shaazzz</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1749/C" target="_blank">Number Game</a></td>
-<td align="center">1400</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1749/C" target="_blank">Number Game</a></td>
+<td style="text-align: center;">1400</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1698/D" target="_blank">Fixed Point Guessing</a></td>
-<td align="center">1500</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1698/D" target="_blank">Fixed Point Guessing</a></td>
+<td style="text-align: center;">1500</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/670/D2" target="_blank">Magic Powder 2</a></td>
-<td align="center">1500</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/670/D2" target="_blank">Magic Powder - 2</a></td>
+<td style="text-align: center;">1500</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/contest/676/problem/C" target="_blank">Vasya and String</a></td>
-<td align="center">1500</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/contest/676/problem/C" target="_blank">Vasya and String</a></td>
+<td style="text-align: center;">1500</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/348/A" target="_blank">Mafia</a></td>
-<td align="center">1600</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/348/A" target="_blank">Mafia</a></td>
+<td style="text-align: center;">1600</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/371/C" target="_blank">Hamburgers</a></td>
-<td align="center">1600</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/371/C" target="_blank">Hamburgers</a></td>
+<td style="text-align: center;">1600</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/contest/1665/problem/C" target="_blank">Tree Infectoin</a></td>
-<td align="center">1600</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/contest/1665/problem/C" target="_blank">Tree Infection</a></td>
+<td style="text-align: center;">1600</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1610/C" target="_blank">Keshi Is Throwing a Party</a></td>
-<td align="center">1600</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1610/C" target="_blank">Keshi Is Throwing a Party</a></td>
+<td style="text-align: center;">1600</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/778/A" target="_blank">String game</a></td>
-<td align="center">1700</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/778/A" target="_blank">String Game</a></td>
+<td style="text-align: center;">1700</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1479/A" target="_blank">Searching Local Minimum</a></td>
-<td align="center">1700</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1479/A" target="_blank">Searching Local Minimum</a></td>
+<td style="text-align: center;">1700</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://oj.uz/problem/view/BOI18_worm" target="_blank">Worm Worries - sub 1 - 2</a></td>
-<td align="center">1700</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li>golden_ratio</li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" version="1.1"><path d="M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#f4f7f4" fill-rule="evenodd"/><path d="M 3.400 3.400 L 0 6.800 0 32 L 0 57.200 3.400 60.600 L 6.800 64 32.055 64 L 57.310 64 61.155 59.958 L 65 55.916 65 30.791 L 65 5.667 64.467 6.200 L 63.933 6.733 60.567 3.367 L 57.200 0 32 0 L 6.800 0 3.400 3.400 M 0.435 32 L 0.435 57.500 0.747 44.750 L 1.060 32 0.747 19.250 L 0.435 6.500 0.435 32 M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#29a329" fill-rule="evenodd"/></svg></span> <a href="https://oj.uz" target="_blank">Oj.uz</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1169/C" target="_blank">Increasing by Modulo</a></td>
+<td style="text-align: center;">1700</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1169/C" target="_blank">Increasing by Modulo</a></td>
-<td align="center">1700</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/363/D" target="_blank">Renting Bikes</a></td>
+<td style="text-align: center;">1800</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/363/D" target="_blank">Renting bikes</a></td>
-<td align="center">1800</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemsets/acmsguru/problem/99999/379" target="_blank">Elevator</a></td>
+<td style="text-align: center;">1800</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/problemsets/acmsguru" target="_blank">SGU</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemsets/acmsguru/problem/99999/379" target="_blank">Elevator</a></td>
-<td align="center">1800</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/problemsets/acmsguru" target="_blank">SGU</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/448/D" target="_blank">Multiplication Table</a></td>
+<td style="text-align: center;">1800</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/448/D/" target="_blank">Multiplication Table</a></td>
-<td align="center">1800</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/343/C" target="_blank">Read Time</a></td>
+<td style="text-align: center;">1900</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/two_pointers" target="_blank">Two Pointers</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/448/D" target="_blank">Multiplication Table</a></td>
-<td align="center">1800</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/309/C" target="_blank">Memory for Arrays</a></td>
+<td style="text-align: center;">1900</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/343/C" target="_blank">Read Time</a></td>
-<td align="center">1900</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/two_pointers" target="_blank">Two Pointers</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1697/D" target="_blank">Guess The String</a></td>
+<td style="text-align: center;">1900</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/309/C" target="_blank">Memory for Arrays</a></td>
-<td align="center">1900</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/954/G" target="_blank">Castle Defense</a></td>
+<td style="text-align: center;">2000</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1697/D" target="_blank">Guess The String</a></td>
-<td align="center">1900</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1244/E" target="_blank">Minimizing Difference</a></td>
+<td style="text-align: center;">2000</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/two_pointers" target="_blank">Two Pointers</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/954/G" target="_blank">Castle Defense</a></td>
-<td align="center">2000</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1624/F" target="_blank">Interacdive Problem</a></td>
+<td style="text-align: center;">2000</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1244/E" target="_blank">Minimizing Difference</a></td>
-<td align="center">2000</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/two_pointers" target="_blank">Two Pointers</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
-</tr>
-<tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1624/F" target="_blank">Interacdive Problem</a></td>
-<td align="center">2000</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
-</tr>
-<tr>
-<td align="center"><a href="https://atcoder.jp/contests/abc227/tasks/abc227_d" target="_blank">Project Planning</a></td>
-<td align="center">2000</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><?xml version="1.0" standalone="no"?>
+<td style="text-align: center;"><a href="https://atcoder.jp/contests/abc227/tasks/abc227_d" target="_blank">Project Planning</a></td>
+<td style="text-align: center;">2000</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><?xml version="1.0" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
  "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
@@ -2070,52 +3062,52 @@ l13 50 55 5 c64 6 72 24 12 28 -24 2 -43 6 -43 10 -1 22 45 142 54 142 6 0 30
 </span> <a href="https://atcoder.jp" target="_blank">Atcoder</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/333/D" target="_blank">Characteristics of Rectangles</a></td>
-<td align="center">2100</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li>bitset</li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/333/D" target="_blank">Characteristics of Rectangles</a></td>
+<td style="text-align: center;">2100</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li>Bitset</li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/549/H" target="_blank">Degenerate Matrix</a></td>
-<td align="center">2100</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/549/H" target="_blank">Degenerate Matrix</a></td>
+<td style="text-align: center;">2100</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1363/D" target="_blank">Guess The Maximums</a></td>
-<td align="center">2100</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1363/D" target="_blank">Guess The Maximums</a></td>
+<td style="text-align: center;">2100</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/551/C" target="_blank">GukiZ hates boxes</a></td>
-<td align="center">2200</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/551/C" target="_blank">GukiZ hates Boxes</a></td>
+<td style="text-align: center;">2200</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li><a href="/Level1/greedy" target="_blank">الگوریتم های حریصانه</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/620/D" target="_blank">Professor GukiZ and Two Arrays</a></td>
-<td align="center">2200</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/620/D" target="_blank">Professor GukiZ and Two Arrays</a></td>
+<td style="text-align: center;">2200</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/578/C" target="_blank">Weakness and Poorness</a></td>
-<td align="center">2200</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/578/C" target="_blank">Weakness and Poorness</a></td>
+<td style="text-align: center;">2200</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/problemset/problem/1355/E" target="_blank">Restorer Distance</a></td>
-<td align="center">2200</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/problemset/problem/1355/E" target="_blank">Restorer Distance</a></td>
+<td style="text-align: center;">2200</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://atcoder.jp/contests/agc006/tasks/agc006_d" target="_blank">Median pyramid hard</a></td>
-<td align="center">2500</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><?xml version="1.0" standalone="no"?>
+<td style="text-align: center;"><a href="https://atcoder.jp/contests/agc006/tasks/agc006_d" target="_blank">Median pyramid hard</a></td>
+<td style="text-align: center;">2500</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><?xml version="1.0" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
  "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
@@ -2417,19 +3409,29 @@ l13 50 55 5 c64 6 72 24 12 28 -24 2 -43 6 -43 10 -1 22 45 142 54 142 6 0 30
 </span> <a href="https://atcoder.jp" target="_blank">Atcoder</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://codeforces.com/contest/1746/problem/E1" target="_blank">Joking (Easy Version)</a></td>
-<td align="center">2500</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
+<td style="text-align: center;"><a href="https://codeforces.com/contest/1746/problem/E1" target="_blank">Joking (Easy Version)</a></td>
+<td style="text-align: center;">2500</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#F44336" d="M24 19.5V12a1.5 1.5 0 0 0-1.5-1.5h-3A1.5 1.5 0 0 0 18 12v7.5a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5z"/><path fill="#2196F3" d="M13.5 21a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 13.5 3h-3C9.673 3 9 3.672 9 4.5v15c0 .828.673 1.5 1.5 1.5h3z"/><path fill="#FFC107" d="M0 19.5c0 .828.673 1.5 1.5 1.5h3A1.5 1.5 0 0 0 6 19.5V9a1.5 1.5 0 0 0-1.5-1.5h-3C.673 7.5 0 8.172 0 9v10.5z"/></svg></span> <a href="https://codeforces.com/" target="_blank">Codeforces</a></td>
 </tr>
 <tr>
-<td align="center"><a href="https://oj.uz/problem/view/BOI18_worm" target="_blank">Worm Worries - sub 3 - 4</a></td>
-<td align="center">2700</td>
-<td align="center"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li></ul> </details></td>
-<td align="center"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" version="1.1"><path d="M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#f4f7f4" fill-rule="evenodd"/><path d="M 3.400 3.400 L 0 6.800 0 32 L 0 57.200 3.400 60.600 L 6.800 64 32.055 64 L 57.310 64 61.155 59.958 L 65 55.916 65 30.791 L 65 5.667 64.467 6.200 L 63.933 6.733 60.567 3.367 L 57.200 0 32 0 L 6.800 0 3.400 3.400 M 0.435 32 L 0.435 57.500 0.747 44.750 L 1.060 32 0.747 19.250 L 0.435 6.500 0.435 32 M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#29a329" fill-rule="evenodd"/></svg></span> <a href="https://oj.uz" target="_blank">Oj.uz</a></td>
+<td style="text-align: center;"><a href="https://oj.uz/problem/view/BOI18_worm" target="_blank">Worm Worries</a></td>
+<td style="text-align: center;">2700</td>
+<td style="text-align: center;"><details> <summary>Spoiler</summary> <ul><li><a href="/Level1/binary_search" target="_blank">باینری سرچ</a></li> <li>جستجوی نسبت طلایی</li> <li>الگوریتم‌های تصادفی</li></ul> </details></td>
+<td style="text-align: center;"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" version="1.1"><path d="M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#f4f7f4" fill-rule="evenodd"/><path d="M 3.400 3.400 L 0 6.800 0 32 L 0 57.200 3.400 60.600 L 6.800 64 32.055 64 L 57.310 64 61.155 59.958 L 65 55.916 65 30.791 L 65 5.667 64.467 6.200 L 63.933 6.733 60.567 3.367 L 57.200 0 32 0 L 6.800 0 3.400 3.400 M 0.435 32 L 0.435 57.500 0.747 44.750 L 1.060 32 0.747 19.250 L 0.435 6.500 0.435 32 M 16.984 18.824 L 13.500 20.648 11.250 25.036 L 9 29.424 9 32 L 9 34.576 11.250 38.964 L 13.500 43.352 16.984 45.176 L 20.469 47 24 47 L 27.531 47 31.016 45.176 L 34.500 43.352 36.750 38.964 L 39 34.576 39 32 L 39 29.424 36.750 25.036 L 34.500 20.648 31.016 18.824 L 27.531 17 24 17 L 20.469 17 16.984 18.824 M 41 20 L 41 23 42.500 23 L 44 23 44 34.132 L 44 45.264 41.873 48.705 L 39.747 52.146 43.092 51.823 L 46.436 51.500 48.718 48.102 L 51 44.704 51 33.852 L 51 23 52 23 L 53 23 53 20 L 53 17 47 17 L 41 17 41 20 M 20.409 24.972 L 18.318 25.818 17.038 28.909 L 15.757 32 17.035 35.084 L 18.312 38.168 20.830 39.125 L 23.347 40.083 26.234 39.449 L 29.121 38.815 30.711 35.479 L 32.302 32.143 30.995 28.988 L 29.688 25.832 27.279 24.916 L 24.870 24 23.685 24.063 L 22.500 24.127 20.409 24.972" stroke="none" fill="#29a329" fill-rule="evenodd"/></svg></span> <a href="https://oj.uz" target="_blank">Oj.uz</a></td>
 </tr>
 </tbody>
 </table>
+
+
+
+
+
+
+
+  
+  
+
 
 
 
@@ -2488,49 +3490,12 @@ l13 50 55 5 c64 6 72 24 12 28 -24 2 -43 6 -43 10 -1 22 45 142 54 142 6 0 30
             </div>
           
           
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-    
-    <nav class="md-footer__inner md-grid" aria-label="Footer" hidden>
-      
-        
-        <a href="../bitmask/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: عملیات های بیتی" rel="prev">
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
-          </div>
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                قبلی
-              </span>
-              عملیات های بیتی
-            </div>
-          </div>
-        </a>
-      
-      
-        
-        <a href="../two_pointers/" class="md-footer__link md-footer__link--next" aria-label="بعدی: Two Pointers" rel="next">
-          <div class="md-footer__title">
-            <div class="md-ellipsis">
-              <span class="md-footer__direction">
-                بعدی
-              </span>
-              Two Pointers
-            </div>
-          </div>
-          <div class="md-footer__button md-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
-          </div>
-        </a>
-      
-    </nav>
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2551,24 +3516,31 @@ l13 50 55 5 c64 6 72 24 12 28 -24 2 -43 6 -43 10 -1 22 45 142 54 142 6 0 30
   
 </div>
       
-        <div class="md-social">
+        
+<div class="md-social">
   
+    
+    
     
     
     <a href="https://shaazzz.ir" target="_blank" rel="noopener" title="وب‌سایت" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.923 7.923 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8.008 8.008 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.65 15.65 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
     </a>
   
+    
+    
     
     
     <a href="https://github.com/shaazzz" target="_blank" rel="noopener" title="گیت‌هاب" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
     
     
+    
+    
     <a href="https://t.me/shaazzz" target="_blank" rel="noopener" title="تلگرام" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M248 8C111.033 8 0 119.033 0 256s111.033 248 248 248 248-111.033 248-248S384.967 8 248 8Zm114.952 168.66c-3.732 39.215-19.881 134.378-28.1 178.3-3.476 18.584-10.322 24.816-16.948 25.425-14.4 1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25 5.342-39.5 3.652-3.793 67.107-61.51 68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608 69.142-14.845 10.194-26.894 9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7 18.45-13.7 108.446-47.248 144.628-62.3c68.872-28.647 83.183-33.623 92.511-33.789 2.052-.034 6.639.474 9.61 2.885a10.452 10.452 0 0 1 3.53 6.716 43.765 43.765 0 0 1 .417 9.769Z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496m115 168.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7.2-.7.3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2.5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3.6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6.5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7.5 3.2.6 6.5.4 9.8z"/></svg>
     </a>
   
 </div>
@@ -2582,20 +3554,21 @@ l13 50 55 5 c64 6 72 24 12 28 -24 2 -43 6 -43 10 -1 22 45 142 54 142 6 0 30
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.annotate", "content.tooltips", "search.highlight", "search.share", "search.suggest", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.16e2a7d4.min.js", "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.config.lang": "en", "search.config.pipeline": " ", "search.config.separator": "[\\s\\-]+", "search.placeholder": "\u062c\u0633\u062a\u062c\u0648", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "Missing", "select.version.title": "Select version"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.5a2dcb6a.min.js"></script>
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.tooltips", "search.highlight", "search.share", "search.suggest", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
         <script src="../../javascripts/cf-status.js"></script>
       
-        <script src="../../javascripts/mathjax/polyfill.min.js"></script>
-      
-        <script src="../../javascripts/mathjax/tex-mml-chtml.js"></script>
-      
-    
     
   </body>
 </html>
