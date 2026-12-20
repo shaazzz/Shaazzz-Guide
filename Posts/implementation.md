@@ -35,7 +35,6 @@
 #### چند بلاگ برای یادگیری توابع و نکات کاربردی سی پلاس پلاس در المپیاد
 
 + [C++ Tricks](https://codeforces.com/blog/entry/15643)
-+ [Writing C++ like Python](https://codeforces.com/blog/entry/111253)
 + [C++ Tips and Tricks](https://codeforces.com/blog/entry/74684)
 + [C++17 - Competitive programming edition](https://codeforces.com/blog/entry/57729)
 

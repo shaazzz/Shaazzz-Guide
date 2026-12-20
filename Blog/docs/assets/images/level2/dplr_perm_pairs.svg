@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" role="img" aria-labelledby="title">
+  <title id="title">سه جفت‌بندی ممکن برای ۴ ۳ ۲ ۱: دو جفت جدا، دو جفت تودرتو، و دو جفت متقاطع که مجاز نیست</title>
+  <style>
+    text { fill: #16344e; font: bold 20px sans-serif; text-anchor: middle }
+    .small { font: bold 14px sans-serif; fill: #51677b }
+    .cnt { font: bold 15px sans-serif; fill: #b42318 }
+  </style>
+  <rect width="620" height="220" rx="16" fill="#f4f8fc"/>
+  <rect x="22" y="18" width="176" height="184" rx="12" fill="white" stroke="#b42318" stroke-width="2"/>
+  <rect x="34" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="51.5" y="147.0">4</text>
+  <rect x="73" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="90.5" y="147.0">3</text>
+  <rect x="112" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="129.5" y="147.0">2</text>
+  <rect x="151" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="168.5" y="147.0">1</text>
+  <path d="M51.5 116 C51.5 58 129.5 58 129.5 116" fill="none" stroke="#b42318" stroke-width="4" stroke-linecap="round"/>
+  <path d="M90.5 116 C90.5 58 168.5 58 168.5 116" fill="none" stroke="#b42318" stroke-width="4" stroke-linecap="round"/>
+  <path transform="translate(110,182)" d="M-8 -8 L8 8 M8 -8 L-8 8" fill="none" stroke="#b42318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="222" y="18" width="176" height="184" rx="12" fill="white" stroke="#08735e" stroke-width="2"/>
+  <rect x="234" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="251.5" y="147.0">4</text>
+  <rect x="273" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="290.5" y="147.0">3</text>
+  <rect x="312" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="329.5" y="147.0">2</text>
+  <rect x="351" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="368.5" y="147.0">1</text>
+  <path d="M251.5 116 C251.5 42 368.5 42 368.5 116" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M290.5 116 C290.5 74 329.5 74 329.5 116" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <path transform="translate(310,182)" d="M-9 0 L-3 7 L10 -8" fill="none" stroke="#08735e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="422" y="18" width="176" height="184" rx="12" fill="white" stroke="#08735e" stroke-width="2"/>
+  <rect x="434" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="451.5" y="147.0">4</text>
+  <rect x="473" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="490.5" y="147.0">3</text>
+  <rect x="512" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="529.5" y="147.0">2</text>
+  <rect x="551" y="120" width="35" height="40" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="568.5" y="147.0">1</text>
+  <path d="M451.5 116 C451.5 74 490.5 74 490.5 116" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M529.5 116 C529.5 74 568.5 74 568.5 116" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+  <path transform="translate(510,182)" d="M-9 0 L-3 7 L10 -8" fill="none" stroke="#08735e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -31,21 +31,24 @@ Each problem in the problem sheet is automatically associated with relevant blog
 ```
 Shaazzz-Guide/
 ├── README.md                 # This documentation
-├── problems.csv             # Downloaded problem data (auto-generated)
+├── problems.csv             # Problem data, a copy of the Google Sheet (tracked)
 ├── problems.json            # Processed problem data (auto-generated)
 ├── judges.json              # Judge configurations
 ├── tags.json                # Topic/tag configurations
+├── tag_titles.json          # Display names for tags that have no blog post
+├── requirements.txt         # Python packages needed to build the site
 ├── Posts/                   # Source markdown files for blog posts
 │   ├── intro.md
 │   ├── implementation.md
 │   └── ...
 ├── Blog/                    # MkDocs configuration and generated content
 │   ├── mkdocs.yml
-│   ├── docs/               # Generated documentation (auto-generated)
+│   ├── docs/               # Hand-written pages and assets + generated Level*/ pages
 │   └── site/               # Built site (auto-generated)
 └── scripts/                # Automation scripts
     ├── csv_to_json.py
     ├── blog_generator.py
+    ├── nav.py
     └── ...
 ```
 
@@ -148,14 +151,16 @@ First, remove the automatically generated directories that will be recreated by 
 
 ```bash
 # Remove generated directories
-rm -rf Blog/docs/ Blog/site/
+rm -rf Blog/docs/Level*/ Blog/site/
 ```
 
 **Why this is necessary:**
-- `Blog/docs/` contains the generated documentation files
+- `Blog/docs/Level*/` contains the generated documentation files
 - `Blog/site/` contains the built static site files  
 - These directories must be removed to ensure clean regeneration
 - The scripts will recreate these directories with updated content
+
+> **⚠️ Do not remove the whole `Blog/docs/` directory.** It also contains hand-written files that the scripts cannot recreate: `index.md`, `CNAME`, the stylesheets, the JavaScript files and the images in `assets/`.
 
 #### Download Latest Problem Data
 
@@ -173,6 +178,7 @@ curl -Ls $URL -o "problems.csv"
 - The `-L` flag follows redirects, `-s` makes it silent for cleaner output
 - The file will be saved as `problems.csv` in the main directory
 - This CSV file will be processed by the `csv_to_json.py` script in the next step
+- `problems.csv` is tracked in git, so commit it whenever the sheet changes; if you edit the CSV directly, apply the same change to the sheet
 
 ### Step 3: Generate Content
 
@@ -184,11 +190,15 @@ python scripts/csv_to_json.py
 
 # Generate blog content
 python scripts/blog_generator.py
+
+# Update the navigation menu
+python scripts/nav.py
 ```
 
 **Script Functions:**
 - `csv_to_json.py`: Converts the CSV data to a structured JSON format
 - `blog_generator.py`: Generates blog posts with embedded problems and updates the complete problem set
+- `nav.py`: Rewrites the `nav` section of `Blog/mkdocs.yml` based on `tags.json`
 
 ### Step 4: Deploy
 
@@ -255,6 +265,7 @@ The project uses MkDocs with the Material theme for documentation generation and
 
 ### Local Development
 ```bash
+pip install -r requirements.txt
 cd Blog
 mkdocs serve
 ```
@@ -275,9 +286,9 @@ mkdocs gh-deploy
 - ❌ Never write directly in `Blog/docs/` directory
 
 ### File Management
-- `Blog/docs/` and `Blog/site/` are automatically generated
-- Always remove these directories before regenerating content
-- `problems.csv` and `problems.json` are temporary/generated files
+- `Blog/docs/Level*/`, `Blog/docs/problemset.md` and `Blog/site/` are automatically generated and are not tracked in git
+- Always remove `Blog/docs/Level*/` and `Blog/site/` before regenerating content
+- `problems.json` is a generated file; `problems.csv` is tracked and must stay identical to the Google Sheet
 
 ### Quality Assurance
 1. Test locally before submitting changes

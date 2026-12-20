@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" role="img" aria-labelledby="title">
+  <title id="title">پاک شدن جایگشت ۴ ۲ ۱ ۳ ۶ ۵: ابتدا جفت ۲ و ۱، سپس ۴ و ۳ که حالا مجاور شده‌اند، و در پایان ۶ و ۵</title>
+  <style>
+    text { fill: #16344e; font: bold 20px sans-serif; text-anchor: middle }
+    .small { font: bold 14px sans-serif; fill: #51677b }
+    .cnt { font: bold 15px sans-serif; fill: #b42318 }
+    .hl { opacity: 0 }
+    .arcB2, .done { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .c1 { animation: fadeA 16s linear infinite }
+      .c2 { animation: fadeA 16s linear infinite }
+      .c0 { animation: mvB 16s linear infinite }
+      .c3 { animation: mv3 16s linear infinite }
+      .c4 { animation: mvC 16s linear infinite }
+      .c5 { animation: mvC 16s linear infinite }
+      .hlA { animation: hlA 16s linear infinite }
+      .hlB { animation: hlB 16s linear infinite }
+      .hlC { animation: hlC 16s linear infinite }
+      .arcA { animation: arcA 16s linear infinite }
+      .arcB1 { animation: arcB1 16s linear infinite }
+      .arcB2 { animation: arcB2 16s linear infinite }
+      .done { animation: done 16s linear infinite }
+      .d0 { animation: dot0 16s linear infinite }
+      .d1 { animation: dot1 16s linear infinite }
+      .d2 { animation: dot2 16s linear infinite }
+      @keyframes fadeA { 0% { opacity: 1 } 16% { opacity: 1 } 22% { opacity: 0 } 96% { opacity: 0 } 100% { opacity: 1 } }
+      @keyframes fadeA { 0% { opacity: 1 } 16% { opacity: 1 } 22% { opacity: 0 } 96% { opacity: 0 } 100% { opacity: 1 } }
+      @keyframes mvB { 0% { opacity: 1 } 44% { opacity: 1 } 50% { opacity: 0 } 96% { opacity: 0 } 100% { opacity: 1 } }
+      @keyframes mv3 { 0% { transform: translateX(0px); opacity: 1 } 24% { transform: translateX(0px); opacity: 1 } 32% { transform: translateX(-168px); opacity: 1 } 44% { transform: translateX(-168px); opacity: 1 } 50% { transform: translateX(-168px); opacity: 0 } 96% { transform: translateX(0px); opacity: 0 } 100% { transform: translateX(0px); opacity: 1 } }
+      @keyframes mvC { 0% { transform: translateX(0px); opacity: 1 } 24% { transform: translateX(0px); opacity: 1 } 32% { transform: translateX(-168px); opacity: 1 } 52% { transform: translateX(-168px); opacity: 1 } 60% { transform: translateX(-336px); opacity: 1 } 72% { transform: translateX(-336px); opacity: 1 } 78% { transform: translateX(-336px); opacity: 0 } 96% { transform: translateX(0px); opacity: 0 } 100% { transform: translateX(0px); opacity: 1 } }
+      @keyframes mvC { 0% { transform: translateX(0px); opacity: 1 } 24% { transform: translateX(0px); opacity: 1 } 32% { transform: translateX(-168px); opacity: 1 } 52% { transform: translateX(-168px); opacity: 1 } 60% { transform: translateX(-336px); opacity: 1 } 72% { transform: translateX(-336px); opacity: 1 } 78% { transform: translateX(-336px); opacity: 0 } 96% { transform: translateX(0px); opacity: 0 } 100% { transform: translateX(0px); opacity: 1 } }
+      @keyframes hlA { 0% { opacity: 0 } 7% { opacity: 0 } 8% { opacity: 1 } 22% { opacity: 1 } 23% { opacity: 0 } 100% { opacity: 0 } }
+      @keyframes hlB { 0% { opacity: 0 } 35% { opacity: 0 } 36% { opacity: 1 } 50% { opacity: 1 } 51% { opacity: 0 } 100% { opacity: 0 } }
+      @keyframes hlC { 0% { opacity: 0 } 63% { opacity: 0 } 64% { opacity: 1 } 78% { opacity: 1 } 79% { opacity: 0 } 100% { opacity: 0 } }
+      @keyframes arcA { 0% { opacity: 1 } 16% { opacity: 1 } 22% { opacity: 0 } 96% { opacity: 0 } 100% { opacity: 1 } }
+      @keyframes arcB1 { 0% { opacity: 1 } 24% { opacity: 1 } 27% { opacity: 0 } 96% { opacity: 0 } 100% { opacity: 1 } }
+      @keyframes arcB2 { 0% { opacity: 0 } 29% { opacity: 0 } 32% { opacity: 1 } 44% { opacity: 1 } 50% { opacity: 0 } 100% { opacity: 0 } }
+      @keyframes done { 0% { opacity: 0 } 78% { opacity: 0 } 82% { opacity: 1 } 94% { opacity: 1 } 97% { opacity: 0 } 100% { opacity: 0 } }
+      @keyframes dot0 { 0% { opacity: 0.25 } 7% { opacity: 0.25 } 8% { opacity: 1 } 96% { opacity: 1 } 100% { opacity: 0.25 } }
+      @keyframes dot1 { 0% { opacity: 0.25 } 35% { opacity: 0.25 } 36% { opacity: 1 } 96% { opacity: 1 } 100% { opacity: 0.25 } }
+      @keyframes dot2 { 0% { opacity: 0.25 } 63% { opacity: 0.25 } 64% { opacity: 1 } 96% { opacity: 1 } 100% { opacity: 0.25 } }
+    }
+  </style>
+  <rect width="620" height="230" rx="16" fill="#f4f8fc"/>
+  <g class="c0">
+    <rect x="62" y="112" width="64" height="56" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="94.0" y="147.0">4</text>
+    <rect class="hl hlB" x="62" y="112" width="64" height="56" rx="8" fill="none" stroke="#3b82f6" stroke-width="5"/>
+  </g>
+  <g class="c1">
+    <rect x="146" y="112" width="64" height="56" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="178.0" y="147.0">2</text>
+    <rect class="hl hlA" x="146" y="112" width="64" height="56" rx="8" fill="none" stroke="#f59e0b" stroke-width="5"/>
+  </g>
+  <g class="c2">
+    <rect x="230" y="112" width="64" height="56" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="262.0" y="147.0">1</text>
+    <rect class="hl hlA" x="230" y="112" width="64" height="56" rx="8" fill="none" stroke="#f59e0b" stroke-width="5"/>
+  </g>
+  <g class="c3">
+    <rect x="314" y="112" width="64" height="56" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="346.0" y="147.0">3</text>
+    <rect class="hl hlB" x="314" y="112" width="64" height="56" rx="8" fill="none" stroke="#3b82f6" stroke-width="5"/>
+  </g>
+  <g class="c4">
+    <rect x="398" y="112" width="64" height="56" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="430.0" y="147.0">6</text>
+    <rect class="hl hlC" x="398" y="112" width="64" height="56" rx="8" fill="none" stroke="#8b5cf6" stroke-width="5"/>
+  </g>
+  <g class="c5">
+    <rect x="482" y="112" width="64" height="56" rx="8" fill="white" stroke="#8aa3b8" stroke-width="2"/><text x="514.0" y="147.0">5</text>
+    <rect class="hl hlC" x="482" y="112" width="64" height="56" rx="8" fill="none" stroke="#8b5cf6" stroke-width="5"/>
+  </g>
+  <path d="M178.0 106 C178.0 72 262.0 72 262.0 106" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" class="arcA"/>
+  <path d="M94.0 106 C94.0 22 346.0 22 346.0 106" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" class="arcB1"/>
+  <path d="M94.0 106 C94.0 72 178.0 72 178.0 106" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" class="arcB2"/>
+  <g class="c4"><path d="M430.0 106 C430.0 72 514.0 72 514.0 106" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round" class="arcC"/></g>
+  <path class="done" transform="translate(310,140)" d="M-22 0 L-7 16 L24 -18" fill="none" stroke="#08735e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="dot d0" cx="286" cy="206" r="7" fill="#f59e0b" opacity="0.25"/>
+  <circle class="dot d1" cx="310" cy="206" r="7" fill="#3b82f6" opacity="0.25"/>
+  <circle class="dot d2" cx="334" cy="206" r="7" fill="#8b5cf6" opacity="0.25"/>
+</svg>

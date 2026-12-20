@@ -393,7 +393,7 @@ int main(){
 
     sort(a.begin(), a.end(), cmp); // (3)!
 
-    int idx = lower_bound(a.begin(), a.end(), 5, cmp) - a.begin() // (4)!
+    int idx = lower_bound(a.begin(), a.end(), 5, cmp) - a.begin(); // (4)!
 }
 ```
 

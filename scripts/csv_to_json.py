@@ -9,11 +9,11 @@ def problems_json():
         next(csvreader)
         for row in csvreader:
             problem = {}
-            problem["judge"] = row[0]
-            problem["name"] = row[1] 
-            problem["url"] = row[2]
+            problem["judge"] = row[0].strip()
+            problem["name"] = row[1].strip()
+            problem["url"] = row[2].strip()
             problem["tags"] = list(map(lambda tag: tag.strip().lower(), row[3].split("|")))
-            problem["difficulty"] = row[4]         
+            problem["difficulty"] = row[4].strip()
 
             problems_dict["problems"].append(problem)
 

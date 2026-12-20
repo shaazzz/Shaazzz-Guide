@@ -56,7 +56,7 @@ int main(){
     long long T; cin >> T;
     vector<int> a(n);
     for(int i = 0; i < n; i++) 
-        cin >> a[i];
+        cin >> a[i];
 
     int ptri = 0, ptrj = -1;
     long long sum = 0; // (1)!
@@ -67,7 +67,7 @@ int main(){
             sum += a[ptrj];
         }
         cout << ptrj + 1 << ' '; // (3)!
-        sum -= a[ptri]; // (4)!
+        sum -= a[ptri]; // (4)!
         ptri++;
     }
 }
