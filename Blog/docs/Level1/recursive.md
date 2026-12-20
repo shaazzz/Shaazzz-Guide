@@ -44,7 +44,7 @@ long long fibonacci(int n){
 
 <figure markdown>
 
-![fib.png](https://i.postimg.cc/MZ76sKzw/fib.png)
+![fib.png](../assets/images/level1/recursive_fib_tree.png)
 
 <figcaption> <a href="https://www.scaler.com/topics/fibonacci-series-in-c-using-recursion/"> درخت توابع فیبوناچی </a> </figcaption>
 
@@ -54,7 +54,7 @@ long long fibonacci(int n){
     کد بالا، از $\Theta (F_n)$ هزینه میبرد. می‌توان با بررسی درخت متوجه شد که برگ‌ها $F_1$ و $F_2$ هستند که برابر با ۱ هستند. تمام رئوس دیگر صرفا مجموع جواب بچه‌هایشان را محاسبه می‌کنند. پس ما به $F_n$ تا برگ نیاز خواهیم داشت. همچنین چون هر راس غیر برگ لاقل ۲ بچه دارد، تعداد آن‌ها هم حداکثر $F_n$ هست که در مجموع می‌شود از $\Theta (F_n)$.
 
 !!! tip "مثال‌های بیشتر"
-    می‌توانید درخت توابع بازگشتی پیچیده تری را در قسمت [مرج سورت](/Level1/sort/#_14) مشاهده کنید.
+    می‌توانید درخت توابع بازگشتی پیچیده تری را در قسمت [مرج سورت](/Level1/sort/#merge-sort) مشاهده کنید.
 
 ### بک‌ترک
 
@@ -175,7 +175,7 @@ void perm(int ind){
 |[پریش](https://quera.org/course/assignments/48772/problems/166207){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-quera: [Shaazzz](https://quera.org/course/add_to_course/course/12879/){:target="_blank"}|
 |[Permutations](https://leetcode.com/problems/permutations/){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-leetcode: [LeetCode](https://leetcode.com/){:target="_blank"}|
 |[Generate Parentheses](https://leetcode.com/problems/generate-parentheses/){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-leetcode: [LeetCode](https://leetcode.com/){:target="_blank"}|
-|[کاشی‌کاری ](https://quera.org/problemset/605/){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-quera: [Quera](https://quera.org){:target="_blank"}|
+|[کاشی‌کاری](https://quera.org/problemset/605/){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-quera: [Quera](https://quera.org){:target="_blank"}|
 |[بی‌ فاصله](https://quera.org/course/assignments/48772/problems/166206){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-quera: [Shaazzz](https://quera.org/course/add_to_course/course/12879/){:target="_blank"}|
 |[جم‌زی](https://quera.org/course/assignments/48772/problems/166208){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-quera: [Shaazzz](https://quera.org/course/add_to_course/course/12879/){:target="_blank"}|
 |[اول‌دایره](https://quera.org/course/assignments/48772/problems/166211){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[توابع بازگشتی](/Level1/recursive){:target="_blank"}</li></ul> </details>|:judge-quera: [Shaazzz](https://quera.org/course/add_to_course/course/12879/){:target="_blank"}|

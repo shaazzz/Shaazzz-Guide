@@ -2,3 +2,4 @@ Blog/site
 __pycache__/
 /scripts/__pycache__/
 Blog/docs/javascripts/mathjax/
+.venv/

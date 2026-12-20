@@ -175,7 +175,7 @@
         {
             "judge": "usaco",
             "name": "Fenced In",
-            "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=625",
+            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=625",
             "tags": [
                 "kruskal"
             ],
@@ -460,7 +460,7 @@
             "difficulty": "2700"
         },
         {
-            "judge": "cf",
+            "judge": "sgu",
             "name": "Greedy Path",
             "url": "https://codeforces.com/problemsets/acmsguru/problem/99999/236",
             "tags": [
@@ -499,7 +499,7 @@
         {
             "judge": "sharecode",
             "name": "Fruit Weights",
-            "url": "http://sharecode.io/section/problemset/problem/2730",
+            "url": "https://sharecode.io/section/problemset/problem/2730",
             "tags": [
                 "bellman"
             ],
@@ -791,7 +791,7 @@
         {
             "judge": "usaco",
             "name": "Wormhole Sort",
-            "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=992v",
+            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=992",
             "tags": [
                 "dfs"
             ],
@@ -863,7 +863,7 @@
         {
             "judge": "usaco",
             "name": "Where's Bessie?",
-            "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=740",
+            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=740",
             "tags": [
                 "dfs"
             ],
@@ -918,7 +918,7 @@
         {
             "judge": "usaco",
             "name": "Milk Visits",
-            "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=968",
+            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=968",
             "tags": [
                 "dfs"
             ],
@@ -1046,7 +1046,7 @@
         },
         {
             "judge": "cses",
-            "name": "Flight Routes Check ",
+            "name": "Flight Routes Check",
             "url": "https://cses.fi/problemset/task/1682",
             "tags": [
                 "digraph"
@@ -1219,7 +1219,7 @@
         },
         {
             "judge": "cf",
-            "name": "Distinc Digits",
+            "name": "Distinct Digits",
             "url": "https://codeforces.com/contest/1228/problem/A",
             "tags": [
                 "implementation"
@@ -1291,7 +1291,7 @@
         },
         {
             "judge": "quera",
-            "name": "مسابقه پیاده سازی کوئرا(همه سوالات)",
+            "name": "مسابقه پیاده سازی کوئرا ۱ (همه سوالات)",
             "url": "https://quera.org/contest/assignments/42708/problems/",
             "tags": [
                 "implementation"
@@ -1300,7 +1300,7 @@
         },
         {
             "judge": "quera",
-            "name": "مسابقه پیاده سازی کوئرا(همه سوالات)",
+            "name": "مسابقه پیاده سازی کوئرا ۲ (همه سوالات)",
             "url": "https://quera.org/contest/assignments/35049/problems",
             "tags": [
                 "implementation"
@@ -1363,7 +1363,7 @@
         },
         {
             "judge": "quera",
-            "name": "کاشی‌کاری ",
+            "name": "کاشی‌کاری",
             "url": "https://quera.org/problemset/605/",
             "tags": [
                 "recursive"
@@ -1502,15 +1502,6 @@
             "judge": "sgu",
             "name": "Elevator",
             "url": "https://codeforces.com/problemsets/acmsguru/problem/99999/379",
-            "tags": [
-                "binary_search"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Multiplication Table",
-            "url": "https://codeforces.com/problemset/problem/448/D/",
             "tags": [
                 "binary_search"
             ],
@@ -1724,20 +1715,12 @@
         },
         {
             "judge": "oj",
-            "name": "Worm Worries - sub 1 - 2",
+            "name": "Worm Worries",
             "url": "https://oj.uz/problem/view/BOI18_worm",
             "tags": [
                 "binary_search",
-                "golden_ratio"
-            ],
-            "difficulty": "1700"
-        },
-        {
-            "judge": "oj",
-            "name": "Worm Worries - sub 3 - 4",
-            "url": "https://oj.uz/problem/view/BOI18_worm",
-            "tags": [
-                "binary_search"
+                "golden_ratio",
+                "random_algorithm"
             ],
             "difficulty": "2700"
         },
@@ -1749,15 +1732,6 @@
                 "binary_search"
             ],
             "difficulty": "1700"
-        },
-        {
-            "judge": "oj",
-            "name": "Worm Worries - sub 5 - 6",
-            "url": "https://oj.uz/problem/view/BOI18_worm",
-            "tags": [
-                "random_algorithm"
-            ],
-            "difficulty": "2500"
         },
         {
             "judge": "cf",
@@ -1808,7 +1782,7 @@
         {
             "judge": "usaco",
             "name": "out of sorts",
-            "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=834",
+            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=834",
             "tags": [
                 "sort"
             ],
@@ -1835,7 +1809,7 @@
         {
             "judge": "usaco",
             "name": "Cow Photography",
-            "url": "http://www.usaco.org/index.php?page=viewproblem2&cpid=100",
+            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=100",
             "tags": [
                 "sort"
             ],
@@ -1846,7 +1820,8 @@
             "name": "Distinct Numbers",
             "url": "https://cses.fi/problemset/task/1621",
             "tags": [
-                "sort"
+                "sort",
+                "ds_basic"
             ],
             "difficulty": "900"
         },
@@ -1893,7 +1868,7 @@
             "url": "https://codeforces.com/contest/1394/problem/A",
             "tags": [
                 "prefix_sum",
-                "tow_pointers"
+                "two_pointers"
             ],
             "difficulty": "1800"
         },
@@ -2344,7 +2319,7 @@
         },
         {
             "judge": "cf",
-            "name": " Korney Korneevich and XOR (easy version)",
+            "name": "Korney Korneevich and XOR (easy version)",
             "url": "https://codeforces.com/contest/1582/problem/F1",
             "tags": [
                 "lis_lcs"
@@ -2507,7 +2482,7 @@
         {
             "judge": "cses",
             "name": "Exponentiation 2",
-            "url": "https://cses.fi/ckvo8q5wh/task/1712",
+            "url": "https://cses.fi/problemset/task/1712",
             "tags": [
                 "fermat"
             ],
@@ -2541,15 +2516,6 @@
             "difficulty": "1700"
         },
         {
-            "judge": "cses",
-            "name": "Distinct Numbers",
-            "url": "https://cses.fi/ckvo8q5wh/task/1621",
-            "tags": [
-                "ds_basic"
-            ],
-            "difficulty": "900"
-        },
-        {
             "judge": "cf",
             "name": "Registration System",
             "url": "https://codeforces.com/problemset/problem/4/C",
@@ -2561,7 +2527,7 @@
         {
             "judge": "cses",
             "name": "Concert Tickets",
-            "url": "https://cses.fi/alon/task/1091",
+            "url": "https://cses.fi/problemset/task/1091",
             "tags": [
                 "ds_basic"
             ],
@@ -2578,7 +2544,7 @@
         },
         {
             "judge": "cses",
-            "name": "Advertisement ",
+            "name": "Advertisement",
             "url": "https://cses.fi/problemset/task/1142",
             "tags": [
                 "stack"
@@ -2587,7 +2553,7 @@
         },
         {
             "judge": "cf",
-            "name": "Regular Bracket Sequence ",
+            "name": "Regular Bracket Sequence",
             "url": "https://codeforces.com/problemset/problem/26/B",
             "tags": [
                 "stack"
@@ -2599,14 +2565,14 @@
             "name": "Sliding Window Median",
             "url": "https://cses.fi/problemset/task/1076",
             "tags": [
-                "stack"
+                "ds_basic"
             ],
             "difficulty": "1500"
         },
         {
             "judge": "cses",
             "name": "Counting Divisors",
-            "url": "https://cses.fi/alon/task/1713",
+            "url": "https://cses.fi/problemset/task/1713",
             "tags": [
                 "divisors_prime"
             ],
@@ -2658,6 +2624,15 @@
             "difficulty": "1300"
         },
         {
+            "judge": "cf",
+            "name": "Strange Beauty",
+            "url": "https://codeforces.com/problemset/problem/1475/G",
+            "tags": [
+                "sieve"
+            ],
+            "difficulty": "1700"
+        },
+        {
             "judge": "atcoder",
             "name": "Max - Min Query",
             "url": "https://atcoder.jp/contests/abc253/tasks/abc253_c",
@@ -2667,9 +2642,9 @@
             "difficulty": "900"
         },
         {
-            "judge": "cses",
-            "name": "Sum of Two Values",
-            "url": "https://cses.fi/problemset/task/1640",
+            "judge": "atcoder",
+            "name": "Cylinder",
+            "url": "https://atcoder.jp/contests/abc247/tasks/abc247_d",
             "tags": [
                 "ds_basic"
             ],
@@ -2678,29 +2653,38 @@
         {
             "judge": "cf",
             "name": "Same Differences",
-            "url": "https://codeforces.com/contest/1520/problem/D",
+            "url": "https://codeforces.com/problemset/problem/1520/D",
             "tags": [
                 "ds_basic"
             ],
-            "difficulty": "1200"
+            "difficulty": "1100"
         },
         {
             "judge": "atcoder",
-            "name": "Cutting Woods",
-            "url": "https://atcoder.jp/contests/abc217/tasks/abc217_d",
+            "name": "String Formation",
+            "url": "https://atcoder.jp/contests/abc158/tasks/abc158_d",
             "tags": [
                 "ds_basic"
             ],
             "difficulty": "1200"
         },
         {
-            "judge": "cses",
-            "name": "Room Allocation",
-            "url": "https://cses.fi/problemset/task/1164",
+            "judge": "cf",
+            "name": "Constructing the Array",
+            "url": "https://codeforces.com/problemset/problem/1353/D",
             "tags": [
                 "ds_basic"
             ],
-            "difficulty": "1500"
+            "difficulty": "1400"
+        },
+        {
+            "judge": "cf",
+            "name": "Knight Tournament",
+            "url": "https://codeforces.com/problemset/problem/356/A",
+            "tags": [
+                "ds_basic"
+            ],
+            "difficulty": "1600"
         },
         {
             "judge": "atcoder",
@@ -2709,7 +2693,16 @@
             "tags": [
                 "ds_basic"
             ],
-            "difficulty": "1600"
+            "difficulty": "1700"
+        },
+        {
+            "judge": "atcoder",
+            "name": "Colorful Bracket Sequence",
+            "url": "https://atcoder.jp/contests/abc394/tasks/abc394_d",
+            "tags": [
+                "stack"
+            ],
+            "difficulty": "800"
         },
         {
             "judge": "atcoder",
@@ -2718,97 +2711,79 @@
             "tags": [
                 "stack"
             ],
-            "difficulty": "800"
+            "difficulty": "900"
         },
         {
-            "judge": "leetcode",
-            "name": "Sum of Subarray Minimums",
-            "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+            "judge": "cses",
+            "name": "Sliding Window Minimum",
+            "url": "https://cses.fi/problemset/task/3221",
             "tags": [
                 "stack"
             ],
-            "difficulty": "1400"
+            "difficulty": "1300"
         },
         {
             "judge": "cf",
-            "name": "Psychos in a Line",
-            "url": "https://codeforces.com/contest/319/problem/B",
+            "name": "Maximize the Remaining String",
+            "url": "https://codeforces.com/problemset/problem/1506/G",
             "tags": [
                 "stack"
             ],
-            "difficulty": "1900"
+            "difficulty": "1700"
         },
         {
             "judge": "cf",
-            "name": "Skyline Photo",
-            "url": "https://codeforces.com/contest/1482/problem/E",
+            "name": "Imbalanced Array",
+            "url": "https://codeforces.com/problemset/problem/817/D",
+            "tags": [
+                "stack"
+            ],
+            "difficulty": "1800"
+        },
+        {
+            "judge": "cf",
+            "name": "Special Segments of Permutation",
+            "url": "https://codeforces.com/problemset/problem/1156/E",
             "tags": [
                 "stack"
             ],
             "difficulty": "2100"
         },
         {
-            "judge": "oj",
-            "name": "Balloons",
-            "url": "https://oj.uz/problem/view/CEOI11_bal",
+            "judge": "cf",
+            "name": "Array Collapse",
+            "url": "https://codeforces.com/problemset/problem/1913/D",
             "tags": [
                 "stack"
             ],
-            "difficulty": "2200"
-        },
-        {
-            "judge": "cses",
-            "name": "Increasing Array Queries",
-            "url": "https://cses.fi/problemset/task/2416",
-            "tags": [
-                "stack"
-            ],
-            "difficulty": "2500"
+            "difficulty": "2300"
         },
         {
             "judge": "cf",
-            "name": "Almost Prime",
-            "url": "https://codeforces.com/contest/26/problem/A",
+            "name": "Panoramix's Prediction",
+            "url": "https://codeforces.com/problemset/problem/80/A",
             "tags": [
                 "divisors_prime"
             ],
-            "difficulty": "900"
+            "difficulty": "800"
         },
         {
-            "judge": "cses",
-            "name": "Common Divisors",
-            "url": "https://cses.fi/problemset/task/1081",
+            "judge": "atcoder",
+            "name": "Four Variables",
+            "url": "https://atcoder.jp/contests/abc292/tasks/abc292_c",
             "tags": [
                 "divisors_prime"
             ],
-            "difficulty": "1500"
-        },
-        {
-            "judge": "cses",
-            "name": "Sum of Divisors",
-            "url": "https://cses.fi/problemset/task/1082",
-            "tags": [
-                "divisors_prime"
-            ],
-            "difficulty": "1900"
+            "difficulty": "1300"
         },
         {
             "judge": "cf",
             "name": "Number With The Given Amount Of Divisors",
-            "url": "https://codeforces.com/contest/27/problem/E",
+            "url": "https://codeforces.com/problemset/problem/27/E",
             "tags": [
                 "divisors_prime"
             ],
             "difficulty": "2000"
-        },
-        {
-            "judge": "cf",
-            "name": "Maximum GCD",
-            "url": "https://codeforces.com/contest/1370/problem/A",
-            "tags": [
-                "gcd"
-            ],
-            "difficulty": "800"
         },
         {
             "judge": "atcoder",
@@ -2821,57 +2796,39 @@
         },
         {
             "judge": "cf",
-            "name": "Line",
-            "url": "https://codeforces.com/contest/7/problem/C",
+            "name": "Pride",
+            "url": "https://codeforces.com/problemset/problem/891/A",
             "tags": [
                 "gcd"
             ],
-            "difficulty": "1800"
+            "difficulty": "1500"
         },
         {
             "judge": "cf",
-            "name": "Count GCD",
-            "url": "https://codeforces.com/contest/1750/problem/D",
+            "name": "GCD of an Array",
+            "url": "https://codeforces.com/problemset/problem/1493/D",
             "tags": [
                 "gcd"
             ],
-            "difficulty": "1800"
+            "difficulty": "2200"
         },
         {
             "judge": "cf",
             "name": "GCD Counting",
-            "url": "https://codeforces.com/contest/990/problem/G",
-            "tags": [
-                "gcd"
-            ],
-            "difficulty": "2400"
-        },
-        {
-            "judge": "cf",
-            "name": "Ehab and the Expected GCD Problem",
-            "url": "https://codeforces.com/contest/1174/problem/E",
+            "url": "https://codeforces.com/problemset/problem/990/G",
             "tags": [
                 "gcd"
             ],
             "difficulty": "2500"
         },
         {
-            "judge": "atcoder",
-            "name": "Not Divisible",
-            "url": "https://atcoder.jp/contests/abc170/tasks/abc170_d",
-            "tags": [
-                "sieve"
-            ],
-            "difficulty": "1200"
-        },
-        {
             "judge": "cf",
             "name": "Sherlock and his girlfriend",
-            "url": "https://codeforces.com/contest/776/problem/B",
+            "url": "https://codeforces.com/problemset/problem/776/B",
             "tags": [
                 "sieve"
             ],
-            "difficulty": "1200"
+            "difficulty": "1000"
         },
         {
             "judge": "spoj",
@@ -2880,34 +2837,16 @@
             "tags": [
                 "sieve"
             ],
-            "difficulty": "1400"
-        },
-        {
-            "judge": "cf",
-            "name": "Bear and Prime Numbers",
-            "url": "https://codeforces.com/contest/385/problem/C",
-            "tags": [
-                "sieve"
-            ],
-            "difficulty": "1700"
+            "difficulty": "1500"
         },
         {
             "judge": "cf",
             "name": "Counting Factorizations",
-            "url": "https://codeforces.com/contest/1794/problem/D",
+            "url": "https://codeforces.com/problemset/problem/1794/D",
             "tags": [
                 "sieve"
             ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Prime Gift",
-            "url": "https://codeforces.com/contest/912/problem/E",
-            "tags": [
-                "sieve"
-            ],
-            "difficulty": "2400"
+            "difficulty": "2200"
         },
         {
             "judge": "spoj",
@@ -2921,11 +2860,11 @@
         {
             "judge": "cf",
             "name": "Same GCDs",
-            "url": "https://codeforces.com/contest/1295/problem/D",
+            "url": "https://codeforces.com/problemset/problem/1295/D",
             "tags": [
                 "euler'stotientfunction"
             ],
-            "difficulty": "1800"
+            "difficulty": "1600"
         },
         {
             "judge": "spoj",
@@ -2939,7 +2878,7 @@
         {
             "judge": "cf",
             "name": "Power Tower",
-            "url": "https://codeforces.com/contest/906/problem/D",
+            "url": "https://codeforces.com/problemset/problem/906/D",
             "tags": [
                 "euler'stotientfunction"
             ],
@@ -2952,21 +2891,21 @@
             "tags": [
                 "power"
             ],
-            "difficulty": "1100"
-        },
-        {
-            "judge": "atcoder",
-            "name": "Integer Sequence Fair",
-            "url": "https://atcoder.jp/contests/abc228/tasks/abc228_e",
-            "tags": [
-                "power"
-            ],
-            "difficulty": "1500"
+            "difficulty": "800"
         },
         {
             "judge": "cf",
-            "name": "Primes and Multiplication",
-            "url": "https://codeforces.com/contest/1228/problem/C",
+            "name": "Vanya and Label",
+            "url": "https://codeforces.com/problemset/problem/677/C",
+            "tags": [
+                "power"
+            ],
+            "difficulty": "1200"
+        },
+        {
+            "judge": "cf",
+            "name": "Ralph And His Magic Field",
+            "url": "https://codeforces.com/problemset/problem/894/B",
             "tags": [
                 "power"
             ],
@@ -2974,21 +2913,12 @@
         },
         {
             "judge": "cf",
-            "name": "Count Pairs",
-            "url": "https://codeforces.com/contest/1188/problem/B",
-            "tags": [
-                "power"
-            ],
-            "difficulty": "2300"
-        },
-        {
-            "judge": "cf",
-            "name": "Wet Shark and Flowers",
-            "url": "https://codeforces.com/contest/621/problem/C",
+            "name": "Santa's Bot",
+            "url": "https://codeforces.com/problemset/problem/1279/D",
             "tags": [
                 "fermat"
             ],
-            "difficulty": "1700"
+            "difficulty": "1600"
         },
         {
             "judge": "atcoder",
@@ -3018,27 +2948,9 @@
             "difficulty": "1000"
         },
         {
-            "judge": "atcoder",
-            "name": "Vacation",
-            "url": "https://atcoder.jp/contests/dp/tasks/dp_c",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1000"
-        },
-        {
-            "judge": "cses",
-            "name": "Coin Combinations I",
-            "url": "https://cses.fi/problemset/task/1635",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1100"
-        },
-        {
             "judge": "cf",
-            "name": "Another Permutation Problem",
-            "url": "https://codeforces.com/problemset/problem/1859/C",
+            "name": "Vacations",
+            "url": "https://codeforces.com/problemset/problem/698/A",
             "tags": [
                 "dp"
             ],
@@ -3054,31 +2966,13 @@
             "difficulty": "1300"
         },
         {
-            "judge": "cses",
-            "name": "Array Description",
-            "url": "https://cses.fi/problemset/task/1746",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1500"
-        },
-        {
             "judge": "cf",
             "name": "Boredom",
-            "url": "https://codeforces.com/contest/455/problem/A",
+            "url": "https://codeforces.com/problemset/problem/455/A",
             "tags": [
                 "dp"
             ],
-            "difficulty": "1500"
-        },
-        {
-            "judge": "cf",
-            "name": "Mortal Kombat Tower",
-            "url": "https://codeforces.com/contest/1418/problem/C",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1500"
+            "difficulty": "1400"
         },
         {
             "judge": "cf",
@@ -3087,16 +2981,7 @@
             "tags": [
                 "dp"
             ],
-            "difficulty": "1600"
-        },
-        {
-            "judge": "cf",
-            "name": "Permutation Game",
-            "url": "https://codeforces.com/problemset/problem/1033/C",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1600"
+            "difficulty": "1500"
         },
         {
             "judge": "atcoder",
@@ -3117,81 +3002,9 @@
             "difficulty": "1700"
         },
         {
-            "judge": "cses",
-            "name": "Counting Towers",
-            "url": "https://cses.fi/problemset/task/2413",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1700"
-        },
-        {
-            "judge": "cf",
-            "name": "Multiplicity",
-            "url": "https://codeforces.com/contest/1061/problem/C",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1700"
-        },
-        {
             "judge": "cf",
             "name": "Logo Turtle",
             "url": "https://codeforces.com/problemset/problem/132/C",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Inversions problem",
-            "url": "https://codeforces.com/problemset/problem/513/G1",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Inversion Value of a Permutation",
-            "url": "https://codeforces.com/problemset/problem/2145/D",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Inversion Graph Coloring (Easy Version)",
-            "url": "https://codeforces.com/problemset/problem/2143/D1",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Make The Fence Great Again",
-            "url": "https://codeforces.com/contest/1221/problem/D",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Magic Will Save the World",
-            "url": "https://codeforces.com/contest/1862/problem/F",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Easy Problem",
-            "url": "https://codeforces.com/contest/1096/problem/D",
             "tags": [
                 "dp"
             ],
@@ -3204,51 +3017,6 @@
             "tags": [
                 "dp"
             ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Mr. Kitayuta, the Treasure Hunter",
-            "url": "https://codeforces.com/problemset/problem/505/C",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "atcoder",
-            "name": "Permutation",
-            "url": "https://atcoder.jp/contests/dp/tasks/dp_t",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Riding in a Lift",
-            "url": "https://codeforces.com/problemset/problem/479/E",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Beautiful Array",
-            "url": "https://codeforces.com/contest/1155/problem/D",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Increasing Frequency",
-            "url": "https://codeforces.com/contest/1082/problem/E",
-            "tags": [
-                "dp"
-            ],
             "difficulty": "2000"
         },
         {
@@ -3258,7 +3026,7 @@
             "tags": [
                 "dp"
             ],
-            "difficulty": "2100"
+            "difficulty": "2200"
         },
         {
             "judge": "cf",
@@ -3267,43 +3035,7 @@
             "tags": [
                 "dp"
             ],
-            "difficulty": "2200"
-        },
-        {
-            "judge": "cf",
-            "name": "Group Projects",
-            "url": "https://codeforces.com/contest/626/problem/F",
-            "tags": [
-                "dp"
-            ],
-            "difficulty": "2400"
-        },
-        {
-            "judge": "cses",
-            "name": "Minimizing Coins",
-            "url": "https://cses.fi/problemset/task/1634",
-            "tags": [
-                "knapsack"
-            ],
-            "difficulty": "1000"
-        },
-        {
-            "judge": "cses",
-            "name": "Coin Combinations II",
-            "url": "https://cses.fi/problemset/task/1636",
-            "tags": [
-                "knapsack"
-            ],
-            "difficulty": "1200"
-        },
-        {
-            "judge": "cses",
-            "name": "Book Shop",
-            "url": "https://cses.fi/problemset/task/1158",
-            "tags": [
-                "knapsack"
-            ],
-            "difficulty": "1300"
+            "difficulty": "2300"
         },
         {
             "judge": "cses",
@@ -3312,34 +3044,25 @@
             "tags": [
                 "knapsack"
             ],
-            "difficulty": "1300"
+            "difficulty": "1100"
         },
         {
             "judge": "cses",
-            "name": "Two Sets II",
-            "url": "https://cses.fi/problemset/task/1093",
+            "name": "Coin Combinations II",
+            "url": "https://cses.fi/problemset/task/1636",
             "tags": [
                 "knapsack"
             ],
-            "difficulty": "1500"
+            "difficulty": "1300"
         },
         {
             "judge": "cf",
-            "name": "Writing Code",
-            "url": "https://codeforces.com/problemset/problem/543/A",
+            "name": "Arpa's weak amphitheater and Mehrdad's valuable Hoses",
+            "url": "https://codeforces.com/problemset/problem/741/B",
             "tags": [
                 "knapsack"
             ],
-            "difficulty": "1800"
-        },
-        {
-            "judge": "cf",
-            "name": "Porcelain",
-            "url": "https://codeforces.com/problemset/problem/148/E",
-            "tags": [
-                "knapsack"
-            ],
-            "difficulty": "1900"
+            "difficulty": "1700"
         },
         {
             "judge": "cf",
@@ -3348,34 +3071,16 @@
             "tags": [
                 "knapsack"
             ],
-            "difficulty": "1900"
+            "difficulty": "1800"
         },
         {
             "judge": "cf",
-            "name": "Checkout Assistant",
-            "url": "https://codeforces.com/problemset/problem/19/B",
+            "name": "Sum",
+            "url": "https://codeforces.com/problemset/problem/1442/D",
             "tags": [
                 "knapsack"
             ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "The Values You Can Make",
-            "url": "https://codeforces.com/problemset/problem/687/C",
-            "tags": [
-                "knapsack"
-            ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Knapsack",
-            "url": "https://codeforces.com/contest/1132/problem/E",
-            "tags": [
-                "knapsack"
-            ],
-            "difficulty": "2300"
+            "difficulty": "2800"
         },
         {
             "judge": "cses",
@@ -3384,7 +3089,7 @@
             "tags": [
                 "lis_lcs"
             ],
-            "difficulty": "1300"
+            "difficulty": "1200"
         },
         {
             "judge": "cses",
@@ -3416,20 +3121,11 @@
         {
             "judge": "cf",
             "name": "Longest Increasing Subsequence",
-            "url": "https://codeforces.com/contest/568/problem/E",
+            "url": "https://codeforces.com/problemset/problem/568/E",
             "tags": [
                 "lis_lcs"
             ],
             "difficulty": "3000"
-        },
-        {
-            "judge": "atcoder",
-            "name": "Slimes",
-            "url": "https://atcoder.jp/contests/dp/tasks/dp_n",
-            "tags": [
-                "dplr"
-            ],
-            "difficulty": "1400"
         },
         {
             "judge": "atcoder",
@@ -3438,25 +3134,25 @@
             "tags": [
                 "dplr"
             ],
-            "difficulty": "1500"
+            "difficulty": "1100"
         },
         {
-            "judge": "cses",
-            "name": "Rectangle Cutting",
-            "url": "https://cses.fi/problemset/task/1744",
+            "judge": "atcoder",
+            "name": "Slimes",
+            "url": "https://atcoder.jp/contests/dp/tasks/dp_n",
             "tags": [
                 "dplr"
             ],
-            "difficulty": "1600"
+            "difficulty": "1300"
         },
         {
-            "judge": "usaco",
-            "name": "248",
-            "url": "https://usaco.org/index.php?page=viewproblem2&cpid=647",
+            "judge": "leetcode",
+            "name": "Minimum Score Triangulation of Polygon",
+            "url": "https://leetcode.com/problems/minimum-score-triangulation-of-polygon/",
             "tags": [
                 "dplr"
             ],
-            "difficulty": "1600"
+            "difficulty": "1200"
         },
         {
             "judge": "cf",
@@ -3465,7 +3161,7 @@
             "tags": [
                 "dplr"
             ],
-            "difficulty": "1900"
+            "difficulty": "1600"
         },
         {
             "judge": "cf",
@@ -3477,13 +3173,22 @@
             "difficulty": "2300"
         },
         {
+            "judge": "cf",
+            "name": "Random Teams",
+            "url": "https://codeforces.com/problemset/problem/478/B",
+            "tags": [
+                "combinatorics"
+            ],
+            "difficulty": "900"
+        },
+        {
             "judge": "cses",
             "name": "Binomial Coefficients",
             "url": "https://cses.fi/problemset/task/1079",
             "tags": [
                 "combinatorics"
             ],
-            "difficulty": "1200"
+            "difficulty": "1100"
         },
         {
             "judge": "cses",
@@ -3495,45 +3200,27 @@
             "difficulty": "1200"
         },
         {
-            "judge": "atcoder",
-            "name": "Bouquet",
-            "url": "https://atcoder.jp/contests/abc156/tasks/abc156_d",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "1300"
-        },
-        {
             "judge": "cses",
             "name": "Distributing Apples",
             "url": "https://cses.fi/problemset/task/1716",
             "tags": [
                 "combinatorics"
             ],
+            "difficulty": "1200"
+        },
+        {
+            "judge": "cf",
+            "name": "Colorful Bricks",
+            "url": "https://codeforces.com/problemset/problem/1081/C",
+            "tags": [
+                "combinatorics"
+            ],
             "difficulty": "1300"
         },
         {
             "judge": "cf",
-            "name": "Cyclic Permutations",
-            "url": "https://codeforces.com/problemset/problem/1391/C",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "1500"
-        },
-        {
-            "judge": "cf",
-            "name": "Binary Search",
-            "url": "https://codeforces.com/problemset/problem/1436/C",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "1500"
-        },
-        {
-            "judge": "cses",
-            "name": "Christmas Party",
-            "url": "https://cses.fi/problemset/task/1717",
+            "name": "Kyoya and Colored Balls",
+            "url": "https://codeforces.com/problemset/problem/553/A",
             "tags": [
                 "combinatorics"
             ],
@@ -3550,8 +3237,8 @@
         },
         {
             "judge": "cf",
-            "name": "Permutation Cuts",
-            "url": "https://codeforces.com/problemset/problem/2249/B",
+            "name": "Binary Search",
+            "url": "https://codeforces.com/problemset/problem/1436/C",
             "tags": [
                 "combinatorics"
             ],
@@ -3564,7 +3251,7 @@
             "tags": [
                 "combinatorics"
             ],
-            "difficulty": "1800"
+            "difficulty": "1900"
         },
         {
             "judge": "cf",
@@ -3573,43 +3260,7 @@
             "tags": [
                 "combinatorics"
             ],
-            "difficulty": "1900"
-        },
-        {
-            "judge": "cf",
-            "name": "Small Permutation Problem (Easy Version)",
-            "url": "https://codeforces.com/problemset/problem/1909/F1",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2200"
-        },
-        {
-            "judge": "cf",
-            "name": "Phoenix and Computers",
-            "url": "https://codeforces.com/problemset/problem/1515/E",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2200"
-        },
-        {
-            "judge": "cf",
-            "name": "Gerald and Giant Chess",
-            "url": "https://codeforces.com/contest/559/problem/C",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2200"
-        },
-        {
-            "judge": "cf",
-            "name": "Devu and Flowers",
-            "url": "https://codeforces.com/contest/451/problem/E",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2300"
+            "difficulty": "2000"
         },
         {
             "judge": "cf",
@@ -3622,6 +3273,15 @@
         },
         {
             "judge": "cf",
+            "name": "Devu and Flowers",
+            "url": "https://codeforces.com/problemset/problem/451/E",
+            "tags": [
+                "combinatorics"
+            ],
+            "difficulty": "2200"
+        },
+        {
+            "judge": "cf",
             "name": "Team Work",
             "url": "https://codeforces.com/problemset/problem/932/E",
             "tags": [
@@ -3631,8 +3291,8 @@
         },
         {
             "judge": "cf",
-            "name": "Sasha and Interesting Fact from Graph Theory",
-            "url": "https://codeforces.com/problemset/problem/1109/D",
+            "name": "Path Counting",
+            "url": "https://codeforces.com/problemset/problem/954/H",
             "tags": [
                 "combinatorics"
             ],
@@ -3640,8 +3300,27 @@
         },
         {
             "judge": "cf",
-            "name": "Baby Ehab Plays with Permutations",
-            "url": "https://codeforces.com/problemset/problem/1516/E",
+            "name": "Bash Plays with Functions",
+            "url": "https://codeforces.com/problemset/problem/757/E",
+            "tags": [
+                "combinatorics"
+            ],
+            "difficulty": "2400"
+        },
+        {
+            "judge": "cf",
+            "name": "Cowslip Collections",
+            "url": "https://codeforces.com/problemset/problem/645/F",
+            "tags": [
+                "combinatorics",
+                "euler'stotientfunction"
+            ],
+            "difficulty": "2500"
+        },
+        {
+            "judge": "cf",
+            "name": "Codeword",
+            "url": "https://codeforces.com/problemset/problem/666/C",
             "tags": [
                 "combinatorics"
             ],
@@ -3658,24 +3337,6 @@
         },
         {
             "judge": "cf",
-            "name": "Path Counting",
-            "url": "https://codeforces.com/problemset/problem/954/H",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2500"
-        },
-        {
-            "judge": "cf",
-            "name": "Bash Plays with Functions",
-            "url": "https://codeforces.com/problemset/problem/757/E",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2500"
-        },
-        {
-            "judge": "cf",
             "name": "The Top Scorer",
             "url": "https://codeforces.com/problemset/problem/1096/E",
             "tags": [
@@ -3685,35 +3346,17 @@
         },
         {
             "judge": "cf",
-            "name": "Cowslip Collections",
-            "url": "https://codeforces.com/problemset/problem/645/F",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2500"
-        },
-        {
-            "judge": "cf",
-            "name": "Clues",
-            "url": "https://codeforces.com/problemset/problem/156/D",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2500"
-        },
-        {
-            "judge": "atcoder",
-            "name": "BBQ Hard",
-            "url": "https://atcoder.jp/contests/agc001/tasks/agc001_e",
+            "name": "Sasha and Interesting Fact from Graph Theory",
+            "url": "https://codeforces.com/problemset/problem/1109/D",
             "tags": [
                 "combinatorics"
             ],
             "difficulty": "2600"
         },
         {
-            "judge": "yosupo",
-            "name": "Eulerian Number",
-            "url": "https://judge.yosupo.jp/problem/eulerian_number",
+            "judge": "atcoder",
+            "name": "BBQ Hard",
+            "url": "https://atcoder.jp/contests/agc001/tasks/agc001_e",
             "tags": [
                 "combinatorics"
             ],
@@ -3730,26 +3373,18 @@
         },
         {
             "judge": "cf",
-            "name": "Thoroughly Bureaucratic Organization",
-            "url": "https://codeforces.com/problemset/problem/201/E",
+            "name": "Playlist for Polycarp (hard version)",
+            "url": "https://codeforces.com/problemset/problem/1185/G2",
             "tags": [
-                "combinatorics"
+                "combinatorics",
+                "knapsack"
             ],
             "difficulty": "2600"
         },
         {
             "judge": "cf",
-            "name": "Ksenia and Combinatorics",
-            "url": "https://codeforces.com/problemset/problem/382/E",
-            "tags": [
-                "combinatorics"
-            ],
-            "difficulty": "2600"
-        },
-        {
-            "judge": "atcoder",
-            "name": "Piling Up",
-            "url": "https://atcoder.jp/contests/agc013/tasks/agc013_d",
+            "name": "Good Contest",
+            "url": "https://codeforces.com/problemset/problem/1295/F",
             "tags": [
                 "combinatorics"
             ],
@@ -3757,21 +3392,39 @@
         },
         {
             "judge": "cf",
-            "name": "Partitions",
-            "url": "https://codeforces.com/problemset/problem/961/G",
+            "name": "Cowmpany Cowmpensation",
+            "url": "https://codeforces.com/problemset/problem/995/F",
             "tags": [
                 "combinatorics"
             ],
-            "difficulty": "2700"
+            "difficulty": "2800"
+        },
+        {
+            "judge": "cf",
+            "name": "Beautiful Bracket Sequence (hard version)",
+            "url": "https://codeforces.com/problemset/problem/1264/D2",
+            "tags": [
+                "combinatorics"
+            ],
+            "difficulty": "2900"
         },
         {
             "judge": "atcoder",
-            "name": "~K Perm Counting",
-            "url": "https://atcoder.jp/contests/agc005/tasks/agc005_d",
+            "name": "Trained?",
+            "url": "https://atcoder.jp/contests/abc065/tasks/abc065_b",
             "tags": [
-                "combinatorics"
+                "digraph"
             ],
-            "difficulty": "2700"
+            "difficulty": "800"
+        },
+        {
+            "judge": "atcoder",
+            "name": "Tour",
+            "url": "https://atcoder.jp/contests/abc204/tasks/abc204_c",
+            "tags": [
+                "digraph"
+            ],
+            "difficulty": "1100"
         },
         {
             "judge": "cses",
@@ -3783,18 +3436,9 @@
             "difficulty": "1500"
         },
         {
-            "judge": "cses",
-            "name": "Round Trip II",
-            "url": "https://cses.fi/problemset/task/1678",
-            "tags": [
-                "digraph"
-            ],
-            "difficulty": "1600"
-        },
-        {
-            "judge": "oj",
-            "name": "Tropical Garden",
-            "url": "https://oj.uz/problem/view/IOI11_garden",
+            "judge": "cf",
+            "name": "Phoenix and Odometers",
+            "url": "https://codeforces.com/problemset/problem/1515/G",
             "tags": [
                 "digraph"
             ],
@@ -3802,21 +3446,30 @@
         },
         {
             "judge": "atcoder",
-            "name": "Restricted Permutation",
-            "url": "https://atcoder.jp/contests/abc223/tasks/abc223_d",
+            "name": "Prerequisites",
+            "url": "https://atcoder.jp/contests/abc315/tasks/abc315_e",
             "tags": [
                 "topol_sort"
             ],
             "difficulty": "1200"
         },
         {
-            "judge": "cf",
-            "name": "Directing Edges",
-            "url": "https://codeforces.com/contest/1385/problem/E",
+            "judge": "atcoder",
+            "name": "Find Permutation",
+            "url": "https://atcoder.jp/contests/abc291/tasks/abc291_e",
             "tags": [
                 "topol_sort"
             ],
-            "difficulty": "2000"
+            "difficulty": "1300"
+        },
+        {
+            "judge": "cf",
+            "name": "Directing Edges",
+            "url": "https://codeforces.com/problemset/problem/1385/E",
+            "tags": [
+                "topol_sort"
+            ],
+            "difficulty": "1900"
         }
     ]
 }

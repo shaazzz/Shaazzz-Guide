@@ -64,7 +64,7 @@ int main(){
     long long T; cin >> T;
     vector<int> a(n);
     for(int i = 0; i < n; i++) 
-        cin >> a[i];
+        cin >> a[i];
 
     int ptri = 0, ptrj = -1;
     long long sum = 0; // (1)!
@@ -75,7 +75,7 @@ int main(){
             sum += a[ptrj];
         }
         cout << ptrj + 1 << ' '; // (3)!
-        sum -= a[ptri]; // (4)!
+        sum -= a[ptri]; // (4)!
         ptri++;
     }
 }
@@ -122,6 +122,7 @@ $O(n)$
 |[Longest k-Good Segment](https://codeforces.com/problemset/problem/616/D){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Remove the Substring (hard version)](https://codeforces.com/problemset/problem/1203/D2){:target="_blank"}|1700|<details> <summary>Spoiler</summary> <ul><li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Xenia and Colorful Gems](https://codeforces.com/problemset/problem/1336/B){:target="_blank"}|1700|<details> <summary>Spoiler</summary> <ul><li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Boboniu Chats with Du](https://codeforces.com/contest/1394/problem/A){:target="_blank"}|1800|<details> <summary>Spoiler</summary> <ul><li>[پریفیکس سام](/Level1/prefix_sum){:target="_blank"}</li> <li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Read Time](https://codeforces.com/problemset/problem/343/C){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[باینری سرچ](/Level1/binary_search){:target="_blank"}</li> <li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Minimizing Difference](https://codeforces.com/problemset/problem/1244/E){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[باینری سرچ](/Level1/binary_search){:target="_blank"}</li> <li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li> <li>[الگوریتم های حریصانه](/Level1/greedy){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Double Knapsack](https://codeforces.com/problemset/problem/618/F){:target="_blank"}|3000|<details> <summary>Spoiler</summary> <ul><li>[Two Pointers](/Level1/two_pointers){:target="_blank"}</li> <li>[پریفیکس سام](/Level1/prefix_sum){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|

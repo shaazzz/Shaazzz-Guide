@@ -203,4 +203,5 @@ int main() {
 ### منابع بیشتر
 
 + [Binomial Coefficients](https://cp-algorithms.com/combinatorics/binomial-coefficients.html)
-+ [nCr and Modular Inverse](https://codeforces.com/blog/entry/63711)
++ [Stars and bars](https://cp-algorithms.com/combinatorics/stars_and_bars.html)
++ [The Inclusion-Exclusion Principle](https://cp-algorithms.com/combinatorics/inclusion-exclusion.html)

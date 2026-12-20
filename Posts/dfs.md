@@ -1,11 +1,3 @@
---- 
-hide:
-  - footer
-comments: true
----
-# DFS
-
-## توضیحات 
 جست‌وجوی عمق‌اول (Depth First Search) که به آن DFS می‌گوییم، الگوریتمی برای پیمایش گراف است و شاید پرکاربردترین الگوریتم گراف باشد: کد آن کوتاه است، زمان و حافظه‌ی کمی می‌گیرد و بیشتر سوالات گراف به نوعی به پیمایش نیاز دارند. در این بخش ابتدا روش‌های ذخیره‌ی گراف را می‌بینیم، سپس DFS و ویژگی‌های درخت آن را بررسی می‌کنیم و در ادامه چند مسئله‌ی کلاسیک را با آن حل می‌کنیم.
 
 ???+ note "چند واژه پیش از شروع"
@@ -82,7 +74,7 @@ for (int i = 1; i <= m; i++) {
 اگر گراف همبند نباشد، DFS فقط راس‌های مولفه‌ی ریشه را می‌بیند؛ پس برای پیمایش کل گراف، الگوریتم را از هر راس علامت‌نخورده‌ای دوباره اجرا می‌کنیم.
 
 <figure markdown>
-  ![dfs](https://opedia.ir/_media/learn/algorithms/dfs-all_in_one_path.jpg?cache=)
+  ![dfs](../assets/images/level2/dfs_path.jpg)
   <figcaption>ترتیب پیمایش راس‌ها در DFS</figcaption>
 </figure>
 
@@ -95,7 +87,7 @@ DFS به تنهایی کاربرد خاصی ندارد و محاسباتی که 
 مثلا در مثلثی که به ترتیب $1,2,3$ وارد راس‌ها شده‌ایم و پدر $3$ راس $2$ است، $3$ در زیردرخت $2$ قرار دارد، حتی اگر در گراف اصلی یال مستقیم $3-1$ داشته باشیم.
 
 <figure markdown>
-  ![dfs2](https://he-s3.s3.amazonaws.com/media/uploads/9fa1119.jpg)
+  ![dfs2](../assets/images/level2/dfs_order.jpg)
   <figcaption>درخت DFS</figcaption>
 </figure>
 
@@ -492,7 +484,7 @@ void dfs(int v) {
 در گراف بدون جهت، دسته‌ی دوم و سوم یکی هستند؛ چون یال جهت ندارد و هر یال جلورو از طرف دیگر یک یال عقب‌رو است.
 
 <figure markdown>
-  ![dfs3](https://opedia.ir/_media/learn/algorithms/270px-tree_edges.svg.png?w=300&tok=d0da4b)
+  ![dfs3](../assets/images/level2/dfs_tree_edges.png)
   <figcaption>انواع یال نسبت به درخت DFS</figcaption>
 </figure>
 
@@ -826,45 +818,3 @@ void solve(int k) {
 + [Depth First Search](https://cp-algorithms.com/graph/depth-first-search.html)
 + [Finding bridges and articulation points](https://cp-algorithms.com/graph/bridge-searching.html)
 + [12 - Graph traversal - CPH](https://usaco.guide/CPH.pdf#page=127)
-
-## سوال ها 
-??? warning "حاوی سوالات المپیاد کامپیوتر ایران!"
-
-    سوالات المپیادی از دوره های سابق المپیاد کامپیوتر ایران است، توصیه میشود اگر میخواهید این آزمون ها را در آینده بدهید آنها را باز نکنید!
- <form name="cf-handel-form" class="cf-handel-form" onsubmit="return cf_status_checker()">
-  <input type="text" id="cf-handel" name="cf-handel" class="handel-input" placeholder="هندل کدفرسز:"><br>
-  <input type="submit" value="Submit" class="md-button cf-handel-button">
-</form> | سوال | سختی | تگ ها | جاج | 
-| :-----: | :----: | :----: | :----: | 
-|[Ice Skating](https://codeforces.com/problemset/problem/217/A){:target="_blank"}|1200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Subtree K-th Max](https://atcoder.jp/contests/abc239/tasks/abc239_e){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
-|[Vasya and a tree](https://codeforces.com/contest/1076/problem/E){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[MinOr Tree](https://codeforces.com/contest/1624/problem/G){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Chemical table](https://codeforces.com/problemset/problem/1012/B){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Ant on the Tree](https://codeforces.com/problemset/problem/29/D?locale=en){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Number of Simple Paths](https://codeforces.com/contest/1454/problem/E){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Computer Network](https://codeforces.com/problemsets/acmsguru/problem/99999/149){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
-|[Wormhole Sort](http://www.usaco.org/index.php?page=viewproblem2&cpid=992v){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
-|[Where's Bessie?](http://www.usaco.org/index.php?page=viewproblem2&cpid=740){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
-|[Minimal Diameter Forest](https://codeforces.com/contest/1092/problem/E){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Milk Visits](http://www.usaco.org/index.php?page=viewproblem2&cpid=968){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
-|[Construct Highway](https://atcoder.jp/contests/abc239/tasks/abc239_f){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-atcoder: [Atcoder](https://atcoder.jp){:target="_blank"}|
-|[Mahmoud and a xor trip](https://codeforces.com/problemset/problem/766/E){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Blood Cousins](https://codeforces.com/problemset/problem/208/E){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Leha and another game about graph](https://codeforces.com/contest/841/problem/D){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Bertown roads](https://codeforces.com/contest/118/problem/E){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Graph](https://codeforces.com/contest/1387/problem/A){:target="_blank"}|2100|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Guard Towers](https://codeforces.com/problemset/problem/85/E){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Little Pony and Summer Sun Celebration](https://codeforces.com/problemset/problem/453/C){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Cycling Coloring](https://codeforces.com/problemset/problem/183/C){:target="_blank"}|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|<div class="blur-spoiler">[کپی پیست](https://quera.org/problemset/3017/){:target="_blank"}</div>|2200|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-quera: [المپیادی](https://quera.org){:target="_blank"}|
-|[Wizard's Tour](https://codeforces.com/problemset/problem/858/F){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Graph Cutting](https://codeforces.com/contest/405/problem/E){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Pursuit for artifacts](https://codeforces.com/contest/652/problem/E){:target="_blank"}|2300|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Challenging Tic-Tac-Toe](https://codeforces.com/problemsets/acmsguru/problem/99999/289){:target="_blank"}|2400|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
-|[Road Problem](https://codeforces.com/contest/45/problem/h){:target="_blank"}|2400|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Johnny Solving](https://codeforces.com/problemset/problem/1103/C){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Fairy](https://codeforces.com/contest/19/problem/E){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Prison](https://oj.uz/problem/view/BOI21_prison){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li> <li>dsu</li></ul> </details>|:judge-ojuz: [Oj.uz](https://oj.uz){:target="_blank"}|
-|[AquaMoon and Permutations](https://codeforces.com/contest/1545/problem/C){:target="_blank"}|2800|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[T-covering](https://oj.uz/problem/view/eJOI19_covering){:target="_blank"}|2900|<details> <summary>Spoiler</summary> <ul><li>[DFS](/Level2/dfs){:target="_blank"}</li></ul> </details>|:judge-ojuz: [Oj.uz](https://oj.uz){:target="_blank"}|

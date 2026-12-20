@@ -72,7 +72,7 @@ for(int j = 1; j <= n; j++)
 	 پس $x$ بین سافیکس اعدادی که از آنها کوچکتر است و پریفیکس اعدادی که از آنها بزرگتر یا مساوی است قرار می‌گیرد، که یعنی $i + 1$ عدد اول آرایه مرتب شده‌اند.
 
 <figure markdown>
-  ![Insertion-sort-example.gif](https://upload.wikimedia.org/wikipedia/commons/9/9c/Insertion-sort-example.gif)
+  ![Insertion-sort-example.gif](../assets/images/level1/sort_insertion.gif)
   <figcaption> الگوریتم اینزرشن سورت </figcaption>
 </figure>
 
@@ -132,7 +132,7 @@ $cnt_{i}$
 	در آرایه پایانی تعداد دفعاتی که هر عدد ظاهر شده است برابر همان تعدادی است که در آرایه اولیه آمده، پس آرایه پایانی جایگشتی از آرایه اولیه است. همچنین آرایه پایانی سورت شده است چون قبل هر عدد تمام اعداد کوچکتر از آن در مراحل قبل به آرایه پایانی اضافه شده اند، پس آرایه پایانی همان آرایه اولیه سورت شده است.
 
 <figure markdown>
-  ![Image title](http://4.bp.blogspot.com/-Vc4N7rlZ7xI/VR6h5JWeqyI/AAAAAAAAEPo/PTotACjg398/s1600/Counting%2BSort%2BAlgorithm.gif)
+  ![Image title](../assets/images/level1/sort_counting.gif)
   <figcaption> الگوریتم Counting Sort </figcaption>
 </figure>
 
@@ -172,9 +172,9 @@ for(int i = 0 ; i < m ; i++){
 2. اختلاف $cnt_{i}$ عضو بعد در آرایه سورت شده با کوچکترین عضو آرایه $A$ برابر $i$ است.
 
 !!! tip "استیبل سورت شمارشی"
-    این روش مرتب سازی در حالت کلی فقط برای اعداد (به طور خاص `#!cpp int`) کاربرد دارد، ولی می‌توان دید [باکت سورت](/Level1/sort/#_23)  حالت کلی تر و استیبل از counting sort است.
+    این روش مرتب سازی در حالت کلی فقط برای اعداد (به طور خاص `#!cpp int`) کاربرد دارد، ولی می‌توان دید [باکت سورت](/Level1/sort/#bucket-sort)  حالت کلی تر و استیبل از counting sort است.
 
-### مرج سورت
+### مرج سورت { #merge-sort }
 
 مرج سورت (Merge Sort) یا مرتب سازی ادغامی، یک روش برای سورت کردن است که به نسبت روش‌های قبلی زمان اجرای بهتری دارد و از اردر $O(n log_n)$ تایم و $O(n)$ مموری قابل پیاده‌سازی است. این سورت به صورت بازگشتی هست و از تریک Divide & Conquer استفاده می‌کند. 
 
@@ -189,7 +189,7 @@ for(int i = 0 ; i < m ; i++){
 
 
 <figure markdown>
-  ![merge.gif](https://i.postimg.cc/ZYDs36yD/merge.gif)
+  ![merge.gif](../assets/images/level1/sort_merge.gif)
   <figcaption>مرج شدن دو آرایه</figcaption>
 </figure>
 
@@ -222,7 +222,7 @@ $$T(n) = 2 \times T(\frac{n}{2}) + O(n)$$
 
 
 <figure markdown>
-  ![image.png](https://i.postimg.cc/qRCWtMn6/image.png)
+  ![image.png](../assets/images/level1/sort_merge_tree.png)
   <figcaption>درخت توابع مرج سورت</figcaption>
 </figure>
 
@@ -265,7 +265,7 @@ void merge_sort(int *A, int l, int r){
 !!! tip "استیبل مرج سورت"
     هنگام مرج کردن، اگر دو عضو در حال بررسی برابر بودند، ابتدا عضو بخش سمت چپ را قرار دهید.
 
-#### مسئله‌ی نابه‌جایی‌ها
+#### مسئله‌ی نابه‌جایی‌ها { #inversions }
 
 یک آرایه $n$ ($n \leq 10^6$) عضوی از اعداد داریم. تعداد نابه‌جایی‌های این آرایه را بیابید. ([لینک سوال](https://codeforces.com/problemsets/acmsguru/problem/99999/180))
 
@@ -406,7 +406,7 @@ void Quick_Sort(int *a, int l, int r){ // (1)!
 
 
 
-### باکت سورت
+### باکت سورت { #bucket-sort }
 یکی دیگر از انواع سرت که ممکن است زیاد با آن روبرو شویم باکت سورت است. این سرت تا حد خوبی شبیه counting sort است و به تعبیری حالت کلی تر آن است. ایده کل این روش سورت این است که به ازای هر مقدار از اعضای آرایه، یک سطل درست کنیم و  هر عضو آرایه را در سبد مربوطه بریزیم، و نهایتاً از سطل با کوچکترین مقدار به بزرگترین برویم و اعضای هر سطل را در آرایه جدید بریزیم، یعنی عملاً به جای اینکه تعداد هر عضو را در کاونتینگ سرت بشماریم، یک سطل برای آن قرار دارد و اعضا را در آن می ریزیم.
 
 #### الگوریتم
@@ -453,10 +453,10 @@ void bucket_sort(int arr[], int n, int k) { // (1)!
 2.  شمارنده ای که نشان می دهد الان می بایست کدام عضو آرایه را پر کنیم.
 
 !!! warning ""
-    این سورت تنهای برای اعداد (به طور خاص `#!cpp int`)  قابل استفاده است. اما به نحوی غیر مستقیم در سورت جنس‌های دیگری هم می‌تواند به کار آید که در بخش [ردیکس سورت](/Level1/sort/#_27) توضیح داده شده است.
+    این سورت تنهای برای اعداد (به طور خاص `#!cpp int`)  قابل استفاده است. اما به نحوی غیر مستقیم در سورت جنس‌های دیگری هم می‌تواند به کار آید که در بخش [ردیکس سورت](/Level1/sort/#radix-sort) توضیح داده شده است.
 
 
-### ردیکس سورت
+### ردیکس سورت { #radix-sort }
 ردیکس سورت به تعبیری حالت کلی تر باکت سورت است، سورتی که در آن $n$ آرایه $l$ عضوی که اعضایشان بین $1$ تا $k$ است را از اردر $O(l(n + k))$ به ترتیب لغت نامه ای مرتب می کند. این سورت به نوعی شامل $l$ باکت سورت مجزا است.
 
 #### الگوریتم
@@ -532,7 +532,7 @@ void radix_sort(vector<int> arr[], int n, int k, int l) {
 + [Selection Sort](https://www.geeksforgeeks.org/selection-sort/?ref=lbp)
 + [Counting Sort](https://www.geeksforgeeks.org/counting-sort/)
 + [Merge Sort](https://www.geeksforgeeks.org/merge-sort/)
-+ [Randomized Quick Sort](https://towardsdatascience.com/basic-algorithms-quicksort-b549ea9ef27)
++ [Randomized Quick Sort](https://www.geeksforgeeks.org/quicksort-using-random-pivoting/)
 + [Quick sort using median](https://sungwookyoo.github.io/algorithms/QuickSortMedian/)
 + [Radix Sort](https://www.programiz.com/dsa/radix-sort)
 
@@ -544,10 +544,10 @@ void radix_sort(vector<int> arr[], int n, int k, int l) {
 | :-----: | :----: | :----: | :----: | 
 |[Subsequence Permutation](https://codeforces.com/problemset/problem/1552/A){:target="_blank"}|800|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Merge Sort](https://www.spoj.com/problems/MERGSORT/){:target="_blank"}|800|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-spoj: [Spoj](https://spoj.com/){:target="_blank"}|
-|[Distinct Numbers](https://cses.fi/problemset/task/1621){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
+|[Distinct Numbers](https://cses.fi/problemset/task/1621){:target="_blank"}|900|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li> <li>[داده ساختار های مقدماتی](/Level2/ds_basic){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
 |[Subarray Sums II](https://cses.fi/problemset/task/1661){:target="_blank"}|1100|<details> <summary>Spoiler</summary> <ul><li>[پریفیکس سام](/Level1/prefix_sum){:target="_blank"}</li> <li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-cses: [CSES](https://cses.fi){:target="_blank"}|
-|[out of sorts](http://www.usaco.org/index.php?page=viewproblem2&cpid=834){:target="_blank"}|1400|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
-|[Inversions](https://codeforces.com/problemsets/acmsguru/problem/99999/180){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[تقسیم و حل](/Level1/divide){:target="_blank"}</li> <li>fenwick</li> <li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
-|[Enemy Is Weak](https://codeforces.com/problemset/problem/61/E){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[تقسیم و حل](/Level1/divide){:target="_blank"}</li> <li>fenwick</li> <li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[out of sorts](https://usaco.org/index.php?page=viewproblem2&cpid=834){:target="_blank"}|1400|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
+|[Inversions](https://codeforces.com/problemsets/acmsguru/problem/99999/180){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[تقسیم و حل](/Level1/divide){:target="_blank"}</li> <li>Fenwick Tree</li> <li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-codeforces: [SGU](https://codeforces.com/problemsets/acmsguru){:target="_blank"}|
+|[Enemy Is Weak](https://codeforces.com/problemset/problem/61/E){:target="_blank"}|1900|<details> <summary>Spoiler</summary> <ul><li>[تقسیم و حل](/Level1/divide){:target="_blank"}</li> <li>Fenwick Tree</li> <li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
 |[Gluttony](https://codeforces.com/problemset/problem/892/D){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
-|[Cow Photography](http://www.usaco.org/index.php?page=viewproblem2&cpid=100){:target="_blank"}|2500|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|
+|[Cow Photography](https://usaco.org/index.php?page=viewproblem2&cpid=100){:target="_blank"}|2500|<details> <summary>Spoiler</summary> <ul><li>[مرتب سازی](/Level1/sort){:target="_blank"}</li></ul> </details>|:judge-usaco: [Usaco](https://usaco.org){:target="_blank"}|

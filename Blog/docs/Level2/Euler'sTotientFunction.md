@@ -5,6 +5,7 @@ comments: true
 ---
 # تابع فی اویلر
 
+## توضیحات 
 در بسیاری از مسائل نظریه‌ی اعداد نیاز داریم بدانیم چند عدد از $1$ تا $n$ نسبت به $n$ اول هستند. تابعی که این مقدار را می‌دهد، تابع فی اویلر (Euler's Totient Function) نام دارد و با $\phi(n)$ نشان داده می‌شود:
 
 $$\phi(n) = \left|\{\, k \mid 1 \leq k \leq n,\ \gcd(k, n) = 1 \,\}\right|$$
@@ -167,3 +168,14 @@ $$a^{\phi(n)} \equiv 1 \pmod{n}$$
 + [Euler's totient function](https://cp-algorithms.com/algebra/phi-function.html)
 + [تابع فی اویلر در ویکی‌پدیا](https://fa.wikipedia.org/wiki/%D8%AA%D8%A7%D8%A8%D8%B9_%D9%81%DB%8C_%D8%A7%D9%88%DB%8C%D9%84%D8%B1)
 
+## سوال ها 
+ <form name="cf-handel-form" class="cf-handel-form" onsubmit="return cf_status_checker()">
+  <input type="text" id="cf-handel" name="cf-handel" class="handel-input" placeholder="هندل کدفرسز:"><br>
+  <input type="submit" value="Submit" class="md-button cf-handel-button">
+</form> | سوال | سختی | تگ ها | جاج | 
+| :-----: | :----: | :----: | :----: | 
+|[Euler Totient Function](https://www.spoj.com/problems/ETF/){:target="_blank"}|1000|<details> <summary>Spoiler</summary> <ul><li>[تابع فی اویلر](/Level2/Euler'sTotientFunction){:target="_blank"}</li></ul> </details>|:judge-spoj: [Spoj](https://spoj.com/){:target="_blank"}|
+|[Same GCDs](https://codeforces.com/problemset/problem/1295/D){:target="_blank"}|1600|<details> <summary>Spoiler</summary> <ul><li>[تابع فی اویلر](/Level2/Euler'sTotientFunction){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[GCD Extreme](https://www.spoj.com/problems/GCDEX/){:target="_blank"}|2000|<details> <summary>Spoiler</summary> <ul><li>[تابع فی اویلر](/Level2/Euler'sTotientFunction){:target="_blank"}</li></ul> </details>|:judge-spoj: [Spoj](https://spoj.com/){:target="_blank"}|
+|[Cowslip Collections](https://codeforces.com/problemset/problem/645/F){:target="_blank"}|2500|<details> <summary>Spoiler</summary> <ul><li>[انتخاب و سوالات ترکیبیاتی](/Level2/combinatorics){:target="_blank"}</li> <li>[تابع فی اویلر](/Level2/Euler'sTotientFunction){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|
+|[Power Tower](https://codeforces.com/problemset/problem/906/D){:target="_blank"}|2700|<details> <summary>Spoiler</summary> <ul><li>[تابع فی اویلر](/Level2/Euler'sTotientFunction){:target="_blank"}</li></ul> </details>|:judge-codeforces: [Codeforces](https://codeforces.com/){:target="_blank"}|

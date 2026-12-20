@@ -36,7 +36,7 @@ long long fibonacci(int n){
 
 <figure markdown>
 
-![fib.png](https://i.postimg.cc/MZ76sKzw/fib.png)
+![fib.png](../assets/images/level1/recursive_fib_tree.png)
 
 <figcaption> <a href="https://www.scaler.com/topics/fibonacci-series-in-c-using-recursion/"> درخت توابع فیبوناچی </a> </figcaption>
 
@@ -46,7 +46,7 @@ long long fibonacci(int n){
     کد بالا، از $\Theta (F_n)$ هزینه میبرد. می‌توان با بررسی درخت متوجه شد که برگ‌ها $F_1$ و $F_2$ هستند که برابر با ۱ هستند. تمام رئوس دیگر صرفا مجموع جواب بچه‌هایشان را محاسبه می‌کنند. پس ما به $F_n$ تا برگ نیاز خواهیم داشت. همچنین چون هر راس غیر برگ لاقل ۲ بچه دارد، تعداد آن‌ها هم حداکثر $F_n$ هست که در مجموع می‌شود از $\Theta (F_n)$.
 
 !!! tip "مثال‌های بیشتر"
-    می‌توانید درخت توابع بازگشتی پیچیده تری را در قسمت [مرج سورت](/Level1/sort/#_14) مشاهده کنید.
+    می‌توانید درخت توابع بازگشتی پیچیده تری را در قسمت [مرج سورت](/Level1/sort/#merge-sort) مشاهده کنید.
 
 ### بک‌ترک
 
