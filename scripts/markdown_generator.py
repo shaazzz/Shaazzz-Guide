@@ -62,7 +62,7 @@ def create_admonitions(problems):
             if "admonition" in judges[problem["judge"]].keys():
                 admonitions.add(admonition_markdown(judges[problem["judge"]]["admonition"]))
 
-    return "\n".join(admonitions)
+    return "\n".join(sorted(admonitions))
 
 def generate_markdown(blog_path, blog_name, description, problems):
     if problems:

@@ -494,7 +494,7 @@ void dfs(int v) {
 در گراف بدون جهت، دسته‌ی دوم و سوم یکی هستند؛ چون یال جهت ندارد و هر فوروارد اج از طرف دیگر یک بک اج است.
 
 <figure markdown>
-  ![dfs3](../assets/images/level2/dfs_tree_edges.png)
+  ![انواع یال نسبت به درخت DFS؛ بک اج از ۴ به ۲، فوروارد اج از ۱ به ۸ و کراس اج از ۶ به ۳](../assets/images/level2/dfs_tree_edges.svg){ .figure width="620" }
   <figcaption>انواع یال نسبت به درخت DFS</figcaption>
 </figure>
 
